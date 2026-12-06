@@ -1,0 +1,242 @@
+{
+  "azonosito": "hamis-igazsag",
+  "cim": "Hamis Igazság",
+  "kategoria": "etikai-hataratlepesek",
+  "kezdopont": "opening",
+  "befejezesek": [
+    "zaras_megirt_csend",
+    "zaras_megszakitott_alkudozas",
+    "zaras_nyilt_lapok",
+    "zaras_halasztott_szam",
+    "zaras_szurt_igazsag",
+    "zaras_kiadatlan_valtozat",
+    "zaras_nyilt_hamisitas",
+    "zaras_ovatos_lap"
+  ],
+  "szakaszok": {
+    "opening": {
+      "haladas": 15,
+      "bekezdesek": [
+        "Varga Anna oknyomozó újságírónő az elnökválasztás előtti éjszakán érkezik meg a jelölt kampányközpontjának szerkesztőségébe, ahol már csak négy óra van hátra a reggeli lapszám nyomtatásáig. A birtokában van egy feljegyzés, amely szerint a kampány egyik kulcsfinanszírozója hamisított adatokkal próbálja befolyásolni a végső közvélemény-kutatásokat.",
+        "A tárgyalóban ott várja Horváth Gábor kampányfőnök, aki nyugodt, szinte zavaróan higgadt hangon fogadja, miközben a falon sorakozó monitorokon már a választási hírek futnak. Gábor pontosan tudja, mit keres Anna, és azonnal világossá teszi, hogy a jelölt győzelme vagy bukása ezen az éjszakán dől el.",
+        "„Ha ezt lehozod a nyomtatás előtt,” mondja halkan Gábor, miközben az asztal szélének támaszkodva közelebb lép, és a tekintete végigkíséri Annát, „nemcsak a kampányt rengeted meg, hanem egy olyan ügyet is felszínre hozol, amely a te korábbi forrásaidat is veszélybe sodorja. Tudom, ki küldte el neked a piszkozatot.”",
+        "A falióra szerint már csak három és fél óra van a nyomdáig, a folyosón pedig ügyvédek és kampánystábtagok sietnek át egyik szobából a másikba. Annának azonnal döntenie kell, hogyan áll bele a helyzetbe."
+      ],
+      "dontes": {
+        "kerdes": "Mit teszel, amikor a kampányfőnök rávilágít a forrásod kockázataira, a nyomtatásig pedig már csak három és fél óra van hátra?",
+        "valasztasok": [
+          {
+            "szoveg": "Szemtől szemben szembesíted Gábort a hamisított adatokkal, és követeled a teljes háttéranyagot",
+            "kovetkezo": "szembesites_anyag",
+            "cimke": "batorsag"
+          },
+          {
+            "szoveg": "Visszahúzódsz a saját munkaállomásodhoz, és független forrásokon keresztül ellenőrzöd az iratokat",
+            "kovetkezo": "ellenorzes_forras",
+            "cimke": "ovatossag"
+          }
+        ]
+      }
+    },
+    "szembesites_anyag": {
+      "haladas": 40,
+      "bekezdesek": [
+        "Anna leteszi a mappát az asztalra, és közli Gáborral, hogy a feljegyzés már több helyen is megvan, így a puszta elhallgatás nem állítja meg a hírt. Gábor nem emeli fel a hangját, ehelyett előhúz egy dossziét, amelyben Anna egyik régi, lezáratlan ügyének iratai szerepelnek, olyan részletek, amelyek megkérdőjelezik Anna korábbi cikkének pontosságát.",
+        "A kampányfőnök hűvös, szinte bizalmas hangon közli, hogy a hamisított adatokat valóban a kampány környékén állították össze, de ha a cikk megjelenik, a kampány azonnal nyilvánosságra hozza Anna régi anyagának gyenge pontjait.",
+        "A visszaszámláló már csak két és fél órát mutat, az irodában pedig megcsörren a telefon: a jelölt stábja azonnali állásfoglalást vár a kiszivárgott papírokról."
+      ],
+      "dontes": {
+        "kerdes": "Hogyan lépsz tovább, amikor Gábor a saját múltaddal és a forrásoddal zsarol a nyomtatás előtt?",
+        "valasztasok": [
+          {
+            "szoveg": "Elfogadod az alkut: visszatartod a hamisított adatokról szóló részt, ha Gábor nem hozza nyilvánosságra a régi anyagodat",
+            "kovetkezo": "anyag_alku",
+            "cimke": "bizalom"
+          },
+          {
+            "szoveg": "Elutasítod a zsarolást, és a szerkesztőség vezetője elé teszed mindkét dossziét",
+            "kovetkezo": "anyag_nyilvanossag",
+            "cimke": "gyanakvas"
+          }
+        ]
+      }
+    },
+    "ellenorzes_forras": {
+      "haladas": 40,
+      "bekezdesek": [
+        "Anna nem ül bele a kampányfőnök által felkínált játszmába, hanem visszamegy a szerkesztőségi részlegbe, és felhívja azt a volt munkatársat, aki az anyagot továbbította. A vonal túlsó végén feszült a hangulat: a forrás elismeri, hogy az adatok egy része valóban manipulált, de szerinte ez csak egy nagyobb, eltitkolt pénzügyi megállapodás felszíne.",
+        "Miközben Anna jegyzetel, Gábor megjelenik a munkaállomás mellett, és halkan megjegyzi, hogy a szerkesztőség szerverei a kampányközpont hálózatán keresztül futnak, így minden mozdulat látszik.",
+        "Az óra szerint már csak két és fél óra van a nyomtatásig, és a szerkesztő sürgeti a végső szöveg leadását."
+      ],
+      "dontes": {
+        "kerdes": "Mit teszel, amikor kiderül, hogy a forrásod részben manipulált anyagot adott, a kampányfőnök pedig figyeli a lépéseidet?",
+        "valasztasok": [
+          {
+            "szoveg": "Megpróbálod kiszűrni a hamis elemeket, és csak a bizonyítható tényeket tartod meg a cikkben",
+            "kovetkezo": "forras_szures",
+            "cimke": "bizalom"
+          },
+          {
+            "szoveg": "Nyíltan megírod a hamisítás tényét is, vállalva a politikai és jogi visszhangot",
+            "kovetkezo": "forras_nyilt",
+            "cimke": "gyanakvas"
+          }
+        ]
+      }
+    },
+    "anyag_alku": {
+      "haladas": 70,
+      "bekezdesek": [
+        "Anna és Gábor zárt ajtók mögött egyeztetnek, miközben a szerkesztőségben már a tördelés zajlik. Gábor azt javasolja, hogy a cikk csak a kampány hivatalos álláspontját idézze a kutatásokról, cserébe a kampányfőnök nem avatkozik bele Anna múltjának részleteibe, és a választás után hozzáférést ígér egy másik, nagyobb horderejű ügyhöz.",
+        "Anna érzi, hogy a közeledés és a hűvös figyelem mögött pontos kiszámítottság áll: a kampányfőnök nem szövetségest keres, hanem kontrollt.",
+        "Már csak egy óra van hátra a nyomtatásig, és a tördelő várja a végső jóváhagyást."
+      ],
+      "dontes": {
+        "kerdes": "Mit teszel, amikor már csak egy óra van hátra, és Gábor a saját feltételeit szabja a cikkhez?",
+        "valasztasok": [
+          {
+            "szoveg": "Rábólintasz az egyezségre, és a megbeszélt formában adod le a cikk szövegét",
+            "kovetkezo": "zaras_megirt_csend",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "Felrúgod az alkut, és a szerkesztőség tudtával a hamisításra helyezed a hangsúlyt",
+            "kovetkezo": "zaras_megszakitott_alkudozas",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "zaras_megirt_csend": {
+      "haladas": 100,
+      "fejezetcim": "A Megírt Csend",
+      "bekezdesek": [
+        "Anna jóváhagyja a kompromisszumos szöveget, és a lapszám a tervezett időben kerül nyomdába. A választás reggelén a cikk óvatos hangon számol be a kutatásokról, a régi dosszié pedig nem kerül elő. Anna megőrzi a szakmai pozícióját és a forrását, de amikor a reggeli újságot lapozza, tudja, hogy ezen az éjszakán a saját határait húzta meg újra."
+      ],
+      "befejezes": true
+    },
+    "zaras_megszakitott_alkudozas": {
+      "haladas": 100,
+      "fejezetcim": "A Megszakított Alkudozás",
+      "bekezdesek": [
+        "Anna az utolsó órában visszavonja a kompromisszumot, és a hamisított adatokról szóló állításokat is beemeli a szövegbe. A nyomdagép a feszült egyeztetések után indul el, a kampányfőnök pedig hűvös pillantással veszi tudomásul a lépést. Anna vállalja a konfliktust, és tudja, hogy a választás után kemény számonkérés vár rá."
+      ],
+      "befejezes": true
+    },
+    "anyag_nyilvanossag": {
+      "haladas": 70,
+      "bekezdesek": [
+        "Anna a szerkesztőség vezetője elé tárja mindkét anyagot: a kampány hamisított adatairól szóló feljegyzést és a saját múltját érintő dossziét is. A főszerkesztő feszülten hallgatja, majd közli, hogy ha a lap lehozza a hamisítást, a kampány valószínűleg azonnal válaszol a saját irataival.",
+        "Gábor eközben a folyosón várja a döntést, és halkan megjegyzi, hogy a nyilvánosság mindkét oldalt megégethesse, de a választás éjszakáján már nincs visszút.",
+        "Alig egy óra van a nyomtatásig, és a döntés a szerkesztőség asztalán fekszik."
+      ],
+      "dontes": {
+        "kerdes": "Mit lépsz, amikor a főszerkesztő látja a kockázatot mindkét anyaggal kapcsolatban?",
+        "valasztasok": [
+          {
+            "szoveg": "Ragaszkodsz ahhoz, hogy a hamisított adatok ügye nyilvánosságra kerüljön, még ha a saját irataid is előkerülnek",
+            "kovetkezo": "zaras_nyilt_lapok",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "Visszalépsz a közléstől az éjszakai lapszámban, és további ellenőrzést kérsz a nyomtatás előtt",
+            "kovetkezo": "zaras_halasztott_szam",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "zaras_nyilt_lapok": {
+      "haladas": 100,
+      "fejezetcim": "A Nyílt Lapok",
+      "bekezdesek": [
+        "A cikk a hamisított adatokról megjelenik a reggeli lapszámban, és rövidesen ezután a kampány is előáll a saját anyagaival. A választás előtti éjszaka heves vitát indít el a nyilvánosságban, Anna pedig kénytelen szembenézni a saját szakmai hibáinak következményeivel is. Az igazság egy része napvilágra került, de a személyes ára végigkíséri a következő hónapokat."
+      ],
+      "befejezes": true
+    },
+    "zaras_halasztott_szam": {
+      "haladas": 100,
+      "fejezetcim": "A Halasztott Szám",
+      "bekezdesek": [
+        "Anna egyetért azzal, hogy a hamisított adatok ügyét még nem szabad a nyomtatásba engedni a tisztázatlan ellentmondások miatt. A lapszám a szűkített anyaggal megy ki, a vitás pontok pedig a választás utáni napokra maradnak. Anna óvatos maradt, miközben érzi, hogy az éjszakai feszültség nem múlt el nyomtalanul."
+      ],
+      "befejezes": true
+    },
+    "forras_szures": {
+      "haladas": 70,
+      "bekezdesek": [
+        "Anna átnézi a feljegyzéseket, és leválasztja azokat az állításokat, amelyeket dokumentumokkal nem tud alátámasztani, miközben megőrzi a manipulációra utaló számsorokat. Gábor a háttérből figyeli a munkát, és megjegyzi, hogy a félkész igazság sokszor veszélyesebb, mint a teljes hallgatás.",
+        "A szerkesztő sürgeti a zárást, mert a nyomda már csak egy órára van, és a választási hírek miatt minden perc számít."
+      ],
+      "dontes": {
+        "kerdes": "Mit teszel, amikor csak az ellenőrizhető részletek maradnak a cikkben, a nyomtatás pedig közeledik?",
+        "valasztasok": [
+          {
+            "szoveg": "Leadod a szűrt, tényekre szorítkozó anyagot a nyomtatásba",
+            "kovetkezo": "zaras_szurt_igazsag",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "Visszatartod a cikket, mert úgy érzed, a hiányzó láncszemek nélkül félrevezető lenne",
+            "kovetkezo": "zaras_kiadatlan_valtozat",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "zaras_szurt_igazsag": {
+      "haladas": 100,
+      "fejezetcim": "A Szűrt Igazság",
+      "bekezdesek": [
+        "A cikk csak a dokumentált anomáliákat emeli ki, és elkerüli a bizonyítatlan vádakat. A reggeli lap visszafogott, de pontos képet ad a helyzetről, Anna pedig megőrzi a szakmai hitelességét. A kampányfőnök nem érte el a teljes csendet, de a nyilvános vita mérsékeltebb méderben maradt."
+      ],
+      "befejezes": true
+    },
+    "zaras_kiadatlan_valtozat": {
+      "haladas": 100,
+      "fejezetcim": "A Kiadatlan Változat",
+      "bekezdesek": [
+        "Anna úgy dönt, nem engedi nyomdába a szöveget addig, amíg minden szál nem tisztázódik. A reggeli lapszám nélküle jelenik meg, a feszültség pedig a szerkesztőségben marad. Anna megtartotta a saját szakmai mércéjét, még ha ezzel el is engedte a választás előtti pillanatot."
+      ],
+      "befejezes": true
+    },
+    "forras_nyilt": {
+      "haladas": 70,
+      "bekezdesek": [
+        "Anna nem szűri ki a manipuláció gyanúát, hanem nyíltan leírja, hogy a kiszivárgott anyagban hamisított elemek is találhatók, amelyek a választási hangulat befolyásolására szolgálnak. Gábor hűvösen reagál: szerinte ezzel maga a kampány is szembesülni fog a belső hibáival, de a sajtó sem kerülheti el a felelősséget.",
+        "A nyomtatásig már csak egy óra van hátra, és a cikk sorsa az utolsó percekben dől el."
+      ],
+      "dontes": {
+        "kerdes": "Mit lépsz, amikor a nyomda már az utolsó anyagokat várja, a kampányfőnök pedig a reakciókat figyeli?",
+        "valasztasok": [
+          {
+            "szoveg": "Elküldöd a nyílt, a hamisításra is kiterjedő cikket a nyomdába",
+            "kovetkezo": "zaras_nyilt_hamisitas",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "Átírod a hangsúlyt a forrás megbízhatatlanságára, és elhalasztod a vádakat",
+            "kovetkezo": "zaras_ovatos_lap",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "zaras_nyilt_hamisitas": {
+      "haladas": 100,
+      "fejezetcim": "A Nyílt Hamisítás",
+      "bekezdesek": [
+        "A cikk megjelenik a választás előtti reggelen, és nyíltan rávilágít a hamisított adatok szerepére. A politikai viták felersödnek, Anna pedig vállalja a cikk által kiváltott hullámokat. A nyomdagép elindult, az éjszakai feszültség pedig átadta helyét a választási nap zajának."
+      ],
+      "befejezes": true
+    },
+    "zaras_ovatos_lap": {
+      "haladas": 100,
+      "fejezetcim": "Az Óvatos Lap",
+      "bekezdesek": [
+        "Anna inkább a forrás bizonytalanságára helyezi a hangsúlyt, és nem közli a teljes vádat a nyomtatás előtt. A lapszám megjelenik, a közvetlen összecsapás pedig elmarad. Anna úgy érzi, időt nyert, de a kimondatlan kérdések ott maradtak a háttérben."
+      ],
+      "befejezes": true
+    }
+  }
+}

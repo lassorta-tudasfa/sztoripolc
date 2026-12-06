@@ -1,0 +1,243 @@
+{
+  "azonosito": "kiserleti-elme",
+  "cim": "Kísérleti Elme",
+  "kategoria": "etikai-hataratlepesek",
+  "kezdopont": "opening",
+  "befejezesek": [
+    "zaras_nyilt_feljegyzes",
+    "zaras_zart_felulvizsgalat",
+    "zaras_fuggetlen_vizsgalat",
+    "zaras_csendes_tamogatas",
+    "zaras_visszateres",
+    "zaras_megorzott_beke",
+    "zaras_feltart_modszer",
+    "zaras_szukitett_hatar"
+  ],
+  "szakaszok": {
+    "opening": {
+      "haladas": 15,
+      "bekezdesek": [
+        "Kovács Bence három hónapja látja, hogy húga, Eszter szinte felismerhetetlenül megváltozott, mióta a neves pszichiáter, dr. Halász Miklós magánklínikájára jár kezelésre. Eszter korábbi makacssága, humora és határozott véleménye elpárolgott, helyette hűvös, közönyos nyugalom ül az arcán, és olyan múltébeli eseményekről beszél másképp, amelyekről korábban pontosan és szenvedélyesen emlékezett.",
+        "Amikor Bence átveszi húga lakásának kulcsát egy rövid távollét idejére, az íróasztal fiókjában egy kóddal védett hangfelvételt és egy különös, hivatalos kezelési tervtől eltérő naplót talál. A feljegyzések szerint dr. Halász szűk körű, kísérleti módszerrel célzottan elfojtott vagy fájdalmas emlékeket ír felül és alakít át páciensein, hogy csillapítsa a tüneteiket, miközben a beavatkozás a személyiségük alapjait is átrendezi.",
+        "Bence estefélé felkeresi dr. Halászt a csendes, sötét tölgyfaburkolatú rendelőben, ahol a professzor nyugodt, szinte atyai hangon fogadja. „A fájdalom néha csak úgy csillapítható, ha új keretet adunk neki,” mondja halkan Halász, miközben az asztal túloldaláról figyeli Bencét. „Eszter békésebb, mint valaha. Biztos benne, hogy vissza akarja rántani abba, ami összetörte?”",
+        "A rendelő faliórája halkan ketyeg, Bence pedig érzi, hogy ha rosszul lép, a professzor bezárja előtte a kapukat, és húga sorsa végleg összekapcsolódik a kísérlettel."
+      ],
+      "dontes": {
+        "kerdes": "Mit teszel a rendelőben, amikor rájössz, hogy a professzor tudatosan átírta a húgod emlékeit, és a nyugalmára hivatkozik?",
+        "valasztasok": [
+          {
+            "szoveg": "Nyíltan követeled dr. Halásztól a kezelési naplókat és a módszer leírását, hogy lásd, mi történt Eszterrel",
+            "kovetkezo": "szembesites_naplo",
+            "cimke": "batorsag"
+          },
+          {
+            "szoveg": "Óvatosan játszol, nem árulod el, hogy már hallottad a felvételt, és megpróbálsz más páciensek hozzátartozóival kapcsolatba lépni",
+            "kovetkezo": "titkos_kapcsolat",
+            "cimke": "ovatossag"
+          }
+        ]
+      }
+    },
+    "szembesites_naplo": {
+      "haladas": 40,
+      "bekezdesek": [
+        "Bence nem engedi el a kérdést: kijelenti, hogy a huzamosabb személyiségváltozás nem egyszerű gyógyulás, és a naplók átvizsgálását kéri. Dr. Halász arcán egy pillanatra elhalványul a nyugodt mosoly, majd hűvös, jogilag kifogástalan hangon közli, hogy a betegadatok bizalmasak, a kísérleti protokoll pedig etikai bizottsági jóváhagyás előtt áll.",
+        "A professzor megjegyzi, hogy Eszter önként írta alá a beleegyező nyilatkozatot egy olyan állapotban, amelyről Bence talán nem tud minden részletet.",
+        "Amikor Bence kilép a rendelőből, egy ápolónő lép mellé a folyosón, és halkan azt súgja, hogy a klinika egyik archív szobájában őriznek olyan nyers feljegyzéseket, amelyek még nem kerültek be a hivatalos dossziéba."
+      ],
+      "dontes": {
+        "kerdes": "Hogyan lépsz tovább a rendelői elutasítás után, amikor az ápolónő utal a nyers feljegyzésekre?",
+        "valasztasok": [
+          {
+            "szoveg": "Elfogadod az ápolónő segítségét, és megpróbálod megszerezni a nyers feljegyzéseket, mielőtt eltüntetik őket",
+            "kovetkezo": "naplo_archivum",
+            "cimke": "bizalom"
+          },
+          {
+            "szoveg": "Közvetlenül a szakmai kamarához és a felügyeleti hatósághoz fordulsz a felvetett gyanúval, mielőtt bármit magad intéznél",
+            "kovetkezo": "naplo_hatosag",
+            "cimke": "gyanakvas"
+          }
+        ]
+      }
+    },
+    "titkos_kapcsolat": {
+      "haladas": 40,
+      "bekezdesek": [
+        "Bence nem mutatja ki, mennyit tud már a kísérletről, hanem udvariasan elbúcsúzik Halásztól, és másnap felkeres egy másik családot, akiknek a hozzátartozója szintén a professzorhoz járt. A beszélgetés során kiderül, hogy náluk is pontosan ugyanez a mintázat jelent meg: eltűnt a régi, éles reakciókészség, és a múlt egy kulcsfontosságú eseménye teljesen új értelmet kapott a páciens elbeszélésében.",
+        "A családtag elmondja, hogy Halász a kezelések során nemcsak beszélgetett, hanem speciális hipnotikus és gyógyszeres rávezetést alkalmazott, amelyről a hozzátartozók nem kaptak teljes tájékoztatást.",
+        "Délután Eszter váratlanul felhívja Bencét, és halkan megkérdezi, miért kérdezősködik a klinikáról, amikor ő maga végre nem érzi azt a régi szorongást."
+      ],
+      "dontes": {
+        "kerdes": "Mit teszel, amikor a többi családnál is megerősítést nyer a mintázat, Eszter pedig rákérdez a lépéseidre?",
+        "valasztasok": [
+          {
+            "szoveg": "Őszintén elmondod Eszternek, mit találtál a fiókjában, és megkérdezed, ő maga mit érez a változásáról",
+            "kovetkezo": "kapcsolat_eszter",
+            "cimke": "bizalom"
+          },
+          {
+            "szoveg": "Elhallgatod a részleteket Eszter előtt, hogy ne kavard fel, és tovább gyűjtöd a bizonyítékokat a háttérben",
+            "kovetkezo": "kapcsolat_hatter",
+            "cimke": "gyanakvas"
+          }
+        ]
+      }
+    },
+    "naplo_archivum": {
+      "haladas": 70,
+      "bekezdesek": [
+        "Bence az ápolónő útmutatása alapján éjszaka jut be a klinika alagsori irattárába, ahol megtalálja a kezelések pontos hang- és szöveges jegyzeteit. A lapokból világosan kitűnik, hogy a módszer nem csupán tompította a fájdalmas emlékeket, hanem tudatosan átalakította a páciensek önazonosságát, hogy engedelmesebbek és kevésbé ellenállóak legyenek.",
+        "A folyosón ekkor léptek hallatszanak: dr. Halász érkezik le az irattárba, és halkan megkérdezi, mit keres itt Bence ilyen későn.",
+        "Már csak egy lépés választja el Bencét attól, hogy kilépjen az anyaggal, vagy szembesüljön a professzorral."
+      ],
+      "dontes": {
+        "kerdes": "Mit teszel, amikor a nyers feljegyzésekkel a kezedben dr. Halász megjelenik az irattár ajtajában?",
+        "valasztasok": [
+          {
+            "szoveg": "Megtartod az anyagot, szembesíted Halászt a módszer következményeivel, és nyilvánosságra hozod a visszaélést",
+            "kovetkezo": "zaras_nyilt_feljegyzes",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "Visszateszed a mappát, és megpróbálsz békés, szakmai felülvizsgálatot kikényszeríteni a klinikán belül",
+            "kovetkezo": "zaras_zart_felulvizsgalat",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "zaras_nyilt_feljegyzes": {
+      "haladas": 100,
+      "fejezetcim": "A Nyílt Feljegyzés",
+      "bekezdesek": [
+        "Bence megőrzi a feljegyzéseket, és átadja azokat a vizsgáló hatóságoknak és a szakmai grémiumnak. A kísérlet kivizsgálása elindul, Eszter és a többi páciens pedig hosszú, nehéz munkával kezdi visszanyerni a saját hangját. Bence tudja, hogy a nyilvánosság felkavarta a csendet, de megállította a láthatatlan átalakítást."
+      ],
+      "befejezes": true
+    },
+    "zaras_zart_felulvizsgalat": {
+      "haladas": 100,
+      "fejezetcim": "A Zárt Felülvizsgálat",
+      "bekezdesek": [
+        "Bence úgy dönt, nem viszi azonnal külső botrányra az ügyet, hanem belső szakmai vizsgálatot sürget a módszer határai miatt. A klinika módosítja a gyakorlatát, de a múltbeli beavatkozások nyoma megmarad. Bence óvatosabb utat választott, és továbbra is figyelemmel kíséri húga állapotát."
+      ],
+      "befejezes": true
+    },
+    "naplo_hatosag": {
+      "haladas": 70,
+      "bekezdesek": [
+        "Bence azonnal benyújtja a bejelentését a felügyeleti szervekhez és a szakmai kamarához, mellékelve a húga lakásában talált felvételt és a kezelési napló eltéréseit. A hatóságok vizsgálatot indítanak, de az eljárás lassan halad, miközben a klinika vezetősége igyekszik megvédeni az intézmény jó hírét.",
+        "Dr. Halász felhívja Bencét, és higgadt hangon azt mondja, hogy a beavatkozás nélkül Eszter talán nem tudott volna tovább élni a terheivel.",
+        "Bence előtt ott a döntés, hogyan áll ki a saját döntése mellett a bizonytalan átmeneti időszakban."
+      ],
+      "dontes": {
+        "kerdes": "Mit lépsz, amikor a hivatalos vizsgálat elindul, de a professzor az eredményekre hivatkozva kétségbe vonja a lépésedet?",
+        "valasztasok": [
+          {
+            "szoveg": "Kitartasz a bejelentés mellett, és ragaszkodsz a független szakértői vizsgálathoz",
+            "kovetkezo": "zaras_fuggetlen_vizsgalat",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "Elfáradva a hosszas eljárástól, inkább Eszter személyes jóllétére és a közvetlen támogatására összpontosítasz",
+            "kovetkezo": "zaras_csendes_tamogatas",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "zaras_fuggetlen_vizsgalat": {
+      "haladas": 100,
+      "fejezetcim": "A Független Vizsgálat",
+      "bekezdesek": [
+        "Bence kitart a független szakértői ellenőrzés mellett, ami feltárja a módszer etikai és szakmai határátlépéseit. A vizsgálat lezárása után új keretek születnek, Bence pedig úgy érzi, kiállt azokért, akik nem tudtak önállóan tiltakozni."
+      ],
+      "befejezes": true
+    },
+    "zaras_csendes_tamogatas": {
+      "haladas": 100,
+      "fejezetcim": "A Csendes Támogatás",
+      "bekezdesek": [
+        "Bence hátrébb lép a hivatalos csatáktól, és minden figyelmét a húga mindennapi támogatására fordítja. A vizsgálat a maga medrében halad tovább, Bence pedig a csendes jelenlétet választja a nyilvános harc helyett."
+      ],
+      "befejezes": true
+    },
+    "kapcsolat_eszter": {
+      "haladas": 70,
+      "bekezdesek": [
+        "Bence leül Eszterrel, és őszintén elmondja neki, mit talált a fiókjában, valamint azt, milyen változásokat vett észre rajta az elmúlt hetekben. Eszter először zavartan hallgat, majd a szemében megjelenik egy halvány bizonytalanság: elismeri, hogy vannak napok, amikor úgy érzi, mintha egy másik ember emlékeit mesélné el.",
+        "„Néha nem fáj a múlt,” mondja halkan Eszter, „de mintha már nem is az én életem lenne, amire visszagondolok.”",
+        "Bence látja, hogy húga még mindig fél attól, mi vár rá, ha elengedi ezt a mesterséges nyugalmat."
+      ],
+      "dontes": {
+        "kerdes": "Mit teszel, amikor Eszterben is felmerül, hogy a nyugalom ára a saját múltjának elidegenítése volt?",
+        "valasztasok": [
+          {
+            "szoveg": "Támogatod Esztert abban, hogy kilépjen a kísérleti kezelésből, és közösen keressetek független segítséget",
+            "kovetkezo": "zaras_visszateres",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "Tiszteletben tartod Eszter jelenlegi állapotát, és nem erőlteted a kezelés megszakítását a beleegyezése nélkül",
+            "kovetkezo": "zaras_megorzott_beke",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "zaras_visszateres": {
+      "haladas": 100,
+      "fejezetcim": "A Visszatérés",
+      "bekezdesek": [
+        "Eszter elhatározza, hogy megszakítja a kísérleti kezelést, és Bence segítségével független szakemberhez fordul. A felépülés lassú és fáradságos, de a régi, valódi énjének darabjai fokozatosan visszatérnek."
+      ],
+      "befejezes": true
+    },
+    "zaras_megorzott_beke": {
+      "haladas": 100,
+      "fejezetcim": "A Megőrzött Béke",
+      "bekezdesek": [
+        "Bence nem kényszeríti rá Eszterre a hirtelen változást, hanem mellette marad, és figyeli a fejleményeket. A csendes mindennapok megmaradnak, miközben Bence tudja, hogy a döntés súlya még sokáig velük marad."
+      ],
+      "befejezes": true
+    },
+    "kapcsolat_hatter": {
+      "haladas": 70,
+      "bekezdesek": [
+        "Bence nem avatja be azonnal Esztert, hanem tovább gyűjti a dokumentumokat és a többi páciens tapasztalatait, hogy szilárd alapot teremtsen a beavatkozáshoz. A nyomokból kirajzolódik, hogy a módszert több esetben is a hozzátartozók tudta nélkül alkalmazták.",
+        "Amikor Bence újra találkozik dr. Halásszal, a professzor már észreveszi, hogy a férfi többet tud a felszínnél."
+      ],
+      "dontes": {
+        "kerdes": "Mit lépsz, amikor összeáll a kép a háttérben, a professzor pedig figyeli a mozdulataidat?",
+        "valasztasok": [
+          {
+            "szoveg": "Nyíltan elétárod az összegyűjtött tényeket, és követeled a módszer azonnali leállítását",
+            "kovetkezo": "zaras_feltart_modszer",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "Csak a húgodat érintő részeket kezeled, és nem viszed tovább a többi esetet a nyilvánosság elé",
+            "kovetkezo": "zaras_szukitett_hatar",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "zaras_feltart_modszer": {
+      "haladas": 100,
+      "fejezetcim": "A Feltárt Módszer",
+      "bekezdesek": [
+        "Bence nyilvánosságra hozza az összegyűjtött összefüggéseket, ami elindítja a kísérlet kivizsgálását. A szakmai és etikai viták felersödnek, Bence pedig úgy érzi, megtette, amit a felelősség megkövetelt."
+      ],
+      "befejezes": true
+    },
+    "zaras_szukitett_hatar": {
+      "haladas": 100,
+      "fejezetcim": "A Szűkített Határ",
+      "bekezdesek": [
+        "Bence csak a húga ügyében lép fel, és nem terjeszti ki a lépéseit a többi családra. A helyzet rendeződik a közvetlen környezetében, miközben a tágabb kérdések nyitva maradnak."
+      ],
+      "befejezes": true
+    }
+  }
+}

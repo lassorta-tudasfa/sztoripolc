@@ -1,0 +1,36 @@
+{
+  "azonosito": "akik-a-melyben-rekedtek",
+  "cim": "Akik a Mélyben Rekedtek",
+  "kategoria": "hetkoznapi-szuperhosok",
+  "kezdopont": "opening",
+  "befejezesek": [],
+  "szakaszok": {
+    "opening": {
+      "haladas": 15,
+      "bekezdesek": [
+        "A dörrenés egy pillanat alatt sötétségbe borítja a szerelvényt. Panna a padlón találja magát, a füle cseng, körülötte pánikban kiabáló utasok árnyai mozognak a vészvilágítás gyér fényében.",
+        "Az alagút egy szakasza beomlott a metró mögött. Előre nem lehet menni, hátra sem: a szerelvény két beomlás közé szorult, mélyen a felszín alatt.",
+        "Panna sosem gondolta volna magáról, hogy vészhelyzetben bárki is rá figyelne, de amikor felkiál, hogy mindenki üljön le és maradjon nyugton, a kocsiban félig-meddig engedelmeskedni kezdenek neki.",
+        "A levegő már most nehezebbnek tűnik, mint kellene. Valaki kiszámolja: két órájuk van, mielőtt az oxigénszint veszélyes szintre csökken a zárt kocsiban, hacsak a mentők nem érik el őket előbb.",
+        "A kocsi végében egy férfi a padló alá szorult, a lába beékelődött egy eltört ülés fémvázába. Minden mozdulatnál felszisszen, és a vér lassan szivárog a nadrágján keresztül.",
+        "Panna odakúszik hozzá, és próbálja felmérni, mennyire súlyos a sérülés. Egy rosszul kivitelezett mozdulat tovább károsíthatja a lábat, vagy akár el is vágathatja az egyetlen még ép eret, ami a vérzést fékezi."
+      ],
+      "dontes": {
+        "felirat": "Válassz! · A beszorult utas",
+        "kerdes": "Mit teszel, amikor egy utas lába beszorul az eltört ülésvázba, és vérzik?",
+        "valasztasok": [
+          {
+            "szoveg": "Megpróbálod saját kezűleg kiszabadítani, amíg van rá esély",
+            "kovetkezo": null,
+            "cimke": "cselekvo"
+          },
+          {
+            "szoveg": "Inkább elállítod a vérzést, és megvárod a szakképzett segítséget",
+            "kovetkezo": null,
+            "cimke": "tureto"
+          }
+        ]
+      }
+    }
+  }
+}

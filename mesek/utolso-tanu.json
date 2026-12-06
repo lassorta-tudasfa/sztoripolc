@@ -1,0 +1,381 @@
+{
+  "azonosito": "utolso-tanu",
+  "cim": "Utolsó Tanú",
+  "kategoria": "rejtely",
+  "kezdopont": "opening",
+  "befejezesek": [
+    "zaras_napkelte",
+    "masodik_bizalom_visszavonul",
+    "masodik_bizalom_azonnal",
+    "kapu_egyedul",
+    "kapu_raffaele",
+    "csonak_zaras",
+    "valaszut_eltunik",
+    "valaszut_ugyved"
+  ],
+  "szakaszok": {
+    "opening": {
+      "haladas": 15,
+      "bekezdesek": [
+        "A ház csendje nem a békéé. Olyan csend ez, amilyen csak azután száll egy épületre, hogy valaki kilehelte a lelkét benne, és mindenki más azon gondolkodik, mennyi ideje van, mire a hír kiszivárog.",
+        "Vivien a dolgozószoba ajtajában áll, még mindig abban a fekete kosztümben, amit a ma esti vacsorára vett fel. A padlón vörös folt sötétlik a perzsaszőnyegen, de a holttestet már elvitték. De Luca úr fél órája még élt, most már csak egy hiány a házban, amit mindenki érez, de senki nem mond ki.",
+        "Hat óra van napkeltéig. Ennyi idő maradt hátra, mire a villa kapuit lezárják, mire a rivális ág trónörököse Salvatore (aki sosem bocsátotta meg apjának, hogy a céget egy kívülálló jogásznőre bízta) átveszi az irányítást, és mindenkit kirak, akit nem akar a házban látni. Vivien mindenképpen rajta van ezen a listán.",
+        "A válasz a széfben van. Az igazi végrendelet nem az, amit Salvatore ügyvédei már az asztalra tettek.",
+        "\"Tudod, hol a számkombináció?\" A hang mögüle jön, mély és rekedt, és Vivien szíve egy ütemet kihagy, mielőtt megfordulna.",
+        "Raffaele. A fekete bárány. A tökéletes Soldato. Azt beszélik róla, hogy ő az, akit a családfő akkor hív, amikor egy probléma nem oldható meg aláírással, és most itt áll az ajtóban.",
+        "Kabátja még mindig nedves az éjszakai esőtől, szemében valami, ami nem egészen gyász, inkább egyfajta éber, vadállati figyelem.",
+        "\"Tudom,\" mondja Vivien, és meglepi, hogy a hangja nem remeg. \"De ha téged látnak itt velem, mindketten holtak vagyunk napkeltéig.\"",
+        "\"Akkor jobb, ha sietünk.\"",
+        "A folyosón már hallani a léptek zaját, Salvatore emberei közelednek. Vivien beljebb húzza Raffaelét a szobába, és becsukja mögöttük az ajtót. A zár kattanása brutál hangosnak tűnik a csendben.",
+        "A festmény mögötti széf nehezen nyílik, de végül feltárul. Belül egy lepecsételt borítékban ott a dokumentum, amiért mindketten idejöttek.",
+        "Vivien kibontja. Olvassa. És valami megfagy benne.",
+        "A birtok, a vagyon, az egész dinasztia irányítása nem Salvatoréra, nem is egy harmadik örökösre száll. Hanem rá. De Luca az utolsó éjszakáján, tanúk nélkül, mindent ráhagyott arra a nőre, akiben jobban megbízott, mint a saját vérében.",
+        "Raffaele még nem tudja. A szeme a nőén, keresi a választ az arcán.",
+        "\"Mi az?\" kérdezi halkan. \"Mit találtál?\"",
+        "Vivien keze megremeg a papíron. Odakint egyre hangosabbak a léptek."
+      ],
+      "dontes": {
+        "felirat": "Válassz! · A végrendelet",
+        "kerdes": "Te mit tennél Vivien helyében?",
+        "valasztasok": [
+          {
+            "szoveg": "Elmondanád Raffaelénak az igazságot",
+            "kovetkezo": "megmutatja",
+            "cimke": "bizalom"
+          },
+          {
+            "szoveg": "Eldugnád a papírt, és hazudnál neki",
+            "kovetkezo": "eldugja",
+            "cimke": "gyanakvas"
+          }
+        ]
+      }
+    },
+    "megmutatja": {
+      "haladas": 45,
+      "bekezdesek": [
+        "Vivien a kezébe nyomja a lapot. Nincs ideje mérlegelni, hazudni, taktikázni. Ha valakiben bíznia kell ezen az éjszakán, az nem lehet más, mint az egyetlen ember a házban, akinek nincs oka megjátszani magát.",
+        "Raffaele elolvassa. Egyszer, aztán még egyszer. Mintha a betűk másodjára más sorrendbe álltak volna össze. Az arca nem árul el semmit, és ez ijesztőbb, mintha bármilyen indulat lenne.",
+        "\"Tudtad?\" kérdezi végül, és a hangja most nem egy bérgyilkosé. Inkább egy emberé, aki most jött rá, hogy valaki, akit alig ismert, többet gondolt róla, mint a saját fia.",
+        "\"Nem,\" mondja Vivien. \"Fogalmam sem volt.\"",
+        "Raffaele bólint, lassan, mintha ez a mozdulat elég idő lenne ahhoz, hogy újra összerakja magát. \"Akkor most már tudod, miért kell innen kijuttatnom téged élve.\"",
+        "Valami megváltozik köztük ebben a pillanatban. Nem a bizalom, az még túl korai szó lenne, hanem a felismerés, hogy a következő hat órában csak egymásra számíthatnak. Amikor Raffaele a karjánál fogva kihúzza a folyosóra, a keze egy pillanattal tovább marad rajta, mint szükséges lenne, és Vivien nem húzódik el.",
+        "A ház túlsó szárnyában van egy szoba, amiről csak a család legbelső köre tud. Egy páncélozott, ablaktalan panikszoba. Még De Luca építtette évekkel ezelőtt, arra az esetre, ha egyszer pont egy ilyen éjszaka jönne el. Raffaele ide vezeti és betuszkolja mindkettejüket, mielőtt a folyosó végén felbukkanó árnyak észrevennék őket.",
+        "Az ajtó becsukódik. A szoba szűk, alig két méter széles, tele régi aktákkal és egy villogó biztonsági monitorral, ami a ház külső kameráit mutatja. Odakint Salvatore emberei már a kertet pásztázzák.",
+        "Idebent viszont csak a két légzésük hallatszik, túl közel egymáshoz ahhoz, hogy bármelyikük ne vegye észre.",
+        "\"Ha ez igaz,\" mondja Raffaele halkan, a sötétben is érezhető tekintettel, \"akkor mostantól te vagy a legveszélyesebb ember ebben a házban. Veszélyesebb, mint Salvatore valaha is lesz.\"",
+        "\"És te?\" kérdezi Vivien. \"Te kinek dolgozol most már?\"",
+        "A férfi nem válaszol azonnal. Ehelyett közelebb lép, elég közel ahhoz, hogy Vivien érezze a bőrén az esőillatot, ami még mindig ott van a kabátján. \"Azt hiszem,\" mondja végül, \"ma éjjel csak neked.\"",
+        "A monitoron az egyik kamerakép eltűnik. Aztán a második. Valaki elvágja a vezetékeket, odakint. Módszeresen. Egyre inkább közelebb jőve.",
+        "Raffaele elhúzódik az ajtótól, keze a derekára csatolt fegyveren. \"Mennünk kell. Most.\"",
+        "De már késő. Odakint fojtott robbanás hallatszik, aztán égett szag kúszik be az ajtó alatti résen. Valaki felgyújtotta a szárny folyosóját, hogy kifüstöljön mindenkit, aki benne rekedt, nem törődve emberi élettel.",
+        "A füst már a résnél gomolyog. Egyetlen kijáratuk a folyosón át vezet, pontosan arra, amerre a tűz terjed, és Vivien kezében még mindig ott a végrendelet. Az egyetlen bizonyíték, ami mindent eldönthet, hogyha valaha kijutnak innen élve."
+      ],
+      "dontes": {
+        "felirat": "Válassz! · A csapda",
+        "kerdes": "Te hogyan döntenél a helyében?",
+        "valasztasok": [
+          {
+            "szoveg": "Feláldoznád a dokumentumokat",
+            "kovetkezo": "aldozat",
+            "cimke": "ovatossag"
+          },
+          {
+            "szoveg": "Mindenáron megmentenéd a papírokat",
+            "kovetkezo": "megmentett_irat",
+            "cimke": "batorsag"
+          }
+        ]
+      }
+    },
+    "aldozat": {
+      "haladas": 75,
+      "bekezdesek": [
+        "Vivien nem gondolkodik tovább. A papírokat egy pillanat alatt az asztalra dobja, és két kézzel megragadja a legközelebbi szekrényt, hogy együtt dönthessék a folyosóra vezető ajtó elé. Raffaele ránéz, nem kérdez semmit, csak nekifeszül a bútornak.",
+        "A füst már a torkukat marja, mire az ajtó végre engedni kezd. Raffaele lövése szétrobbantja a zsanért, és eltávolítja a maradék akadályt az útból. A folyosó túlsó vége lángban áll, de az oldalsó kijárat, amit csak a személyzet használ, még szabad.",
+        "\"Erre,\" mondja Raffaele, és megfogja Vivien kezét.",
+        "Futnak. A konyhán át, ahol a tűzjelző vadul sivít, aztán egy hátsó lépcsőn le, egészen a kikötőig, ahol a víz nyugodtan csillog a holdfényben. Mintha a néhány méterre innen dúló klánháború nem is lenne karnyújtásnyira.",
+        "A papírok elvesztek a füstben. Vivien tudja, hogy most csak a szava van, semmi más, amivel bizonyíthatná, mi állt a végrendeletben.",
+        "\"Elveszett,\" mondja, és maga is meglepődik, mennyire nyugodtan hangzik. \"Minden, amit megtudtunk, odabent maradt.\"",
+        "Raffaele a vízre néz, aztán vissza a lángoló házra. \"Akkor most már csak az emlékezetedben létezik. Salvatore tudni fogja, hogy valami hiányzik, és azt is, hogy te vagy az egyetlen, aki tudja, mi volt az.\"",
+        "A dokk végén egy csónak ring. Mellette egy alak áll, eddig nem volt kivehető az éjjeli ködben. Teresa az, a házvezetőnő. Évtizedek óta szolgálja a családot. Talán ő az egyetlen másik ember a birtokon, aki ismeri a valódi erőviszonyokat.",
+        "\"Láttam, mi történt,\" mondja Teresa csendesen. \"Azt is tudom, mit tartalmazott az a boríték, mert ott voltam, amikor De Luca úr megírta.\"",
+        "Vivien szíve összeszorul. \"Teresa, ezt tanúként is megerősítené?\"",
+        "\"Hát persze,\" bólint Teresa, \"ha hajlandó vagy napkelte előtt szembenézni Salvatoréval, és nyilvánosan bejelenteni az igazságot, mielőtt magához ragadja az irányítást. Vagy elmehetsz most ezzel a csónakkal, és hagyod, hogy Salvatore azt higgye, győzött.\"",
+        "Raffaele hallgat. A választás most már nem csak Vivien döntése. A férfi is érintett benne. Mindketten tudják, hogy napkeltéig nincs több idő mérlegelni."
+      ],
+      "dontes": {
+        "felirat": "Válassz! · A hatalom",
+        "kerdes": "Mit választanál, ha rajtad múlna?",
+        "valasztasok": [
+          {
+            "szoveg": "Szembenéznél Salvatoréval, Teresa tanúságára építve",
+            "kovetkezo": "zaras_napkelte",
+            "cimke": "batorsag"
+          },
+          {
+            "szoveg": "Elmenekülnél a csónakkal",
+            "kovetkezo": "csonak_zaras",
+            "cimke": "ovatossag"
+          }
+        ]
+      }
+    },
+    "zaras_napkelte": {
+      "haladas": 100,
+      "fejezetcim": "Napkelte",
+      "bekezdesek": [
+        "Vivien Teresa felé biccent. A félelem még ott van benne, de már nem ura a mozgásának. \"Szembenézek vele,\" mondja, és a hangjában most nincs reszketés. \"Nem rejtőzködöm tovább az igazság elől, ami alapjaiban változtatja meg az életem.\"",
+        "Raffaele ránéz, hosszú pillanatig, mintha utoljára számolna valamit. \"Akkor melletted állok,\" mondja. \"Nem mint testőr. Hanem valaki, aki tudja, hogy ezentúl neki sem mindegy, ki irányítja ezt a családot.\"",
+        "A kert félórával később megtelik különféle emberekkel. Salvatore a teraszon áll. A tűz fekete füstje még mindig a levegőben gomolyog a ház egyik szárnya fölött. Amikor meglátja Vivient, az arcán először megkönnyebbülés fut át. Utána gyanú.",
+        "\"Azt hittem, odabent maradtál,\" mondja, és a hangjában van valami, ami nem egészen öröm.",
+        "\"Majdnem,\" feleli Vivien. \"De előbb megtudtam, mit tartalmazott az a boríték, ami neked eddig nem volt fontos elolvasni.\"",
+        "Teresa előlép. A hangja most nem a házvezetőnőé. Valakié, aki évtizedeken át hallgatott, és most eldöntötte, hogy nincs tovább csend. \"Jelen voltam, amikor De Luca úr megírta a végrendeletét. Saját kezűleg, tanúk nélkül. Nem bízott abban, hogy a család elfogadná az akaratát, ha időben megtudná. A birtok Viviené.\"",
+        "Salvatore arca megmerevedik. Körülnéz, az embereit keresi. Senki sem mozdul. Teresa szavai már elérték azokat is, akik eddig csak az ő parancsait várták.",
+        "\"Ezt bizonyítsd,\" mondja végül, de a hangjában már nincs az a biztonság, amivel a kertbe lépett.",
+        "\"Bizonyítani fogom,\" mondja Vivien. \"Előtted, a család előtt, és ha kell, bíróság előtt is. De napkeltére már mindenki tudni fogja, hogy ki az igazi La donna capo.\"",
+        "A nap első sugarai épp akkor érik el a teraszt. Salvatore megfordul, és elindul a kapu felé. Szavak nélkül. Nincs mit mondania egy olyan házban, amihez már nincs köze.",
+        "Raffaele Vivien mellé lép. \"Ez nem lesz egyszerű innentől,\" mondja csendesen.",
+        "\"Nagyon nem,\" biccent Vivien, de a napfény már az arcát éri. \"De legalább én döntöm el, mi következzen ezután.\""
+      ],
+      "befejezes": true
+    },
+    "eldugja": {
+      "haladas": 45,
+      "bekezdesek": [
+        "Vivien gyorsan dönt. Visszacsúsztatja a papírt a borítékba, és a belső zsebébe rejti, mielőtt Raffaele közelebb lépne.",
+        "\"Mi az?\" ismétli a férfi, és a hangja most élesebb.",
+        "\"Semmi fontos,\" mondja Vivien. \"Egy régi levél. De Luca magánügyei.\"",
+        "Raffaele nem hisz neki. Ez látszik az arcán. De nincs ideje vitatkozni, mert a folyosón már hallani az egyre közeledő lépteket.",
+        "Menekülnünk kell, mondja a férfi, és a karjánál fogva húzza Vivient a folyosó felé. A tekintete egy pillanatra megáll a nő zsebén, mintha pontosan tudná, hova tűnt a papír.",
+        "Raffaele egy rejtett ajtóhoz húzza Vivient a ház túlsó szárnyában. Mögötte egy páncélozott, ablaktalan szoba, amiről csak a család legbelső köre tud.",
+        "Évekkel ezelőtt De Luca építtette, pontosan egy ilyen éjszakára. Az ajtó bezáródik mögöttük. Idebent csak a biztonsági monitor fénye világít. Salvatore emberei már a kertet pásztázzák.",
+        "\"Mutasd meg!\" mondja Raffaele csendesen. \"Tudom, hogy valamit találtál abban a széfben.\"",
+        "Vivien nem válaszol azonnal. Minden ösztöne azt súgja, hogy ne bízzon senkiben ezen az éjszakán, még abban sem, aki éppen az életét menti.",
+        "\"Ha megmutatom,\" mondja végül, \"tudnod kell, hogy ez mindent megváltoztat köztünk. Te De Luca embere vagy.\"",
+        "\"Voltam,\" feleli Raffaele. \"Ma éjjel már nem tudom, hogy kinek dolgozom.\"",
+        "Odakintről füst áramlik be az ajtó alatti résen. Valaki felgyújtotta a folyosót, hogy kifüstöljön mindenkit, aki benne rekedt. Egyetlen kijáratuk van, és már nincs sok idejük."
+      ],
+      "dontes": {
+        "felirat": "Válassz! · A bizalom",
+        "kerdes": "Te mit kockáztatnál meg a helyében?",
+        "valasztasok": [
+          {
+            "szoveg": "Végre megmutatnád Raffaelénak a végrendeletet",
+            "kovetkezo": "zaras_masodik_bizalom",
+            "cimke": "bizalom"
+          },
+          {
+            "szoveg": "Továbbra is titkolnád, és egyedül próbálnál kijutni",
+            "kovetkezo": "egyedul_ut",
+            "cimke": "gyanakvas"
+          }
+        ]
+      }
+    },
+    "zaras_masodik_bizalom": {
+      "haladas": 80,
+      "fejezetcim": "A második bizalom",
+      "bekezdesek": [
+        "Vivien előhúzza a borítékot. A keze már nem reszket, amikor Raffaele kezébe adja.",
+        "A férfi elolvassa. Nem kérdez semmit, csak bólint, és visszaadja a papírt. \"Ezért érdemes volt hazudnod,\" mondja. \"De most már ne tedd többé.\"",
+        "\"Nem fogom,\" feleli Vivien.",
+        "Raffaele az ajtóhoz lép, és a vállával nekifeszül. A zsanér enged, a füst beomlik a résen, de a folyosó végén még szabad az út. Futnak, kéz a kezet fogva, át a lángoló szárnyon, ki a kertbe, ahol a levegő hirtelen tiszta és hideg.",
+        "Salvatore már ott vár rájuk, az emberei körülálltak egy kört. Látja a füstöt a mellettük lévő szárnyon, látja Vivien kezében a borítékot, és valami megváltozik az arcán.",
+        "\"Mi ez?\" kérdezi, de a hangja most nem olyan biztos, mint korábban volt.",
+        "Vivien nem válaszol azonnal. Tudja, hogy bármit mond most, az dönt mindenről, és hogy nincs még minden bizonyítéka, amire szüksége lenne egy nyilvános szembesítéshez.",
+        "\"A válasz,\" mondja végül. \"De nem itt mondom el. Nem ma éjjel.\"",
+        "Salvatore arca most elbizonytalanodik. A kert csendjében senki nem mozdul, és a tűz fekete füstje lassan szétoszlik a hajnali fényben.",
+        "Raffaele Vivien mellé lép. \"Mit teszünk most?\" kérdezi halkan. \"Itt és most dönthetünk, vagy várhatunk, amíg erősebb a kezünkben a bizonyíték.\""
+      ],
+      "dontes": {
+        "felirat": "Válassz! · A visszavonulás",
+        "kerdes": "Mit tennél, Raffaelével az oldaladon?",
+        "valasztasok": [
+          {
+            "szoveg": "Elmennétek, hogy felkészülve térjetek vissza",
+            "kovetkezo": "masodik_bizalom_visszavonul",
+            "cimke": "ovatossag"
+          },
+          {
+            "szoveg": "Most azonnal nyilvánosan bejelentenéd az igazadat",
+            "kovetkezo": "masodik_bizalom_azonnal",
+            "cimke": "batorsag"
+          }
+        ]
+      }
+    },
+    "masodik_bizalom_visszavonul": {
+      "haladas": 100,
+      "fejezetcim": "Felkészülve",
+      "bekezdesek": [
+        "Vivien bólint. \"Felkészülve,\" mondja. \"De tényleg felkészülve, nem csak szavakban.\"",
+        "Raffaele nem vár tovább engedélyre. Kézen fogva vezeti ki a kerten át, egy oldalkapuhoz, amit az éjszaka folyamán senki sem őrzött, mert senki sem gondolta, hogy valaki épp most próbál kijutni, nem bejutni.",
+        "Egy óra múlva egy vidéki fogadó szobájában ülnek, a boríték az asztalon, és Vivien először tudja alaposan átnézni, mi mindent tartalmaz valójában a végrendelet.",
+        "\"Ehhez ügyvéd kell,\" mondja Raffaele. \"Valaki, aki nem tartozik se neked, se Salvatorénak.\"",
+        "\"Ismersz ilyet?\" kérdezi Vivien.",
+        "\"Egyet,\" feleli a férfi. \"De Luca sosem bízott benne eléggé ahhoz, hogy bevonja. Ami azt jelenti, talán pont ő az, akiben most bízhatunk.\"",
+        "Három nap alatt összeállítják, amire szükségük van: tanúkat, dokumentumokat, egy jogi utat, ami nem omlik össze az első kifogásra. Amikor végül visszatérnek a birtokra, nem sietve, hanem magabiztosan lépnek be a kapun.",
+        "Salvatore látja őket a teraszról, és az arcán már nem félelem fut át, hanem valami rosszabb: a bizonyosság, hogy elkésett.",
+        "\"Most már készen állok,\" mondja Vivien, és a hangjában nincs többé remegés."
+      ],
+      "befejezes": true
+    },
+    "masodik_bizalom_azonnal": {
+      "haladas": 100,
+      "fejezetcim": "Napfelkelte, most",
+      "bekezdesek": [
+        "Vivien megrázza a fejét. \"Nem megyünk el,\" mondja. \"Ha most elmegyünk, Salvatorénak lesz ideje mindent elrendezni, mire visszatérünk.\"",
+        "Raffaele arca megfeszül, de nem vitatkozik. \"Akkor most,\" mondja.",
+        "Vivien előrelép, a boríték a kezében, és a hangja hangosabb lesz, mint ameddig ezen az éjszakán bármikor is engedte magának. \"Mindenki hallja ezt,\" mondja. \"De Luca végrendelete szerint a birtok engem illet. Nem Salvatorét.\"",
+        "A kertben megáll a mozgás. Salvatore emberei egymásra néznek, mintha várnák, ki szólal meg először.",
+        "\"Ezt bizonyítsd,\" mondja Salvatore, de a hangja most remeg, nem Viviené.",
+        "\"Itt a boríték,\" mondja Vivien, és felmutatja. \"De Luca kézírása. Ha valaki kétségbe vonja, álljon ide, és nézze meg közelről.\"",
+        "Senki sem mozdul. A csend hosszabbra nyúlik, mint amennyit Vivien el tudott volna viselni néhány órával korábban.",
+        "Raffaele mellé lép, és most először nem suttogva beszél. \"Hallottátok,\" mondja. \"Ennyi volt.\"",
+        "Salvatore arca megkeményedik, aztán elfordul. Nem azért, mert elfogadja a vereséget, hanem mert tudja, hogy ezen a reggelen senki sem fog mellé állni.",
+        "A nap felkel a birtok fölött, és Vivien ott áll, ahol néhány órával korábban még félt megállni."
+      ],
+      "befejezes": true
+    },
+    "megmentett_irat": {
+      "haladas": 80,
+      "fejezetcim": "A megmentett irat",
+      "bekezdesek": [
+        "Vivien nem engedi el a papírokat. Ujjai görcsösen szorítják a borítékot, miközben a füst már a torkát marja. Raffaele egy pillanatig farkasszemet néz vele, aztán bólint, mintha pontosan tudná, hogy ezzel a döntéssel most nem lehet vitatkozni.",
+        "\"Akkor az ablakon át,\" mondja a férfi, és egy nehéz díszszekrényhez húzza Vivient. A szekrény mögött keskeny ablak nyílik a kert felé, elég magasan ahhoz, hogy senki ne gondolja, valaki erre próbálna kijutni.",
+        "Raffaele kirúgja az üveget. A huzat azonnal belekap a lángokba a hátuk mögött, és egy pillanatra minden fényesebb lesz, mint a nappal.",
+        "\"Ugorj,\" mondja, és már löki is Vivient kifelé. A nő a bokrok közé zuhan, a papírokat a mellkasához szorítva, mintha ez volna az egyetlen dolog, ami még élő marad belőle ezen az éjszakán.",
+        "Raffaele követi, egy másodperccel később, és már a földön fekve veszi csak észre, hogy a karja végigégett. Nem szól róla.",
+        "\"Menni kell,\" mondja Vivien, és talpra rángatja. A kert másik végén egy szolgálati kapu, amit csak a kertészek használnak. Azon át kijutnak az útra, mielőtt bárki is utánuk eredne.",
+        "Hajnalra a boríték még mindig megvan, enyhén megperzselt sarkokkal, de minden betű olvasható rajta. Vivien az autóban ül, a kezében tartja, és először érzi úgy, hogy ez most már nem csak egy papír. Hanem egy fegyver, amivel visszavághat.",
+        "\"Mi lesz most?\" kérdezi Raffaele, miközben beköti a sebét egy elsősegélydobozból előkapart kötéssel.",
+        "\"Most elviszem Salvatoréhoz,\" mondja Vivien. \"Nem titokban, nem alkudozva. A kezébe adom, és nézem, ahogy rájön, hogy mindennek vége.\""
+      ],
+      "dontes": {
+        "felirat": "Válassz! · A kapu",
+        "kerdes": "Te mire mernéd rábízni a bizonyítékot?",
+        "valasztasok": [
+          {
+            "szoveg": "Bemennél egyedül a bizonyítékkal",
+            "kovetkezo": "kapu_egyedul",
+            "cimke": "batorsag"
+          },
+          {
+            "szoveg": "Raffaelét küldenéd be helyetted",
+            "kovetkezo": "kapu_raffaele",
+            "cimke": "bizalom"
+          }
+        ]
+      }
+    },
+    "kapu_egyedul": {
+      "haladas": 100,
+      "fejezetcim": "A bejelentés",
+      "bekezdesek": [
+        "Vivien a kapuhoz lép. Nem kér segítséget, nem vár Raffaelétől engedélyt, csak belép a birtok udvarára, ahol Salvatore emberei már gyülekeznek a hajnali fényben.",
+        "\"Mit keresel itt?\" kérdezi Salvatore, amikor meglátja.",
+        "Vivien felmutatja a borítékot. \"Azt, ami jogosan az enyém,\" mondja. \"És azt, amit te eddig megpróbáltál eltitkolni előlem.\"",
+        "Salvatore egy pillanatra elbizonytalanodik, aztán az emberei felé néz, mintha parancsot várna tőlük, amit senki sem ad ki helyette.",
+        "\"Ez hamisítvány,\" mondja végül, de nem elég határozottan ahhoz, hogy bárki is elhiggye.",
+        "Vivien közelebb lép, és a hangja most nyugodt, szinte fáradt, mintha az egész éjszaka súlya egyetlen mondatban csúcsosodna ki. \"Akkor hívd ide az ügyvédet, és bizonyítsd be.\"",
+        "Senki sem mozdul. Salvatore arcán először jelenik meg valódi félelem ezen az éjszakán.",
+        "Raffaele a kapuban marad, nem lép közelebb, de a tekintete nem hagyja el Vivient egyetlen pillanatra sem. Tudja, hogy ezúttal a nőnek kell egyedül végigvinnie, és hogy ha most beavatkozna, mindent elvenne tőle, amit az éjszaka folyamán visszaszerzett.",
+        "Napkeltére Vivien egyedül áll a birtok közepén, a boríték még mindig a kezében, és tudja, hogy bármi történjen is ezután, ezt a pillanatot senki sem veheti el tőle."
+      ],
+      "befejezes": true
+    },
+    "kapu_raffaele": {
+      "haladas": 100,
+      "fejezetcim": "A küldött",
+      "bekezdesek": [
+        "Vivien megáll a kapu előtt. \"Nem,\" mondja. \"Ha bemegyek, Salvatore azt fogja hinni, ez most csak köztem és közte dől el. Pedig nem.\"",
+        "Raffaele ránéz, és először nem kérdez vissza. \"Biztos vagy benne?\"",
+        "\"Nem teljesen,\" vallja be Vivien. \"De benned igen.\"",
+        "A férfi elveszi tőle a borítékot, és egy pillanatra megáll, mintha mérlegelné a súlyát a kezében. Aztán bólint, és elindul a kapu felé, egyenes háttal, mintha egész életében erre a pillanatra készült volna.",
+        "Vivien a bokrok közül figyeli, ahogy Raffaele odalép Salvatoréhoz, és a kezébe nyomja a borítékot. Nem hall mindent, amit mondanak, csak Salvatore arcát látja, ahogy fokozatosan elveszti a biztonságát.",
+        "Amikor Raffaele visszafordul, Vivien előlép a rejtekéből. A kert minden szeme most rajta van, de már nem fél tőle.",
+        "\"Ő mondta el helyetted?\" kérdezi valaki a tömegből.",
+        "\"Igen,\" feleli Vivien. \"Mert megbíztam benne. Ez is egy válasz, nem csak a boríték.\"",
+        "Raffaele mellé lép, és a keze egy pillanatra megkeresi Vivienét. Senki sem szól semmit, de mindenki érti, mi változott meg ezen az éjszakán."
+      ],
+      "befejezes": true
+    },
+    "csonak_zaras": {
+      "haladas": 100,
+      "fejezetcim": "A csónak",
+      "bekezdesek": [
+        "Vivien a csónakra néz, aztán vissza a lángoló házra. Valami megszakad benne, amit eddig szorosan tartott: a kötelezettség érzése, hogy be kell fejeznie, amit De Luca rábízott.",
+        "\"Menjünk,\" mondja halkan, és Raffaele felé nyújtja a kezét.",
+        "Teresa nem próbálja lebeszélni. Csak bólint, mintha pontosan értené, mit jelent ez a döntés. \"Akkor vigyázzatok magatokra,\" mondja, és ellöki a csónakot a mólótól.",
+        "A motor felbőg, és a víz hamar eltünteti mögöttük a birtok fényeit. Vivien hátranéz egyszer, csak egyszer, aztán inkább előre figyel, a sötét vízre, ami egyre messzebb viszi őket mindentől, amit eddig ismert.",
+        "\"Nem fogsz visszanézni még egyszer?\" kérdezi Raffaele, a kormánynál ülve.",
+        "\"Nem,\" feleli Vivien. \"Ha visszanézek, talán meggondolom magam.\"",
+        "A part fényei egyre kisebbek. Vivien tudja, hogy Salvatore hamarosan átveszi az irányítást, hogy a család története innentől nélküle íródik tovább. Ez fáj, de nem annyira, mint amennyire a félelem fájt eddig.",
+        "Hajnalra egy kis kikötőben kötnek ki, egy olyan városban, ahol senki sem ismeri a De Luca nevet. Vivien kiszáll a csónakból, és először érzi a lábai alatt a talajt anélkül, hogy valaki árnyéka ott lenne mögötte.",
+        "\"Mi lesz most velünk?\" kérdezi Raffaele.",
+        "Vivien a napkeltét nézi a víz fölött. \"Fogalmam sincs,\" mondja, és először ezen az éjszakán ez nem félelmet jelent, hanem szabadságot."
+      ],
+      "befejezes": true
+    },
+    "egyedul_ut": {
+      "haladas": 80,
+      "fejezetcim": "Az egyedüli út",
+      "bekezdesek": [
+        "Vivien a mellkasához szorítja a borítékot. \"Nem,\" mondja, és a hangja határozottabb, mint amilyennek érzi magát. \"Ezt nekem kell elintéznem. Egyedül.\"",
+        "Raffaele arca megrándul, mintha pofont kapott volna. \"Azok után, amit ma éjjel tettem érted?\"",
+        "\"Pont azért,\" mondja Vivien. \"Mert nem tudom, mi mozgat téged valójában, és most nem engedhetem meg magamnak, hogy tévedjek.\"",
+        "A férfi hallgat egy pillanatig, aztán bólint, lassan, mintha elfogadná, de a tekintetéből eltűnik valami, ami eddig ott volt.",
+        "\"Van egy másik kijárat,\" mondja végül, és egy rejtett zsalut mutat a szoba hátsó falán. \"A pincén át vezet a garázsig. Onnantól egyedül kell boldogulnod.\"",
+        "\"Köszönöm,\" mondja Vivien, és az ajtó felé indul, de Raffaele keze egy pillanatra megállítja.",
+        "\"Remélem, megéri,\" mondja a férfi, és elengedi.",
+        "Vivien lemegy a pincébe, a kezében a zseblámpa fényénél araszolva a nedves falak között. A füst itt már nem érezhető, csak a félelem, ami minden lépésnél hangosabban dobog a mellkasában.",
+        "A garázsban egy régi autó áll, a slusszkulcs elfordításra vár. Vivien beül, és csak akkor veszi észre, mennyire remeg a keze, amikor megpróbálja beindítani a motort."
+      ],
+      "dontes": {
+        "felirat": "Válassz! · A válaszút",
+        "kerdes": "Te merre fordulnál a kocsival?",
+        "valasztasok": [
+          {
+            "szoveg": "Eltűnnél, és magaddal vinnéd a titkot",
+            "kovetkezo": "valaszut_eltunik",
+            "cimke": "gyanakvas"
+          },
+          {
+            "szoveg": "A családi ügyvédhez hajtanál, hogy egyedül érvényesítsd a végrendeletet",
+            "kovetkezo": "valaszut_ugyved",
+            "cimke": "batorsag"
+          }
+        ]
+      }
+    },
+    "valaszut_eltunik": {
+      "haladas": 100,
+      "fejezetcim": "Az eltűnés",
+      "bekezdesek": [
+        "Vivien a keresztútnál lehúzódik az út szélére, és percekig csak ül, motort járatva, miközben próbálja eldönteni, merre tovább.",
+        "Balra a város, ahol az ügyvéd irodája van. Jobbra az országút, ami kivezet a megyéből, és onnan bárhova.",
+        "Végül jobbra fordul.",
+        "Nem azért, mert feladja, hanem mert rájön, hogy nincs olyan papír, ami megérné, hogy egész hátralévő életében Salvatore árnyékában éljen.",
+        "Napokkal később egy tengerparti kisvárosban bérel szobát, új néven, és a boríték a bőröndje aljára rejtve utazik vele, soha ki nem bontva újra.",
+        "Néha eszébe jut Raffaele, az utolsó pillanat, amikor a keze elengedte az övét a pincében. Nem tudja, mi lett vele, és ez fáj, de nem annyira, mint amennyire a birtok fájna, ha visszamenne érte.",
+        "A végrendelet igazsága most már csak az övé. Nem bizonyíték többé, csak egy emlék, amit magával visz, bárhova is érjen."
+      ],
+      "befejezes": true
+    },
+    "valaszut_ugyved": {
+      "haladas": 100,
+      "fejezetcim": "Az ügyvéd",
+      "bekezdesek": [
+        "Vivien a keresztútnál balra fordul, a város felé, ahol a családi ügyvéd irodája várja, még ha ő maga nem is tudja, hogy ilyen korán nyitva találja.",
+        "Az ügyvéd, egy idősebb férfi, akit De Luca évtizedekig bízott meg a papírmunkával, meglepődve nyitja ki az ajtót, amikor meglátja Vivient egyedül, kormozott ruhában, a kezében egy gyűrött borítékkal.",
+        "\"Ezt nézze meg,\" mondja Vivien, és az asztalra teszi a dokumentumot.",
+        "Az ügyvéd lassan olvassa végig, a szemüvege fölött néha Vivienre pillantva. \"Ez érvényes,\" mondja végül. \"Minden alaki követelménynek megfelel.\"",
+        "\"Akkor segítsen érvényesíteni,\" mondja Vivien. \"Egyedül. Nem akarom, hogy bárki más is beleszóljon abba, hogyan teszem ezt.\"",
+        "Az ügyvéd bólint, és elkezdi összeállítani a szükséges iratokat. Vivien az ablaknál áll, és nézi, ahogy a nap felkel a város fölött, távol a birtoktól, távol mindenkitől, aki ezen az éjszakán ott volt vele.",
+        "Délutánra hivatalos is lesz, amit eddig csak egy boríték bizonyított. Vivien egyedül érte el, és ez a tudat most fontosabb, mint bármi, amit Raffaele segítsége adhatott volna."
+      ],
+      "befejezes": true
+    }
+  }
+}

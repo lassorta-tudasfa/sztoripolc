@@ -1,0 +1,243 @@
+{
+  "azonosito": "hallgatas-ara",
+  "cim": "Hallgatás Ára",
+  "kategoria": "bunugyi-hazugsagok",
+  "kezdopont": "opening",
+  "befejezesek": [
+    "zaras_felulvizsgalt_velemeny",
+    "zaras_zart_dosszie",
+    "zaras_osszekotott_szalak",
+    "zaras_racsok_mogott",
+    "zaras_nyilt_merleg",
+    "zaras_hatarolt_vizsgalat",
+    "zaras_kimondott_teny",
+    "zaras_vart_kerdes"
+  ],
+  "szakaszok": {
+    "opening": {
+      "haladas": 15,
+      "bekezdesek": [
+        "Dr. Szabó Tamás igazságügyi szakértő tizenöt éve készít tárgyi és helyszíni elemzéseket, a karrierje pedig egy régi, nagy visszhangot kiváltott ügyön alapult, amelyben az ő szakvéleménye és tanúvallomása alapján ítéltek el egy férfit, Horváth Pétert. Péter azóta is börtönben ül, Tamás pedig évek óta igyekszik nem bolygatni azt az aktát, amely a hírnevét megalapozta.",
+        "Egy esős csütörtökön új helyszíni dosszié kerül az asztalára: egy csendes, elszigetelt házban elkövetett bűncselekmény nyomai, ahol a rögzített eszközhasználat, a kizárási sorrend és a helyszín elrendezése apró, szinte zavaró részletekig megegyezik azzal, ami tizenöt éve szerepelt az akkori iratokban.",
+        "Amikor Tamás előveszi a régi aktát az archívumból, megdöbbenve látja, hogy az akkori szakvéleményében olyan következtetést vont le egy kulcsfontosságú nyomról, amelyet a mostani, pontosabb adatok fényében már nem lehet tartani. Ha a két ügy összefügg, az nemcsak a mostani tettes nyomára vezethet, hanem arra is rámutat, hogy a börtönben ülő férfi talán soha nem követte el a cselekményt.",
+        "Tamás az íróasztal mellett ül, előtte a két dosszié, és tudja, hogy ha hallgat, a múlt árnyéka tovább nő; ha pedig megszólal, a saját szakmai hitelességét és az eddigi életét teszi kockára."
+      ],
+      "dontes": {
+        "kerdes": "Mit teszel, amikor rájössz, hogy az új ügy nyomai megegyeznek a tizenöt évvel ezelőtti, elítéléshez vezető esettel?",
+        "valasztasok": [
+          {
+            "szoveg": "Felkeresed a régi ügy védőjét vagy a börtönben ülő férfi hozzátartozóját, hogy lásd, mi maradt ki a vizsgálatból",
+            "kovetkezo": "regi_ugy_kapcsolat",
+            "cimke": "batorsag"
+          },
+          {
+            "szoveg": "A jelenlegi nyomozati anyagban mélyedsz el, és csendben összehasonlítod a két ügy tárgyi részleteit",
+            "kovetkezo": "uj_ugy_elemzes",
+            "cimke": "ovatossag"
+          }
+        ]
+      }
+    },
+    "regi_ugy_kapcsolat": {
+      "haladas": 40,
+      "bekezdesek": [
+        "Tamás még aznap este felhívja Horváth Péter húgát, aki évekig próbált új eljárást elérni a bátyja ügyében, de a legtöbb ajtó bezárult előtte. A nő hűvösen, gyanakvással fogadja a szakértő hívását, hiszen számára Tamás neve eddig a börtönfalakkal és az elutasított kérelmekkel forrt össze.",
+        "A beszélgetés során kiderül, hogy a tizenöt évvel ezelőtti nyomozás idején egy olyan tárgyi nyom is előkerült, amelyet az akkori jegyzőkönyvben csak röviden említettek, és amelynek a szerepe sosem lett maradéktalanul tisztázva.",
+        "Hazafelé Tamás megáll a folyóparton, és arra gondol, hogy a szakvéleménye milyen könnyen vált véglegessé a bíróság szemében, miközben a valóság egyetlen részleten csúszott félre."
+      ],
+      "dontes": {
+        "kerdes": "Hogyan lépsz tovább a beszélgetés után, amikor a húg felidézi a rég elfeledett részletet?",
+        "valasztasok": [
+          {
+            "szoveg": "Átnézed a tizenöt évvel ezelőtti eredeti mellékleteket, és megkeresed azt a szakmai hibát, amely félrevezette a bíróságot",
+            "kovetkezo": "kapcsolat_hibakereses",
+            "cimke": "bizalom"
+          },
+          {
+            "szoveg": "Visszatérsz a jelenlegi ügyhöz, és megpróbálod kideríteni, ki állhat mindkét cselekmény mögött",
+            "kovetkezo": "kapcsolat_tettes",
+            "cimke": "gyanakvas"
+          }
+        ]
+      }
+    },
+    "uj_ugy_elemzes": {
+      "haladas": 40,
+      "bekezdesek": [
+        "Tamás egész éjszaka a mostani helyszín fotóit és méréseit vizsgálja a régi ügy jegyzőkönyve mellett. A párhuzamok egyre egyértelműbbek: nem egyszerű utánzásról van szó, hanem egy olyan következetes módszerről, amely tizenöt éve már egyszer működött.",
+        "Reggel a jelenlegi ügyet vezető nyomozó beugrik a laborba, és megjegyzi, hogy a gyanúsítottak köre még szűk, de a helyszín részletei miatt a nyomozás lassan új irányt vesz.",
+        "Tamás érzi, hogy ha elhallgatja a tizenöt évvel ezelőtti párhuzamot, a jelenlegi eljárás is torzulhat, míg ha elmondja, azonnal előkerül a régi ítélet kérdése."
+      ],
+      "dontes": {
+        "kerdes": "Mit teszel, amikor a nyomozó a mostani ügy részleteiről beszél, te pedig látod a régi ügy árnyékát?",
+        "valasztasok": [
+          {
+            "szoveg": "Elmondod a nyomozónak a gyanúdat a tizenöt évvel ezelőtti egyezésről, és kéred az akták összevetését",
+            "kovetkezo": "elemzes_megosztas",
+            "cimke": "bizalom"
+          },
+          {
+            "szoveg": "Megtartod magadnak a megfigyelést, amíg saját vizsgálattal nem tisztázod a tévedésed mértékét",
+            "kovetkezo": "elemzes_hallgatas",
+            "cimke": "gyanakvas"
+          }
+        ]
+      }
+    },
+    "kapcsolat_hibakereses": {
+      "haladas": 70,
+      "bekezdesek": [
+        "Tamás újra átnézi a régi ügy mellékleteit, és világosan látja, hol csúszott el az akkori következtetés: egy részadatot túl nagy biztonsággal kezeltek, miközben más lehetőségeket kizártak. A felismerés nyomasztó, mert éppen ez a pont volt az egyik oszlopa az elítélésnek.",
+        "Másnap délután a szakmai kamara egyik korábbi munkatársa megjegyzi, hogy a régi ügy felülvizsgálata komoly visszhangot keltene a szakmában és a hatóságoknál is.",
+        "Tamás előtt ott a döntés, hogyan kezeli a feltárt hibát."
+      ],
+      "dontes": {
+        "kerdes": "Mit teszel, amikor egyértelművé válik a tizenöt évvel ezelőtti szakmai tévedés?",
+        "valasztasok": [
+          {
+            "szoveg": "Írásban rögzíted a megállapításaidat, és elindítod a szakvélemény felülvizsgálatát",
+            "kovetkezo": "zaras_felulvizsgalt_velemeny",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "Csak a jelenlegi ügy szempontjából értékeled az adatokat, és nem nyitod meg újra a régi dossziét",
+            "kovetkezo": "zaras_zart_dosszie",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "kapcsolat_tettes": {
+      "haladas": 70,
+      "bekezdesek": [
+        "Tamás a két ügy közötti összefüggéseket követve arra jut, hogy a módszer nem véletlen egybeesés, hanem valaki szándékosan ismétli meg azt, amit tizenöt éve már alkalmaztak. A nyomok egy olyan személy felé mutatnak, aki akkoriban a háttérben maradt.",
+        "Amikor Tamás újra találkozik Horváth Péter húgával, a nő megjegyzi, hogy a bátyja sosem beszélt arról, ki járhatott még a helyszín közelében azon az estén.",
+        "Tamásnak el kell döntenie, hogyan lép fel ezzel a felismeréssel."
+      ],
+      "dontes": {
+        "kerdes": "Mit lépsz, amikor a két ügy párhuzama egy korábban rejtve maradt szereplőre utal?",
+        "valasztasok": [
+          {
+            "szoveg": "Átadod a megfigyeléseidet a nyomozóknak, hogy összevonják a két ügy szálait",
+            "kovetkezo": "zaras_osszekotott_szalak",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "Előbb a börtönben lévő férfival próbálsz beszélni, hogy tisztázd a múltbeli körülményeket",
+            "kovetkezo": "zaras_racsok_mogott",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "elemzes_megosztas": {
+      "haladas": 70,
+      "bekezdesek": [
+        "Tamás elmondja a nyomozónak, hogy a jelenlegi helyszín több részletben is emlékeztet egy tizenöt évvel ezelőtti ügyre, amelyben ő maga is szakértőként szerepelt. A nyomozó meglepetten hallgatja, majd megjegyzi, hogy ha ez igaz, a régi ítélet kérdése is elkerülhetetlenül felszínre kerül.",
+        "A laborban csend telepszik a két férfira, miközben mindketten tudják, hogy egy ilyen összefüggés felkavarja a hivatalos álláspontot.",
+        "Tamásnak el kell döntenie, mennyire megy bele a régi ügy részleteinek feltárásába."
+      ],
+      "dontes": {
+        "kerdes": "Mit teszel, amikor a nyomozó jelzi, hogy a párhuzam megkérdőjelezi a régi ügyet is?",
+        "valasztasok": [
+          {
+            "szoveg": "Nyíltan feltárod a régi szakvéleményed gyenge pontjait is a hatóságok előtt",
+            "kovetkezo": "zaras_nyilt_merleg",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "Csak a mostani ügy tárgyi bizonyítékaira szorítkozol a vizsgálat során",
+            "kovetkezo": "zaras_hatarolt_vizsgalat",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "elemzes_hallgatas": {
+      "haladas": 70,
+      "bekezdesek": [
+        "Tamás egyedül folytatja az összevetést, és igyekszik minél pontosabban megérteni, mi történt tizenöt éve, mielőtt bárkinek is szólna. A dokumentumok átnézése közben rájön, hogy a régi ügyben több bizonytalan tényező is maradt, amelyek akkor nem kaptak elég figyelmet.",
+        "Amikor a jelenlegi ügyben újabb kérdések merülnek fel, Tamás tudja, hogy a hallgatása már nem tartható sokáig."
+      ],
+      "dontes": {
+        "kerdes": "Mit lépsz, amikor a saját elemzésed megerősíti a régi ügy bizonytalanságait?",
+        "valasztasok": [
+          {
+            "szoveg": "Megszólalsz, és átadod a teljes összehasonlítást a vizsgálatot vezető szerveknek",
+            "kovetkezo": "zaras_kimondott_teny",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "Továbbra is hallgatsz, és csak akkor lépsz, ha közvetlenül kérdezik a véleményedet",
+            "kovetkezo": "zaras_vart_kerdes",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "zaras_felulvizsgalt_velemeny": {
+      "haladas": 100,
+      "fejezetcim": "A Felülvizsgált Vélemény",
+      "bekezdesek": [
+        "Tamás hivatalosan is jelzi a tizenöt évvel ezelőtti szakvélemény bizonytalanságait, ami elindítja a régi ügy jogi felülvizsgálatát. A lépés komoly szakmai vitát és személyes terhet hoz számára, de a hallgatás falát áttörte."
+      ],
+      "befejezes": true
+    },
+    "zaras_zart_dosszie": {
+      "haladas": 100,
+      "fejezetcim": "A Zárt Dosszié",
+      "bekezdesek": [
+        "Tamás a jelenlegi ügy keretein belül marad, és nem kezdeményezi a régi anyag újabb megnyitását. A munkáját elvégzi, miközben érzi, hogy a múlt egy lezáratlan fejezete továbbra is vele él."
+      ],
+      "befejezes": true
+    },
+    "zaras_osszekotott_szalak": {
+      "haladas": 100,
+      "fejezetcim": "Az Összekötött Szálak",
+      "bekezdesek": [
+        "Tamás átadja a két ügy közötti párhuzamok elemzését a hatóságoknak, ami új lendületet ad a nyomozásnak és a múltbeli eset áttekintésének. A folyamat nehéz, de a hallgatás helyét a tények vizsgálata veszi át."
+      ],
+      "befejezes": true
+    },
+    "zaras_racsok_mogott": {
+      "haladas": 100,
+      "fejezetcim": "A Rácsok Mögött",
+      "bekezdesek": [
+        "Tamás felkeresi a börtönben ülő férfit, hogy közvetlenül hallja, mit tud a régi estéről. A találkozó feszült és kijózanító, Tamás pedig új szemmel néz arra, amit tizenöt éve lezártnak hitt."
+      ],
+      "befejezes": true
+    },
+    "zaras_nyilt_merleg": {
+      "haladas": 100,
+      "fejezetcim": "A Nyílt Mérleg",
+      "bekezdesek": [
+        "Tamás nem hallgatja el a régi ügyben felmerült bizonytalanságait sem, és együttműködik a felülvizsgálatban. A szakmai és jogi következmények súlyosak, de a felelősség vállalása lezárja a belső vívódást."
+      ],
+      "befejezes": true
+    },
+    "zaras_hatarolt_vizsgalat": {
+      "haladas": 100,
+      "fejezetcim": "A Határolt Vizsgálat",
+      "bekezdesek": [
+        "Tamás a jelenlegi ügy tárgyi bizonyítékaira összpontosít, és nem viszi tovább a régi ügy megkérdőjelezését. A nyomozás halad tovább, Tamás pedig megtartja a szakmai távolságtartását."
+      ],
+      "befejezes": true
+    },
+    "zaras_kimondott_teny": {
+      "haladas": 100,
+      "fejezetcim": "A Kimondott Tény",
+      "bekezdesek": [
+        "Tamás megtöri a hallgatását, és átadja a két ügy összehasonlítását a hatóságoknak. A lépés új vizsgálatokat indít el, Tamás pedig szembenéz a döntése következményeivel."
+      ],
+      "befejezes": true
+    },
+    "zaras_vart_kerdes": {
+      "haladas": 100,
+      "fejezetcim": "A Várt Kérdés",
+      "bekezdesek": [
+        "Tamás kivár, és nem kezdeményezi önállóan a régi ügy felnyitását. A mindennapi munka folytatódik, de a kimondatlan tény továbbra is ott lebeg a háttérben."
+      ],
+      "befejezes": true
+    }
+  }
+}

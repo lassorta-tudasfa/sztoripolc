@@ -1,0 +1,36 @@
+{
+  "azonosito": "ami-nem-felejt",
+  "cim": "Ami Nem Felejt",
+  "kategoria": "hetkoznapi-szuperhosok",
+  "kezdopont": "opening",
+  "befejezesek": [],
+  "szakaszok": {
+    "opening": {
+      "haladas": 15,
+      "bekezdesek": [
+        "A kihallgatószoba falai csupaszok, csak egy asztal áll benne, két székkel, és egy tükör, ami mögött Eszter tudja, hogy valaki figyeli. Nem most először ül ebben a székben.",
+        "Eszter tizenkilenc éves kora óta tudja, hogy az emlékezete más, mint a többieké. Amit egyszer lát, azt soha nem felejti el: minden arcot, minden mondatot, minden tárgyat a helyén, örökre rögzítve.",
+        "Három napja egy gyilkosság szemtanúja volt. A nyomozó, Gábor, most türelmesen ül vele szemben, és azt kéri, mondjon el mindent, amit aznap este látott, a legapróbb részletig.",
+        "\"Mindent,\" ismétli Eszter csendesen. \"Tudja, mit jelent ez nekem? Ha elkezdem, nem tudom abbahagyni a közepén. Újra átélem az egészet, olyan élesen, mintha most történne.\"",
+        "Gábor bólint, de nem enyhít a kérésen. Az ügyészségnek szüksége van minden részletre, mielőtt lejár a határidő a vádemelésre, ami ma éjfélkor esedékes.",
+        "Eszter lehunyja a szemét, és az emlékei már ott is várnak rá, tökéletes élességgel, beleértve egy részletet is, amit eddig senkinek nem mondott el, mert az őt magát is gyanúba keverné."
+      ],
+      "dontes": {
+        "felirat": "Válassz! · A vallomás",
+        "kerdes": "Mit teszel, amikor az emlékezeted egy olyan részletet is őriz, ami rád nézve terhelő lehet?",
+        "valasztasok": [
+          {
+            "szoveg": "Mindent elmondasz, a saját kockázatod ellenére is",
+            "kovetkezo": null,
+            "cimke": "oszinte"
+          },
+          {
+            "szoveg": "Kihagyod azt az egy részletet, ami csak rólad árulkodna",
+            "kovetkezo": null,
+            "cimke": "onvedelem"
+          }
+        ]
+      }
+    }
+  }
+}
