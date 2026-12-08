@@ -62,8 +62,12 @@
     document.title = t ? (t + ' – ' + site) : (cfg.homeTitle || site);
   }
   function render(){
-    if(typeof window.regeloRenderRoute === 'function') window.regeloRenderRoute();
-    updateTitle();
+    // Késleltetve, mint a régi hashchange: így a kattintás eseménye már nem éri el
+    // az újonnan kirajzolt tartalmat (különben a bekezdések azonnal megjelennének).
+    setTimeout(function(){
+      if(typeof window.regeloRenderRoute === 'function') window.regeloRenderRoute();
+      updateTitle();
+    }, 0);
   }
   function scrollToHash(hash){
     if(!hash || hash.length < 2 || hash.charAt(1) === '/') return;
@@ -8216,7 +8220,7 @@ var EB_GARAMOND_BOLD_BASE64 = "AAEAAAAPAIAAAwBwR0RFRjJFMtIAAtcsAAACtkdQT1P4Voh4A
   function revealReaderParagraphs(count){
     var el = document.getElementById('readerContent');
     var idx = 0;
-    var stepDelay = 440;
+    var stepDelay = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 0 : 720;
     var done = false;
 
     function finishNow(evt){
@@ -8788,6 +8792,11 @@ var EB_GARAMOND_BOLD_BASE64 = "AAEAAAAPAIAAAwBwR0RFRjJFMtIAAtcsAAACtkdQT1P4Voh4A
   .shelf{gap:28px;}
   .story-card{gap:12px;}
   .story-card .hook{line-height:1.65;}
+  /* Döntés után nyugodtabban úsznak be a bekezdések (kb. 1 mp-cel lassabban). */
+  .reader-content p[data-p]{transition:opacity .9s ease, transform .9s ease;}
+  @media (prefers-reduced-motion: reduce){
+    .reader-content p[data-p]{transition:none;transform:none;}
+  }
   /* A „Miről szóljon a történeted?” doboz nem kell a weboldalon. (Csak elrejtve,
      mert az oldal szkriptje hivatkozik az elemeire.) */
   #kezdes{display:none!important;}
