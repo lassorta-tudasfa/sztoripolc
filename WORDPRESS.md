@@ -1,24 +1,33 @@
 # A Regélő közzététele WordPressen
 
-A `wordpress/regelo/` mappában egy WordPress bővítmény (plugin) van, ami a Regélő oldalt megjeleníti a saját weboldaladon. Az új vagy befejezett mesék a GitHubról érkeznek, a WordPressben szokásos bővítményfrissítésként.
+Két részből áll, mindkettő ebben a tárolóban van:
+
+- **Regélő bővítmény** (`wordpress/regelo/`): maga a Regélő oldal, a mesékkel és a képekkel.
+- **Regélő téma** (`wordpress/regelo-tema/`): a weboldal kinézete a Regélő színeivel, betűivel, fejlécével és láblécével. A kezdőlapon a Regélő jelenik meg, a többi oldal (pl. Rólunk, Adatvédelem, blog) ugyanebben a stílusban.
+
+Az új vagy befejezett mesék és a dizájn változásai a GitHubról érkeznek, a WordPressben szokásos frissítésként.
 
 ## Mi kell hozzá?
 
-- Saját tárhelyen futó WordPress (vagy wordpress.com **Business / Creator** csomag; az ingyenes és az olcsóbb wordpress.com csomagokon nem lehet bővítményt telepíteni).
+- Saját tárhelyen futó WordPress 6.1 vagy újabb (vagy wordpress.com **Business / Creator** csomag; az ingyenes és az olcsóbb wordpress.com csomagokon nem lehet bővítményt telepíteni).
 - Adminisztrátori belépés a `/wp-admin` felületre.
 - Jelszót, kulcsot nem kell sehova beírni: a frissítéseket a bővítmény magától letölti a nyilvános GitHub tárolóból.
 
 ## Telepítés (egyszer kell)
 
-1. Nyisd meg a tároló **Releases** oldalát: <https://github.com/lassorta-tudasfa/sztoripolc/releases>, és a legfrissebb kiadásnál töltsd le a **`regelo.zip`** fájlt. (Ne a „Source code” zipet!)
-2. WordPress admin → **Bővítmények → Új bővítmény → Bővítmény feltöltése** → válaszd ki a `regelo.zip`-et → **Telepítés most** → **Bővítmény bekapcsolása**.
-3. Bővítmények listájában a Regélő sorában kattints az **Automatikus frissítések engedélyezése** linkre. Így az új mesék kérés nélkül megjelennek.
+1. Nyisd meg a tároló **Releases** oldalát: <https://github.com/lassorta-tudasfa/sztoripolc/releases>, és a legfrissebb kiadásnál töltsd le a **`regelo.zip`** és a **`regelo-tema.zip`** fájlt. (Ne a „Source code” zipet!)
+2. **Bővítmény:** WordPress admin → **Bővítmények → Új bővítmény → Bővítmény feltöltése** → `regelo.zip` → **Telepítés most** → **Bővítmény bekapcsolása**.
+3. **Téma:** **Megjelenés → Témák → Új téma → Téma feltöltése** → `regelo-tema.zip` → **Telepítés most** → **Bekapcsolás**.
+4. **Automatikus frissítés:** a Bővítmények listájában a Regélő sorában kattints az **Automatikus frissítések engedélyezése** linkre, és a Megjelenés → Témák alatt a Regélő témánál is kapcsold be ugyanezt. Így az új mesék kérés nélkül megjelennek.
+5. **Menük:** **Megjelenés → Menük** alatt két helyre tehetsz menüt: *Főmenü (fejléc)* és *Lábléc*. A Lábléc menü pontjai (pl. Rólunk, Adatvédelem, Kapcsolat) a Regélő kezdőlap láblécében is megjelennek. A Regélő saját részeire egyéni hivatkozással mutathatsz: `https://sztoripolc.hu/#/sztoripolc`, `https://sztoripolc.hu/#/sztorijaim`.
 
-> Ha a feltöltésnél azt írja, hogy a fájl túl nagy (a zip kb. 13 MB), a tárhely feltöltési korlátja kicsi. Ilyenkor csomagold ki a zipet a gépeden, és a `regelo` mappát a tárhely fájlkezelőjével (vagy FTP-vel) másold a `wp-content/plugins/` mappába, majd kapcsold be a Bővítmények oldalon. A későbbi frissítésekre ez a korlát nem vonatkozik.
+Ezzel kész: a `https://sztoripolc.hu/` kezdőlapon a Regélő jelenik meg.
 
-## Megjelenítés az oldalon
+> Ha a feltöltésnél azt írja, hogy a fájl túl nagy (a `regelo.zip` kb. 13 MB), a tárhely feltöltési korlátja kicsi. Ilyenkor csomagold ki a zipet a gépeden, és a `regelo` mappát a tárhely fájlkezelőjével (vagy FTP-vel) másold a `wp-content/plugins/` mappába, majd kapcsold be a Bővítmények oldalon. A későbbi frissítésekre ez a korlát nem vonatkozik.
 
-Két lehetőséged van, akár mindkettő egyszerre:
+## Megjelenítés más témával
+
+Ha a Regélő témát használod, ez a rész nem kell. Más téma mellett két lehetőséged van:
 
 **A) Beágyazás egy oldalba.** Hozz létre egy új oldalt (pl. „Mesék”), adj hozzá egy **Rövidkód** blokkot, és írd bele:
 
@@ -34,7 +43,7 @@ A magasság állítható, pl. `[regelo magassag="900px"]`. Alapból a képernyő
 
 1. A meséket továbbra is a Regélő oldalon (Claude-dal) írjuk és fejezzük be.
 2. Amikor kész egy adag, Claude átviszi az aktuális oldalt ide a tárolóba (`tools/regelo_wp_build.py`) egy pull requestben.
-3. Ha jóváhagyod és beolvasztod (merge) a `main` ágba, a GitHub magától új kiadást készít (`.github/workflows/regelo-plugin.yml`), új verziószámmal.
+3. Ha jóváhagyod és beolvasztod (merge) a `main` ágba, a GitHub magától új kiadást készít (`.github/workflows/regelo-plugin.yml`) a bővítménnyel és a témával, új verziószámmal.
 4. A WordPress naponta kétszer magától keres frissítést. Azonnal: **Beállítások → Regélő → Frissítések keresése most**, vagy **Vezérlőpult → Frissítések → Ellenőrzés újra**. Bekapcsolt automatikus frissítésnél semmit nem kell tenni.
 
 ## Hasznos tudnivalók
@@ -46,10 +55,11 @@ A magasság állítható, pl. `[regelo magassag="900px"]`. Alapból a képernyő
 ## Fejlesztőknek
 
 - `wordpress/regelo/regelo.php`: rövidkód (`[regelo]`), önálló oldal, beállítások, frissítés a GitHub Releases `regelo.zip` csatolmányából (`Update URI` + `update_plugins_github.com` szűrő, WordPress 5.8+).
+- `wordpress/regelo-tema/`: klasszikus PHP téma (`style.css`, `functions.php`, sablonok). A `front-page.php` a bővítmény `regelo_standalone_html()` kimenetét adja vissza; a `regelo_html` szűrővel teszi be a Lábléc menüt. Frissítés: `update_themes_github.com` szűrő, `regelo-tema.zip` (WordPress 6.1+).
 - `wordpress/regelo/app/`: a Regélő oldal (`index.html`) és a borítóképek (`kepek/`).
 - Az oldal frissítése az artifactból:
   ```
   python3 -I tools/regelo_wp_build.py <letöltött index.html> <képek mappa, pl. kepek/>
   ```
   A szkript a `/_blob/...` képhivatkozásokat `kepek/<azonosító>.jpg`-re cseréli, és a képeket webméretre konvertálja.
-- A verziószámot a GitHub Action állítja be kiadáskor (`1.0.<futás száma>`), a forrásban maradhat `1.0.0`.
+- A verziószámot a GitHub Action állítja be kiadáskor (`1.0.<futás száma>`) a bővítményben és a témában is; a forrásban maradhat `1.0.0`.

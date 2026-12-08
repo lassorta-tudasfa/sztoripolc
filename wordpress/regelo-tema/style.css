@@ -1,0 +1,208 @@
+/*
+Theme Name: Regélő
+Theme URI: https://github.com/lassorta-tudasfa/sztoripolc
+Author: Sztoripolc
+Description: A Regélő mesepolc dizájnja WordPresshez. A kezdőlapon a Regélő bővítmény oldala jelenik meg, a többi oldal ugyanebben a stílusban.
+Version: 1.0.0
+Requires at least: 6.1
+Requires PHP: 7.4
+License: GPL-2.0-or-later
+Text Domain: regelo-tema
+Update URI: https://github.com/lassorta-tudasfa/sztoripolc
+*/
+
+:root{
+  --bg:#f6efe1;
+  --bg-elevated:#ece0c8;
+  --bg-elevated-2:#e3d4ab;
+  --text:#2a2032;
+  --text-muted:#6b5f6e;
+  --accent:#c85a1a;
+  --accent-strong:#a84a12;
+  --accent-ink:#fff7ec;
+  --border:#ddccae;
+  --shadow:0 1px 2px rgba(42,32,50,.06);
+  --card-shadow:0 12px 28px -18px rgba(42,32,50,.35);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16121e;
+    --bg-elevated:#221c2d;
+    --bg-elevated-2:#2c2438;
+    --text:#f3e9d8;
+    --text-muted:#b3a5b8;
+    --accent:#f08a3c;
+    --accent-strong:#ffa257;
+    --accent-ink:#231206;
+    --border:#382f47;
+    --shadow:0 1px 2px rgba(0,0,0,.4);
+    --card-shadow:0 18px 40px -20px rgba(0,0,0,.65);
+  }
+}
+
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Literata',Georgia,'Times New Roman',serif;
+  line-height:1.55;
+  padding-inline:20px;
+}
+a{color:inherit;}
+img{max-width:100%;height:auto;}
+h1,h2,h3,h4{
+  font-family:'Fraunces',Georgia,serif;
+  font-weight:600;
+  text-wrap:balance;
+  margin:1.4em 0 .5em;
+  line-height:1.2;
+}
+.wrap{max-width:1120px;margin-inline:auto;}
+.ui,.eyebrow{font-family:'Montserrat',system-ui,sans-serif;}
+.eyebrow{
+  font-size:.72rem;
+  font-weight:600;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--accent-strong);
+}
+.screen-reader-text{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+.skip-link:focus{position:static!important;width:auto;height:auto;clip:auto;}
+
+/* FEJLÉC */
+.site-nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding-block:22px;
+}
+.logo{
+  font-family:'Fraunces',Georgia,serif;
+  font-size:1.4rem;
+  font-weight:600;
+  letter-spacing:.01em;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  text-decoration:none;
+}
+.logo .mark{
+  width:10px;height:10px;border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+  flex:none;
+}
+.navlinks,.navlinks ul{
+  display:flex;
+  gap:28px;
+  align-items:center;
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-size:.92rem;
+  font-weight:500;
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+.navlinks a{text-decoration:none;color:var(--text-muted);}
+.navlinks a:hover,.navlinks .current-menu-item > a{color:var(--text);}
+.navlinks .sub-menu{display:none;}
+.btn,.wp-block-button__link,button,input[type="submit"]{
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-weight:600;
+  font-size:.9rem;
+  border-radius:999px;
+  padding:.68em 1.3em;
+  border:1px solid transparent;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  gap:.5em;
+  background:var(--accent);
+  color:var(--accent-ink);
+}
+.btn:hover,.wp-block-button__link:hover,button:hover,input[type="submit"]:hover{background:var(--accent-strong);}
+.btn-ghost{background:transparent;border-color:var(--border);color:var(--text);}
+.btn-ghost:hover{background:transparent;border-color:var(--accent);}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+/* TARTALOM */
+.site-main{padding-block:24px 64px;}
+.entry{max-width:720px;margin-inline:auto;font-size:1.08rem;}
+.entry-header{margin-bottom:24px;}
+.entry-title{font-size:clamp(2rem,4.6vw,3rem);margin-top:.3em;}
+.entry-title a{text-decoration:none;}
+.entry-meta{font-family:'Montserrat',system-ui,sans-serif;font-size:.82rem;color:var(--text-muted);}
+.entry-content a{color:var(--accent-strong);text-underline-offset:.18em;}
+.entry-content blockquote{
+  margin:1.6em 0;
+  padding:.4em 1.2em;
+  border-left:3px solid var(--accent);
+  font-style:italic;
+  color:var(--text-muted);
+}
+.entry-content figure{margin:1.6em 0;}
+.entry-content img{border-radius:14px;}
+.entry-content figcaption{font-family:'Montserrat',system-ui,sans-serif;font-size:.8rem;color:var(--text-muted);}
+.entry-content hr{border:0;border-top:1px solid var(--border);margin:2.4em 0;}
+.entry-content table{border-collapse:collapse;width:100%;}
+.entry-content th,.entry-content td{border:1px solid var(--border);padding:.5em .7em;text-align:left;}
+.alignwide{max-width:1120px;margin-inline:calc((720px - 1120px)/2);}
+@media (max-width:1160px){.alignwide{margin-inline:0;}}
+.alignfull{width:100vw;max-width:100vw;margin-inline:calc(50% - 50vw);}
+
+/* LISTÁK (blog) */
+.post-list{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));}
+.post-card{
+  background:var(--bg-elevated);
+  border:1px solid var(--border);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:var(--card-shadow);
+  display:flex;
+  flex-direction:column;
+}
+.post-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;}
+.post-card .inner{padding:18px 20px 22px;}
+.post-card h2{font-size:1.3rem;margin:.3em 0 .4em;}
+.post-card h2 a{text-decoration:none;}
+.post-card p{color:var(--text-muted);margin:0;}
+.page-title{font-size:clamp(1.8rem,4vw,2.6rem);margin:.2em 0 28px;}
+.pagination{display:flex;gap:10px;justify-content:center;margin-top:40px;font-family:'Montserrat',system-ui,sans-serif;}
+.pagination .page-numbers{padding:.4em .9em;border:1px solid var(--border);border-radius:999px;text-decoration:none;}
+.pagination .current{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);}
+
+/* ŰRLAPOK */
+input[type="text"],input[type="email"],input[type="search"],input[type="url"],textarea{
+  font:inherit;
+  color:var(--text);
+  background:var(--bg-elevated);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:.6em .8em;
+  width:100%;
+}
+
+/* LÁBLÉC */
+.site-footer{
+  padding-block:32px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+  border-top:1px solid var(--border);
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-size:.82rem;
+  color:var(--text-muted);
+}
+.site-footer .flinks,.site-footer .flinks ul{display:flex;gap:18px;flex-wrap:wrap;list-style:none;margin:0;padding:0;}
+.site-footer a{text-decoration:none;}
+.site-footer a:hover{color:var(--text);}
+
+@media (max-width:760px){
+  .navlinks{display:none;}
+}

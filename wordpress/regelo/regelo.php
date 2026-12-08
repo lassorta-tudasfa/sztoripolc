@@ -67,6 +67,21 @@ function regelo_standalone_slug() {
 	return trim( (string) get_option( 'regelo_onallo_cim', '' ), '/ ' );
 }
 
+/**
+ * A Regélő teljes oldala, a képek abszolút útvonalával. A Regélő téma a
+ * kezdőlapon is ezt jeleníti meg. Bővíthető a `regelo_html` szűrővel.
+ */
+function regelo_standalone_html() {
+	$file = plugin_dir_path( REGELO_FILE ) . 'app/index.html';
+	if ( ! is_readable( $file ) ) {
+		return '';
+	}
+	$html = file_get_contents( $file );
+	// A képek relatív útvonalát a bővítmény mappájára irányítjuk.
+	$html = str_replace( "img:'kepek/", "img:'" . esc_url_raw( regelo_app_url() ) . 'kepek/', $html );
+	return (string) apply_filters( 'regelo_html', $html );
+}
+
 function regelo_maybe_serve_standalone() {
 	$slug = regelo_standalone_slug();
 	if ( '' === $slug || is_admin() ) {
@@ -83,14 +98,10 @@ function regelo_maybe_serve_standalone() {
 		return;
 	}
 
-	$file = plugin_dir_path( REGELO_FILE ) . 'app/index.html';
-	if ( ! is_readable( $file ) ) {
+	$html = regelo_standalone_html();
+	if ( '' === $html ) {
 		return;
 	}
-
-	$html = file_get_contents( $file );
-	// A képek relatív útvonalát a bővítmény mappájára irányítjuk.
-	$html = str_replace( "img:'kepek/", "img:'" . esc_url_raw( regelo_app_url() ) . 'kepek/', $html );
 
 	status_header( 200 );
 	nocache_headers();

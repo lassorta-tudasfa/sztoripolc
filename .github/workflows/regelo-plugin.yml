@@ -1,20 +1,20 @@
-name: Regélő WordPress bővítmény kiadása
+name: Regélő WordPress bővítmény és téma kiadása
 
-# Minden olyan változás után, ami a main ágra kerül és a bővítményt érinti,
-# új kiadás (Release) készül regelo.zip csatolmánnyal. A WordPress oldal ezt
-# találja meg frissítésként.
+# Minden olyan változás után, ami a main ágra kerül és a bővítményt vagy a
+# témát érinti, új kiadás (Release) készül regelo.zip és regelo-tema.zip
+# csatolmánnyal. A WordPress oldal ezeket találja meg frissítésként.
 on:
   push:
     branches: [main]
     paths:
-      - "wordpress/regelo/**"
+      - "wordpress/**"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: regelo-plugin-release
+  group: regelo-release
   cancel-in-progress: false
 
 jobs:
@@ -28,26 +28,30 @@ jobs:
         run: |
           VERSION="1.0.${GITHUB_RUN_NUMBER}"
           sed -i -E "s/^( \* Version:[[:space:]]+).*/\1${VERSION}/" wordpress/regelo/regelo.php
+          sed -i -E "s/^(Version:[[:space:]]+).*/\1${VERSION}/" wordpress/regelo-tema/style.css
           grep -q "Version:[[:space:]]*${VERSION}$" wordpress/regelo/regelo.php
+          grep -q "^Version:[[:space:]]*${VERSION}$" wordpress/regelo-tema/style.css
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
 
       - name: PHP szintaxis ellenőrzése
-        run: php -l wordpress/regelo/regelo.php
+        run: |
+          for f in wordpress/regelo/*.php wordpress/regelo-tema/*.php; do php -l "$f"; done
 
-      - name: regelo.zip összeállítása
+      - name: Zip fájlok összeállítása
         run: |
           cd wordpress
           zip -r -q ../regelo.zip regelo
+          zip -r -q ../regelo-tema.zip regelo-tema
           cd ..
-          unzip -l regelo.zip | tail -1
+          ls -la regelo.zip regelo-tema.zip
 
       - name: Kiadás létrehozása
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.version.outputs.version }}
         run: |
-          gh release create "v${VERSION}" regelo.zip \
+          gh release create "v${VERSION}" regelo.zip regelo-tema.zip \
             --title "Regélő ${VERSION}" \
-            --notes "Automatikus kiadás a(z) ${GITHUB_SHA::7} változatból." \
+            --notes "Automatikus kiadás a(z) ${GITHUB_SHA::7} változatból. Bővítmény: regelo.zip, téma: regelo-tema.zip." \
             --target "${GITHUB_SHA}" \
             --latest
