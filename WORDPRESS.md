@@ -23,6 +23,22 @@ Az új vagy befejezett mesék és a dizájn változásai a GitHubról érkeznek,
 
 Ezzel kész: a `https://sztoripolc.hu/` kezdőlapon a Regélő jelenik meg.
 
+### Címek (URL-ek)
+
+A Regélő tiszta címeket használ, hashtag nélkül:
+
+| Cím | Mi van ott |
+|---|---|
+| `/` | Kezdőlap |
+| `/tortenetek` | A teljes Sztoripolc |
+| `/tortenetek/kategoria/rejtely` | Egy kategória |
+| `/tortenetek/tokeletes-falu` | Egy mese (a mese azonosítója ékezet nélkül, kötőjellel) |
+| `/sztorijaim` | Az olvasó elkezdett meséi |
+
+A régi, `#/...` formájú linkek (pl. `/#/olvas/tokeletes-falu`) maguktól átirányítanak az újakra. Minden mese saját címet, leírást és megosztási képet kap, és bekerül a WordPress oldaltérképébe (`/wp-sitemap.xml`), ezt add meg a Google Search Console-ban.
+
+Ehhez a **Beállítások → Közvetlen hivatkozások** alatt ne az „Egyszerű” beállítás legyen kiválasztva (a „Bejegyzés neve” jó). Ne hozz létre `tortenetek` vagy `sztorijaim` című WordPress-oldalt, mert ezeket a címeket a Regélő használja.
+
 > Ha a feltöltésnél azt írja, hogy a fájl túl nagy (a `regelo.zip` kb. 13 MB), a tárhely feltöltési korlátja kicsi. Ilyenkor csomagold ki a zipet a gépeden, és a `regelo` mappát a tárhely fájlkezelőjével (vagy FTP-vel) másold a `wp-content/plugins/` mappába, majd kapcsold be a Bővítmények oldalon. A későbbi frissítésekre ez a korlát nem vonatkozik.
 
 ## Megjelenítés más témával

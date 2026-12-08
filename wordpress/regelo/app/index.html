@@ -1,4 +1,135 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script id="regelo-router">
+/* Regélő: tiszta URL-ek (History API) a WordPress oldalon.
+   /tortenetek, /tortenetek/kategoria/<kat>, /tortenetek/<mese>[/<szakasz>[/<címke>]], /sztorijaim
+   A régi #/... linkek az új címre irányítanak. Csak akkor kapcsol be, ha a
+   WordPress a REGELO_CONFIG.cleanUrls beállítással szolgálja ki az oldalt. */
+(function(){
+  var cfg = window.REGELO_CONFIG;
+  if(!cfg || !cfg.cleanUrls || !window.history || !history.pushState) return;
+  var base = (cfg.base || '/').replace(/\/?$/, '/');
+  var titles = cfg.titles || { stories:{}, cats:{} };
+  var site = cfg.siteName || 'Regélő';
+
+  function strip(p){
+    try{ p = decodeURIComponent(p); }catch(e){}
+    if(p.indexOf(base) === 0){ p = p.slice(base.length); }
+    else if(p + '/' === base){ p = ''; }
+    return p.replace(/\/+$/, '');
+  }
+  function hashToPath(h){
+    var m;
+    if(!h || h === '#' || h === '#/') return base;
+    if(h === '#/sztoripolc') return base + 'tortenetek';
+    if((m = h.match(/^#\/sztoripolc\/([a-z0-9-]+)$/))) return base + 'tortenetek/kategoria/' + m[1];
+    if((m = h.match(/^#\/olvas\/(.+)$/))) return base + 'tortenetek/' + m[1];
+    if(h === '#/sztorijaim') return base + 'sztorijaim';
+    return null;
+  }
+  function pathToHash(p){
+    var r = strip(p), m;
+    if(r === 'tortenetek') return '#/sztoripolc';
+    if((m = r.match(/^tortenetek\/kategoria\/([a-z0-9-]+)$/))) return '#/sztoripolc/' + m[1];
+    if((m = r.match(/^tortenetek\/(.+)$/))) return '#/olvas/' + m[1];
+    if(r === 'sztorijaim') return '#/sztorijaim';
+    return '';
+  }
+  function isAppPath(p){
+    var r = strip(p);
+    return r === '' || r === 'tortenetek' || r.indexOf('tortenetek/') === 0 || r === 'sztorijaim';
+  }
+
+  // Régi, hashtages linkek (pl. /#/olvas/tokeletes-falu) átirányítása.
+  function cleanOldHash(){
+    if(/^#\//.test(location.hash)){
+      var np = hashToPath(location.hash);
+      if(np){ history.replaceState(null, '', np + location.search); return true; }
+    }
+    return false;
+  }
+  cleanOldHash();
+  window.addEventListener('hashchange', function(){ if(cleanOldHash()) updateTitle(); });
+
+  function current(){
+    if(/^#\//.test(location.hash)) return location.hash;
+    return pathToHash(location.pathname);
+  }
+  function updateTitle(){
+    var h = current(), m, t = null;
+    if(h === '#/sztoripolc') t = 'Történetek';
+    else if((m = h.match(/^#\/sztoripolc\/([a-z0-9-]+)$/))) t = titles.cats[m[1]] || 'Történetek';
+    else if((m = h.match(/^#\/olvas\/([a-z0-9-]+)/))) t = titles.stories[m[1]] || null;
+    else if(h === '#/sztorijaim') t = 'Sztorijaim';
+    document.title = t ? (t + ' – ' + site) : (cfg.homeTitle || site);
+  }
+  function render(){
+    if(typeof window.regeloRenderRoute === 'function') window.regeloRenderRoute();
+    updateTitle();
+  }
+  function scrollToHash(hash){
+    if(!hash || hash.length < 2 || hash.charAt(1) === '/') return;
+    setTimeout(function(){
+      var el = document.getElementById(hash.slice(1));
+      if(el) el.scrollIntoView({ behavior:'smooth', block:'start' });
+    }, 30);
+  }
+  function go(h){
+    var p = hashToPath(h);
+    if(!p){ location.hash = h; return; }
+    if(p !== location.pathname || location.hash) history.pushState(null, '', p);
+    render();
+  }
+
+  // A #/... hivatkozások átírása tiszta címre (a keresők és a link másolása miatt is).
+  function fix(root){
+    if(!root || !root.querySelectorAll) return;
+    if(root.tagName === 'A') fixOne(root);
+    root.querySelectorAll('a[href^="#/"]').forEach(fixOne);
+  }
+  function fixOne(a){
+    var href = a.getAttribute('href');
+    if(href && href.indexOf('#/') === 0){
+      var p = hashToPath(href);
+      if(p) a.setAttribute('href', p);
+    }
+  }
+  new MutationObserver(function(list){
+    list.forEach(function(rec){ rec.addedNodes.forEach(function(n){ if(n.nodeType === 1) fix(n); }); });
+  }).observe(document.documentElement, { childList:true, subtree:true });
+  document.addEventListener('DOMContentLoaded', function(){ fix(document); updateTitle(); });
+  window.addEventListener('popstate', updateTitle);
+
+  document.addEventListener('click', function(e){
+    if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest ? e.target.closest('a[href]') : null;
+    if(!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+    var href = a.getAttribute('href');
+    if(href.indexOf('#/') === 0){
+      e.preventDefault(); go(href); return;
+    }
+    if(href.charAt(0) === '#'){
+      // Oldalon belüli horgony (pl. #mukodes): ha nem a kezdőlapon vagyunk, előbb oda lépünk.
+      if(strip(location.pathname) !== ''){
+        e.preventDefault();
+        history.pushState(null, '', base + href);
+        render();
+        scrollToHash(href);
+      }
+      return;
+    }
+    var url;
+    try{ url = new URL(a.href, location.href); }catch(err){ return; }
+    if(url.origin !== location.origin || url.search || !isAppPath(url.pathname)) return;
+    e.preventDefault();
+    var target = url.pathname + url.hash;
+    if(target !== location.pathname + location.hash) history.pushState(null, '', target);
+    render();
+    scrollToHash(url.hash);
+  }, true);
+
+  window.REGELO_ROUTER = { hash: current, go: go, path: hashToPath };
+})();
+</script>
+</head><body>
 <title>Regélő</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Literata:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600;700;800&display=swap');
@@ -1111,7 +1242,7 @@
     </div>
     <a href="#/sztorijaim">Sztorijaim</a>
     <a href="#mukodes">Hogyan működik</a>
-    <a href="#kezdes">Kezdés</a>
+    <a href="#/sztoripolc">Kezdés</a>
   </div>
   <button type="button" class="search-trigger" id="searchTrigger" aria-label="Keresés megnyitása" aria-haspopup="dialog">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -1139,9 +1270,9 @@
 
   <section class="hero">
     <div class="hero-copy">
-      <span class="eyebrow">AI Regélő · magyar nyelven</span>
-      <h1>Meséld el a történetet,<br>amit mindig is <em>hallani</em> akartál.</h1>
-      <p class="lede">A Regélő egy online szöveges kalandjáték, ahol nemcsak olvasod a történeteket, hanem <strong>alakítod is</strong>. Irányítsd a meséket a válaszaiddal, a Regélő algoritmusa pedig arra viszi a folytatást, ahova te szeretnéd.</p>
+      <span class="eyebrow">Sztoripolc mesék. Magyar nyelven. A te döntéseid alapján</span>
+      <h1>Játszd úgy végig a történetet,<br>ahogy <em>neked tetszik</em>.</h1>
+      <p class="lede">Ezen az oldalon igazi online szöveges kalandjátékokban lehet részed, ahol nemcsak végigolvashatod a történeteket, hanem a választásaiddal <strong>alakíthatod is</strong>. Irányítsd a meséket a döntéseiddel és éld bele magad a történetbe! Nemcsak olvasod, hanem egy kicsit részese is lehetsz.</p>
     </div>
   </section>
 
@@ -1187,6 +1318,14 @@
     </div>
   </section>
 
+  <section>
+    <div class="manifesto">
+      <span class="eyebrow">Képzelet, nem képernyő</span>
+      <h2>Nem rajzolunk meg helyetted mindent.</h2>
+      <p>Épp eleget bámulunk videót. A Regélőben nincs jelenetenkénti illusztráció, nincs előre megrajzolt arc, csak néhány borítókép segít ráhangolódni, a többit <em>te</em> képzeled el. Az erdő olyan lesz, amilyennek te látod; a hang úgy szól, ahogy te hallod. Ezért kell olvasni, nem nézni.</p>
+    </div>
+  </section>
+
   <section id="hetKedvence">
     <div class="section-head">
       <div>
@@ -1226,13 +1365,6 @@
     <div class="shelf" id="teaserShelf"></div>
   </section>
 
-  <section>
-    <div class="manifesto">
-      <span class="eyebrow">Képzelet, nem képernyő</span>
-      <h2>Nem rajzolunk meg helyetted mindent.</h2>
-      <p>Épp eleget bámulunk videót. A Regélőben nincs jelenetenkénti illusztráció, nincs előre megrajzolt arc, csak néhány borítókép segít ráhangolódni, a többit <em>te</em> képzeled el. Az erdő olyan lesz, amilyennek te látod; a hang úgy szól, ahogy te hallod. Ezért kell olvasni, nem nézni.</p>
-    </div>
-  </section>
 
   <section>
     <div class="quote">
@@ -1246,17 +1378,13 @@
       <span class="eyebrow">Ingyenes a kezdés</span>
       <h2>Ahol minden mese úgy <em>izzik</em>, ahogy te irányítod.</h2>
       <p>Vedd le a polcról és éld át bármelyiket, amihez ma kedved van!</p>
-      <a href="#kezdes" class="btn btn-primary">Kezdj mesélni</a>
+      <a href="#/sztoripolc" class="btn btn-primary">Kezdj mesélni</a>
     </div>
   </section>
 
 </main>
 
 <main class="wrap" id="sztoripolcView" hidden>
-
-  <div style="padding-block:24px 0;">
-    <a href="#kezdes" class="ui" style="color:var(--text-muted);font-size:.85rem;text-decoration:none;">← Vissza a főoldalra</a>
-  </div>
 
   <div class="cinema" id="cinema" role="region" aria-label="Kiemelt történetek">
     <div id="cinemaSlides"></div>
@@ -1892,12 +2020,56 @@ var EB_GARAMOND_BOLD_BASE64 = "AAEAAAAPAIAAAwBwR0RFRjJFMtIAAtcsAAACtkdQT1P4Voh4A
     'megrendezett-halal','lezart-ugy','kollektiv-bun','zseni-ara','sotet-aukcio',
     'langok-arnyeka','szirena-hangja','harom-gyerek-es-a-gyilkos'];
 
+  // Mozivászon (WordPress-változat): naponta (budapesti idő szerint) 10 mese a
+  // kiemelt listából, mindenkinek ugyanaz. Egy körben minden mese egyszer kerül
+  // sorra, és két egymást követő nap között nincs ismétlődés.
+  function regeloDailyCinema(pool, size){
+    var n = pool.length;
+    if(n <= size) return pool;
+    var days = Math.floor(n / size);
+    var day = Math.floor(budapestDateAtMidnightUTC().getTime() / 86400000);
+    function seeded(seed){
+      var a = seed >>> 0;
+      return function(){
+        a = (a + 0x6D2B79F5) >>> 0;
+        var t = a;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    function shuffled(cycle){
+      var order = pool.map(function(_, i){ return i; });
+      var rnd = seeded(Math.imul(cycle + 7, 2246822519) ^ 0xC1E3A);
+      for(var i = n - 1; i > 0; i--){
+        var j = Math.floor(rnd() * (i + 1));
+        var t = order[i]; order[i] = order[j]; order[j] = t;
+      }
+      return order;
+    }
+    function lastChunk(order){ return order.slice((days - 1) * size, days * size); }
+    function cycleOrder(cycle){
+      // A kör utolsó napja a tiszta keverésből jön; a kör első napja kerüli az
+      // előző kör utolsó napjának meséit, így két egymást követő nap nem ismétel.
+      var order = shuffled(cycle);
+      var last = lastChunk(order);
+      var prevLast = lastChunk(shuffled(cycle - 1));
+      var rest = order.filter(function(i){ return last.indexOf(i) === -1; });
+      var fresh = rest.filter(function(i){ return prevLast.indexOf(i) === -1; });
+      var seen = rest.filter(function(i){ return prevLast.indexOf(i) !== -1; });
+      return fresh.concat(seen).slice(0, (days - 1) * size).concat(last);
+    }
+    var cycle = Math.floor(day / days);
+    var k = ((day % days) + days) % days;
+    return cycleOrder(cycle).slice(k * size, (k + 1) * size).map(function(i){ return pool[i]; });
+  }
+
   function initCinema(){
     var cinemaEl = document.getElementById('cinema');
     if(!cinemaEl) return;
     var byId = {};
     storyData.forEach(function(s){ byId[s.id] = s; });
-    var SLIDES = CINEMA_IDS.map(function(id){ return byId[id]; }).filter(Boolean);
+    var SLIDES = regeloDailyCinema(CINEMA_IDS.map(function(id){ return byId[id]; }).filter(Boolean), 10);
     if(!SLIDES.length) return;
 
     var slidesEl = document.getElementById('cinemaSlides');
@@ -2011,12 +2183,13 @@ var EB_GARAMOND_BOLD_BASE64 = "AAEAAAAPAIAAAwBwR0RFRjJFMtIAAtcsAAACtkdQT1P4Voh4A
   var readerView = document.getElementById('readerView');
   var sztorijaimView = document.getElementById('sztorijaimView');
 
+  function regeloRouteHash(){ return window.REGELO_ROUTER ? window.REGELO_ROUTER.hash() : location.hash; }
   function parseRoute(){
-    var mSztoripolc = location.hash.match(/^#\/sztoripolc(?:\/([a-z-]+))?$/);
+    var mSztoripolc = regeloRouteHash().match(/^#\/sztoripolc(?:\/([a-z-]+))?$/);
     if(mSztoripolc){ return { type:'sztoripolc', cat: mSztoripolc[1] || null }; }
-    var mOlvas = location.hash.match(/^#\/olvas\/([a-z-]+)(?:\/([a-z0-9_]+))?(?:\/([a-z]+))?$/);
+    var mOlvas = regeloRouteHash().match(/^#\/olvas\/([a-z-]+)(?:\/([a-z0-9_]+))?(?:\/([a-z]+))?$/);
     if(mOlvas){ return { type:'olvas', storyId: mOlvas[1], node: mOlvas[2] || null, tag: mOlvas[3] || null }; }
-    if(location.hash === '#/sztorijaim'){ return { type:'sztorijaim' }; }
+    if(regeloRouteHash() === '#/sztorijaim'){ return { type:'sztorijaim' }; }
     return null;
   }
 
@@ -8474,6 +8647,8 @@ var EB_GARAMOND_BOLD_BASE64 = "AAEAAAAPAIAAAwBwR0RFRjJFMtIAAtcsAAACtkdQT1P4Voh4A
   }
 
   window.addEventListener('hashchange', renderRoute);
+  window.addEventListener('popstate', renderRoute);
+  window.regeloRenderRoute = renderRoute;
   renderRoute();
 
   // --- Cím szerinti szabad szavas keresés (csak a Sztoripolcon) ---
@@ -8571,7 +8746,7 @@ var EB_GARAMOND_BOLD_BASE64 = "AAEAAAAPAIAAAwBwR0RFRjJFMtIAAtcsAAACtkdQT1P4Voh4A
       var q = input.value.trim();
       if(!q) return;
       closeModal();
-      location.hash = '#/sztoripolc';
+      if(window.REGELO_ROUTER){ window.REGELO_ROUTER.go('#/sztoripolc'); } else { location.hash = '#/sztoripolc'; }
       setTimeout(function(){
         if(titleSearchInput){ titleSearchInput.value = q; }
         applyTitleSearch(q);
@@ -8602,5 +8777,19 @@ var EB_GARAMOND_BOLD_BASE64 = "AAEAAAAPAIAAAwBwR0RFRjJFMtIAAtcsAAACtkdQT1P4Voh4A
     padding-inline:max(20px, calc(50vw - 50%));
     scroll-padding-inline:max(20px, calc(50vw - 50%));
   }
+  /* A Sztoripolc tetején lévő mozivászon is kifut a képernyő széléig; a szöveg,
+     a gomb és a bélyegsor a cím vonalához igazodik. */
+  .cinema{
+    width:100vw;
+    margin-inline:calc(50% - 50vw);
+  }
+  .cinema-inner{max-width:1120px;}
+  /* Szellősebb kártyasorok: nagyobb térköz a kártyák között, lazább sorköz. */
+  .shelf{gap:28px;}
+  .story-card{gap:12px;}
+  .story-card .hook{line-height:1.65;}
+  /* A „Miről szóljon a történeted?” doboz nem kell a weboldalon. (Csak elrejtve,
+     mert az oldal szkriptje hivatkozik az elemeire.) */
+  #kezdes{display:none!important;}
 </style>
 </body></html>
