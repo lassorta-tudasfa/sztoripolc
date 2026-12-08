@@ -68,6 +68,10 @@ A magasság állítható, pl. `[regelo magassag="900px"]`. Alapból a képernyő
 - A PDF letöltés működik; a „PDF küldése e-mailben” gomb csak akkor, ha később bekötünk hozzá egy küldő szolgáltatást.
 - A borítóképek webre kicsinyítve (max. 1400 px széles) kerülnek a bővítménybe, hogy gyorsabban töltsön az oldal.
 
+## Visszajelzések
+
+Minden oldal jobb szélén ott a narancs „Visszajelzés” fül. A beküldött üzenetek a WordPress adminban a **Visszajelzések** menüben látszanak (üzenet, e-mail ha megadták, melyik oldalról jött, dátum), és értesítő levél megy a hello@sztoripolc.hu címre (Válasz gombbal egyből a beküldőnek válaszolhatsz). A címzett a `regelo_visszajelzes_cimzett` szűrővel módosítható. Spamvédelem: rejtett csapdamező, túl gyors beküldés kiszűrése, és IP-nként legfeljebb 5 üzenet 10 percen belül (az IP-t csak kódolt formában, 10 percig tároljuk).
+
 ## Fejlesztőknek
 
 - `wordpress/regelo/regelo.php`: rövidkód (`[regelo]`), önálló oldal, beállítások, frissítés a GitHub Releases `regelo.zip` csatolmányából (`Update URI` + `update_plugins_github.com` szűrő, WordPress 5.8+).

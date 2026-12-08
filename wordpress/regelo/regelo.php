@@ -505,3 +505,5 @@ function regelo_check_update( $update, $plugin_data, $plugin_file ) {
 	);
 }
 add_filter( 'update_plugins_github.com', 'regelo_check_update', 10, 3 );
+
+require_once plugin_dir_path( REGELO_FILE ) . 'includes/visszajelzes.php';
