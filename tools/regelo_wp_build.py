@@ -42,6 +42,10 @@ WP_CSS = """<style id="regelo-wp">
     margin-inline:calc(50% - 50vw);
   }
   .cinema-inner{max-width:1120px;}
+  /* Szellősebb kártyasorok: nagyobb térköz a kártyák között, lazább sorköz. */
+  .shelf{gap:28px;}
+  .story-card{gap:12px;}
+  .story-card .hook{line-height:1.65;}
   /* A „Miről szóljon a történeted?” doboz nem kell a weboldalon. (Csak elrejtve,
      mert az oldal szkriptje hivatkozik az elemeire.) */
   #kezdes{display:none!important;}
@@ -91,6 +95,52 @@ NEW_DAILY = """  function weeklyFavoriteStory(){
     }
     return pool[order[day % n]];
   }"""
+CINEMA_DAILY_JS = """  // Mozivászon (WordPress-változat): naponta (budapesti idő szerint) 10 mese a
+  // kiemelt listából, mindenkinek ugyanaz. Egy körben minden mese egyszer kerül
+  // sorra, és két egymást követő nap között nincs ismétlődés.
+  function regeloDailyCinema(pool, size){
+    var n = pool.length;
+    if(n <= size) return pool;
+    var days = Math.floor(n / size);
+    var day = Math.floor(budapestDateAtMidnightUTC().getTime() / 86400000);
+    function seeded(seed){
+      var a = seed >>> 0;
+      return function(){
+        a = (a + 0x6D2B79F5) >>> 0;
+        var t = a;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    function shuffled(cycle){
+      var order = pool.map(function(_, i){ return i; });
+      var rnd = seeded(Math.imul(cycle + 7, 2246822519) ^ 0xC1E3A);
+      for(var i = n - 1; i > 0; i--){
+        var j = Math.floor(rnd() * (i + 1));
+        var t = order[i]; order[i] = order[j]; order[j] = t;
+      }
+      return order;
+    }
+    function lastChunk(order){ return order.slice((days - 1) * size, days * size); }
+    function cycleOrder(cycle){
+      // A kör utolsó napja a tiszta keverésből jön; a kör első napja kerüli az
+      // előző kör utolsó napjának meséit, így két egymást követő nap nem ismétel.
+      var order = shuffled(cycle);
+      var last = lastChunk(order);
+      var prevLast = lastChunk(shuffled(cycle - 1));
+      var rest = order.filter(function(i){ return last.indexOf(i) === -1; });
+      var fresh = rest.filter(function(i){ return prevLast.indexOf(i) === -1; });
+      var seen = rest.filter(function(i){ return prevLast.indexOf(i) !== -1; });
+      return fresh.concat(seen).slice(0, (days - 1) * size).concat(last);
+    }
+    var cycle = Math.floor(day / days);
+    var k = ((day % days) + days) % days;
+    return cycleOrder(cycle).slice(k * size, (k + 1) * size).map(function(i){ return pool[i]; });
+  }
+
+"""
+
 TEXT_PATCHES = [
     # Tiszta URL-ek: a router a hash helyett az útvonalból is ki tudja olvasni a helyet.
     ("    var mSztoripolc = location.hash.match(", "    var mSztoripolc = regeloRouteHash().match("),
@@ -115,6 +165,10 @@ TEXT_PATCHES = [
     # A „Kezdés” és „Kezdj mesélni” linkek a rejtett doboz helyett a Történetekhez visznek.
     ('<a href="#kezdes">Kezdés</a>', '<a href="#/sztoripolc">Kezdés</a>'),
     ('<a href="#kezdes" class="btn btn-primary">Kezdj mesélni</a>', '<a href="#/sztoripolc" class="btn btn-primary">Kezdj mesélni</a>'),
+    # Mozivászon: a 30 kiemelt mese közül naponta 10, ami előző nap nem szerepelt.
+    ("    var SLIDES = CINEMA_IDS.map(function(id){ return byId[id]; }).filter(Boolean);",
+     """    var SLIDES = regeloDailyCinema(CINEMA_IDS.map(function(id){ return byId[id]; }).filter(Boolean), 10);"""),
+    ("  function initCinema(){", CINEMA_DAILY_JS + "  function initCinema(){"),
     # A Sztoripolc oldalon nem kell a „Vissza a főoldalra” link a mozivászon fölött.
     ("""  <div style="padding-block:24px 0;">
     <a href="#kezdes" class="ui" style="color:var(--text-muted);font-size:.85rem;text-decoration:none;">← Vissza a főoldalra</a>
