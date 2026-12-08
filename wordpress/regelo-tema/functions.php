@@ -40,10 +40,24 @@ function regelo_tema_assets() {
 add_action( 'wp_enqueue_scripts', 'regelo_tema_assets' );
 
 /**
- * A Regélő alkalmazás belső útvonalai (a kezdőlapon futó Regélőben).
+ * A Regélő útvonalai tiszta URL-ként (pl. /tortenetek, /sztorijaim).
+ * Régi, hashtages formában is elfogadja: '/sztoripolc', '/olvas/<mese>', 'mukodes'.
  */
 function regelo_tema_app_link( $hash ) {
-	return home_url( '/' ) . '#' . ltrim( $hash, '#' );
+	$hash = ltrim( $hash, '#' );
+	if ( '/sztoripolc' === $hash ) {
+		return home_url( '/tortenetek' );
+	}
+	if ( 0 === strpos( $hash, '/sztoripolc/' ) ) {
+		return home_url( '/tortenetek/kategoria/' . substr( $hash, 12 ) );
+	}
+	if ( 0 === strpos( $hash, '/olvas/' ) ) {
+		return home_url( '/tortenetek/' . substr( $hash, 7 ) );
+	}
+	if ( '/sztorijaim' === $hash ) {
+		return home_url( '/sztorijaim' );
+	}
+	return home_url( '/' ) . '#' . $hash;
 }
 
 /**

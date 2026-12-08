@@ -9,10 +9,12 @@ Használat:
   wordpress/regelo/app/kepek/ mappába (a <képek mappa>-ból: <azonosító>.jpg).
 - A data: URI-s (beágyazott) képek változatlanok maradnak.
 - A kártyasorok teljes szélességűek lesznek (WP_CSS).
+- Tiszta URL-ek: router (tools/regelo_wp/router.html) + app/routes.json a WordPressnek.
 - „A hét kedvence” helyett „A nap kedvence” (naponta másik olvasható mese).
 - Felirat nélküli döntéseknél „A döntés a tiéd” jelenik meg „undefined” helyett.
 - Az eredmény: wordpress/regelo/app/index.html
 """
+import json
 import os
 import re
 import sys
@@ -33,6 +35,16 @@ WP_CSS = """<style id="regelo-wp">
     padding-inline:max(20px, calc(50vw - 50%));
     scroll-padding-inline:max(20px, calc(50vw - 50%));
   }
+  /* A Sztoripolc tetején lévő mozivászon is kifut a képernyő széléig; a szöveg,
+     a gomb és a bélyegsor a cím vonalához igazodik. */
+  .cinema{
+    width:100vw;
+    margin-inline:calc(50% - 50vw);
+  }
+  .cinema-inner{max-width:1120px;}
+  /* A „Miről szóljon a történeted?” doboz nem kell a weboldalon. (Csak elrejtve,
+     mert az oldal szkriptje hivatkozik az elemeire.) */
+  #kezdes{display:none!important;}
 </style>
 """
 
@@ -80,10 +92,94 @@ NEW_DAILY = """  function weeklyFavoriteStory(){
     return pool[order[day % n]];
   }"""
 TEXT_PATCHES = [
+    # Tiszta URL-ek: a router a hash helyett az útvonalból is ki tudja olvasni a helyet.
+    ("    var mSztoripolc = location.hash.match(", "    var mSztoripolc = regeloRouteHash().match("),
+    ("    var mOlvas = location.hash.match(", "    var mOlvas = regeloRouteHash().match("),
+    ("    if(location.hash === '#/sztorijaim'){ return { type:'sztorijaim' }; }",
+     "    if(regeloRouteHash() === '#/sztorijaim'){ return { type:'sztorijaim' }; }"),
+    ("  function parseRoute(){",
+     "  function regeloRouteHash(){ return window.REGELO_ROUTER ? window.REGELO_ROUTER.hash() : location.hash; }\n  function parseRoute(){"),
+    ("  window.addEventListener('hashchange', renderRoute);\n",
+     "  window.addEventListener('hashchange', renderRoute);\n  window.addEventListener('popstate', renderRoute);\n  window.regeloRenderRoute = renderRoute;\n"),
+    ("      location.hash = '#/sztoripolc';\n      setTimeout(function(){\n        if(titleSearchInput)",
+     "      if(window.REGELO_ROUTER){ window.REGELO_ROUTER.go('#/sztoripolc'); } else { location.hash = '#/sztoripolc'; }\n      setTimeout(function(){\n        if(titleSearchInput)"),
     (OLD_WEEKLY, NEW_DAILY),
     ('<span class="eyebrow">Minden héten új ajánlat</span>', '<span class="eyebrow">Minden nap új ajánlat</span>'),
     ('<h2>A hét kedvence</h2>', '<h2>A nap kedvence</h2>'),
+    ('<span class="eyebrow">AI Regélő · magyar nyelven</span>',
+     '<span class="eyebrow">Sztoripolc mesék. Magyar nyelven. A te döntéseid alapján</span>'),
+    ('<p class="lede">A Regélő egy online szöveges kalandjáték, ahol nemcsak olvasod a történeteket, hanem <strong>alakítod is</strong>. Irányítsd a meséket a válaszaiddal, a Regélő algoritmusa pedig arra viszi a folytatást, ahova te szeretnéd.</p>',
+     '<p class="lede">Ezen az oldalon igazi online szöveges kalandjátékokban lehet részed, ahol nemcsak végigolvashatod a történeteket, hanem a választásaiddal <strong>alakíthatod is</strong>. Irányítsd a meséket a döntéseiddel és éld bele magad a történetbe! Nemcsak olvasod, hanem egy kicsit részese is lehetsz.</p>'),
+    ('<h1>Meséld el a történetet,<br>amit mindig is <em>hallani</em> akartál.</h1>',
+     '<h1>Játszd úgy végig a történetet,<br>ahogy <em>neked tetszik</em>.</h1>'),
+    # A „Kezdés” és „Kezdj mesélni” linkek a rejtett doboz helyett a Történetekhez visznek.
+    ('<a href="#kezdes">Kezdés</a>', '<a href="#/sztoripolc">Kezdés</a>'),
+    ('<a href="#kezdes" class="btn btn-primary">Kezdj mesélni</a>', '<a href="#/sztoripolc" class="btn btn-primary">Kezdj mesélni</a>'),
+    # A Sztoripolc oldalon nem kell a „Vissza a főoldalra” link a mozivászon fölött.
+    ("""  <div style="padding-block:24px 0;">
+    <a href="#kezdes" class="ui" style="color:var(--text-muted);font-size:.85rem;text-decoration:none;">← Vissza a főoldalra</a>
+  </div>
+
+  <div class="cinema" id="cinema\"""",
+     """  <div class="cinema" id="cinema\""""),
 ]
+
+
+def _js_str(line, key):
+    m = re.search(key + r":'((?:[^'\\]|\\.)*)'", line)
+    return m.group(1).replace("\\'", "'") if m else None
+
+
+def extract_routes(html):
+    """Kártyák és kategóriák kiolvasása a storyData / CATEGORY_LABELS részből."""
+    start = html.find("var storyData = [")
+    end = html.find("\n  ];", start)
+    if start == -1 or end == -1:
+        sys.exit("Nem található a storyData")
+    stories = []
+    seen = {}
+    for line in html[start:end].split("\n")[1:]:
+        line = line.strip()
+        if not line.startswith("{id:"):
+            continue  # megjegyzés vagy üres sor
+        sid = _js_str(line, "id")
+        readable = bool(re.search(r"\breader\s*:\s*true", line))
+        if sid in seen:  # duplikált kártya: az első marad, de olvasható, ha bármelyik az
+            seen[sid]["olvashato"] = seen[sid]["olvashato"] or readable
+            continue
+        img = _js_str(line, "img") or ""
+        stories.append({
+            "id": sid,
+            "cim": _js_str(line, "title"),
+            "kategoria": _js_str(line, "cat"),
+            "leiras": _js_str(line, "hook") or "",
+            "kep": img if img.startswith("kepek/") else None,
+            "olvashato": readable,
+        })
+        seen[sid] = stories[-1]
+    cstart = html.find("var CATEGORY_LABELS = {")
+    cend = html.find("};", cstart)
+    cats = dict(re.findall(r"'([a-z0-9-]+)'\s*:\s*'([^']*)'", html[cstart:cend]))
+    return {"kategoriak": cats, "mesek": stories}
+
+
+def move_kepzelet_section(html):
+    """A „Képzelet, nem képernyő” szekció „A nap kedvence” fölé kerül."""
+    marker = '<span class="eyebrow">Képzelet, nem képernyő</span>'
+    target = '  <section id="hetKedvence">'
+    m = html.find(marker)
+    t = html.find(target)
+    if m == -1 or t == -1:
+        print("Figyelem: a Képzelet szekció vagy a nap kedvence nem található, kihagyva")
+        return html
+    start = html.rfind("  <section>", 0, m)
+    end = html.find("</section>", m) + len("</section>\n")
+    if start < t:
+        return html  # már előrébb van
+    block = html[start:end]
+    html = html[:start] + html[end:]
+    html = html.replace(target, block + "\n" + target, 1)
+    return html
 
 
 def main():
@@ -122,6 +218,15 @@ def main():
         elif new not in html:
             print(f"Figyelem: nem található, kihagyva: {old[:60]!r}")
 
+    html = move_kepzelet_section(html)
+
+    if 'id="regelo-router"' not in html:
+        router = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "regelo_wp", "router.html"), encoding="utf-8").read()
+        pos = html.find("</head>")
+        if pos == -1:
+            sys.exit("Nem található </head> az oldalban")
+        html = html[:pos] + router + html[pos:]
+
     if 'id="regelo-wp"' not in html:
         pos = html.rfind("</body>")
         html = html[:pos] + WP_CSS + html[pos:] if pos != -1 else html + WP_CSS
@@ -139,6 +244,12 @@ def main():
     for name in os.listdir(out_img):
         if name.endswith(".jpg") and name[:-4] not in used:
             os.remove(os.path.join(out_img, name))
+
+    # A WordPress-útvonalakhoz (cím, leírás, kép, sitemap) csak a kártyaadatok
+    # kellenek; a mesék szövege szándékosan nem kerül ide.
+    with open(os.path.join(app, "routes.json"), "w", encoding="utf-8") as f:
+        json.dump(extract_routes(html), f, ensure_ascii=False, indent=1)
+        f.write("\n")
 
     with open(os.path.join(app, "index.html"), "w", encoding="utf-8") as f:
         f.write(html)

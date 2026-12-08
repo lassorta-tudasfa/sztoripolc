@@ -112,6 +112,267 @@ function regelo_maybe_serve_standalone() {
 add_action( 'template_redirect', 'regelo_maybe_serve_standalone', 0 );
 
 /* -------------------------------------------------------------------------
+ * Tiszta URL-ek: /tortenetek, /tortenetek/kategoria/<kat>, /tortenetek/<mese>,
+ * /sztorijaim. Mesénként saját cím, leírás, kép (og) és sitemap.
+ * A mesék szövege itt szándékosan nem kerül a HTML fejlécébe.
+ * ---------------------------------------------------------------------- */
+
+define( 'REGELO_REWRITE_VERSION', '1' );
+
+/**
+ * A kártyák és kategóriák (app/routes.json, a build szkript készíti).
+ */
+function regelo_routes() {
+	static $routes = null;
+	if ( null === $routes ) {
+		$routes = array(
+			'kategoriak' => array(),
+			'mesek'      => array(),
+		);
+		$file = plugin_dir_path( REGELO_FILE ) . 'app/routes.json';
+		if ( is_readable( $file ) ) {
+			$data = json_decode( (string) file_get_contents( $file ), true );
+			if ( is_array( $data ) ) {
+				$routes['kategoriak'] = isset( $data['kategoriak'] ) ? (array) $data['kategoriak'] : array();
+				foreach ( isset( $data['mesek'] ) ? (array) $data['mesek'] : array() as $mese ) {
+					if ( ! empty( $mese['id'] ) ) {
+						$routes['mesek'][ $mese['id'] ] = $mese;
+					}
+				}
+			}
+		}
+	}
+	return $routes;
+}
+
+function regelo_url( $path = '' ) {
+	return home_url( '/' . ltrim( $path, '/' ) );
+}
+
+function regelo_add_rewrite_rules() {
+	add_rewrite_rule( '^tortenetek/?$', 'index.php?regelo_app=tortenetek', 'top' );
+	add_rewrite_rule( '^tortenetek/kategoria/([a-z0-9-]+)/?$', 'index.php?regelo_app=kategoria&regelo_id=$matches[1]', 'top' );
+	add_rewrite_rule( '^tortenetek/([a-z0-9-]+)(/[a-z0-9_]+)?(/[a-z]+)?/?$', 'index.php?regelo_app=mese&regelo_id=$matches[1]&regelo_resz=$matches[2]', 'top' );
+	add_rewrite_rule( '^sztorijaim/?$', 'index.php?regelo_app=sztorijaim', 'top' );
+}
+
+function regelo_init_rewrites() {
+	regelo_add_rewrite_rules();
+	// Frissítés után (az automatikus frissítés nem futtatja az aktiválási kódot)
+	// egyszer újraépítjük a szabályokat.
+	if ( get_option( 'regelo_rewrite_version' ) !== REGELO_REWRITE_VERSION ) {
+		flush_rewrite_rules( false );
+		update_option( 'regelo_rewrite_version', REGELO_REWRITE_VERSION );
+	}
+}
+add_action( 'init', 'regelo_init_rewrites' );
+
+function regelo_query_vars( $vars ) {
+	$vars[] = 'regelo_app';
+	$vars[] = 'regelo_id';
+	$vars[] = 'regelo_resz';
+	return $vars;
+}
+add_filter( 'query_vars', 'regelo_query_vars' );
+
+function regelo_activate() {
+	regelo_add_rewrite_rules();
+	flush_rewrite_rules( false );
+	update_option( 'regelo_rewrite_version', REGELO_REWRITE_VERSION );
+}
+register_activation_hook( REGELO_FILE, 'regelo_activate' );
+
+function regelo_deactivate() {
+	delete_option( 'regelo_rewrite_version' );
+	flush_rewrite_rules( false );
+}
+register_deactivation_hook( REGELO_FILE, 'regelo_deactivate' );
+
+/**
+ * Az aktuális oldal adatai: cím, leírás, kanonikus cím, kép, státusz.
+ *
+ * @param string $view home | tortenetek | kategoria | mese | sztorijaim.
+ */
+function regelo_page_meta( $view, $id = '', $resz = '' ) {
+	$site   = get_bloginfo( 'name' );
+	$tag    = get_bloginfo( 'description' );
+	$routes = regelo_routes();
+	$meta   = array(
+		'title'       => $site . ( $tag ? ' – ' . $tag : '' ),
+		'description' => $tag ? $tag : 'Interaktív, elágazó mesék magyarul: te döntöd el, merre halad a történet.',
+		'canonical'   => regelo_url( '/' ),
+		'image'       => '',
+		'type'        => 'website',
+		'status'      => 200,
+		'noindex'     => false,
+		'redirect'    => '',
+	);
+
+	switch ( $view ) {
+		case 'tortenetek':
+			$meta['title']       = 'Történetek – ' . $site;
+			$meta['description'] = 'A Sztoripolc teljes gyűjteménye: népmesék, rejtélyek, kalandok és bűnügyi történetek, ahol te döntesz.';
+			$meta['canonical']   = regelo_url( 'tortenetek' );
+			break;
+
+		case 'kategoria':
+			if ( ! isset( $routes['kategoriak'][ $id ] ) ) {
+				$meta['status']  = 404;
+				$meta['noindex'] = true;
+				$meta['title']   = 'Nem található – ' . $site;
+				break;
+			}
+			$label               = $routes['kategoriak'][ $id ];
+			$meta['title']       = $label . ' – Történetek – ' . $site;
+			$meta['description'] = $label . ': interaktív, elágazó történetek a Sztoripolcon.';
+			$meta['canonical']   = regelo_url( 'tortenetek/kategoria/' . $id );
+			break;
+
+		case 'mese':
+			if ( ! isset( $routes['mesek'][ $id ] ) ) {
+				$meta['status']  = 404;
+				$meta['noindex'] = true;
+				$meta['title']   = 'Nem található – ' . $site;
+				break;
+			}
+			$mese = $routes['mesek'][ $id ];
+			if ( empty( $mese['olvashato'] ) ) {
+				// Még nem olvasható mese: a kategóriájához irányítunk.
+				$meta['redirect'] = regelo_url( 'tortenetek/kategoria/' . $mese['kategoria'] );
+				break;
+			}
+			$meta['title']       = $mese['cim'] . ' – ' . $site;
+			$meta['description'] = $mese['leiras'];
+			$meta['canonical']   = regelo_url( 'tortenetek/' . $id );
+			$meta['type']        = 'article';
+			if ( ! empty( $mese['kep'] ) ) {
+				$meta['image'] = regelo_app_url() . $mese['kep'];
+			}
+			if ( '' !== $resz ) {
+				// A mese egy későbbi szakasza: ne kerüljön külön a keresőkbe.
+				$meta['noindex'] = true;
+			}
+			break;
+
+		case 'sztorijaim':
+			$meta['title']     = 'Sztorijaim – ' . $site;
+			$meta['canonical'] = regelo_url( 'sztorijaim' );
+			$meta['noindex']   = true;
+			break;
+	}
+
+	return apply_filters( 'regelo_page_meta', $meta, $view, $id, $resz );
+}
+
+/**
+ * A Regélő oldal tiszta URL-ekkel és a nézethez illő fejléccel.
+ * A Regélő téma kezdőlapja és a /tortenetek... címek ezt használják.
+ */
+function regelo_render_app( $view = 'home', $id = '', $resz = '' ) {
+	$html = regelo_standalone_html();
+	if ( '' === $html ) {
+		return '';
+	}
+	$meta   = regelo_page_meta( $view, $id, $resz );
+	$routes = regelo_routes();
+
+	$titles = array(
+		'stories' => array(),
+		'cats'    => (object) $routes['kategoriak'],
+	);
+	foreach ( $routes['mesek'] as $mid => $mese ) {
+		$titles['stories'][ $mid ] = $mese['cim'];
+	}
+	$titles['stories'] = (object) $titles['stories'];
+
+	$home_meta = regelo_page_meta( 'home' );
+	$config    = array(
+		'cleanUrls' => true,
+		'base'      => (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ),
+		'siteName'  => get_bloginfo( 'name' ),
+		'homeTitle' => $home_meta['title'],
+		'titles'    => $titles,
+	);
+
+	$head  = '<script>window.REGELO_CONFIG=' . wp_json_encode( $config ) . ';</script>' . "\n";
+	$head .= '<title>' . esc_html( $meta['title'] ) . '</title>' . "\n";
+	$head .= '<meta name="description" content="' . esc_attr( wp_strip_all_tags( $meta['description'] ) ) . '">' . "\n";
+	if ( $meta['noindex'] ) {
+		$head .= '<meta name="robots" content="noindex,follow">' . "\n";
+	}
+	$head .= '<link rel="canonical" href="' . esc_url( $meta['canonical'] ) . '">' . "\n";
+	$head .= '<meta property="og:site_name" content="' . esc_attr( get_bloginfo( 'name' ) ) . '">' . "\n";
+	$head .= '<meta property="og:locale" content="hu_HU">' . "\n";
+	$head .= '<meta property="og:type" content="' . esc_attr( $meta['type'] ) . '">' . "\n";
+	$head .= '<meta property="og:title" content="' . esc_attr( $meta['title'] ) . '">' . "\n";
+	$head .= '<meta property="og:description" content="' . esc_attr( wp_strip_all_tags( $meta['description'] ) ) . '">' . "\n";
+	$head .= '<meta property="og:url" content="' . esc_url( $meta['canonical'] ) . '">' . "\n";
+	if ( $meta['image'] ) {
+		$head .= '<meta property="og:image" content="' . esc_url( $meta['image'] ) . '">' . "\n";
+		$head .= '<meta name="twitter:card" content="summary_large_image">' . "\n";
+	}
+	if ( function_exists( 'get_site_icon_url' ) && get_site_icon_url() ) {
+		$head .= '<link rel="icon" href="' . esc_url( get_site_icon_url( 32 ) ) . '">' . "\n";
+	}
+
+	// Az oldal saját <title>Regélő</title> címkéje helyett a fenti.
+	$html = preg_replace( '#<title>[^<]*</title>#', '', $html, 1 );
+	$pos  = stripos( $html, '<head>' );
+	if ( false !== $pos ) {
+		$html = substr( $html, 0, $pos + 6 ) . "\n" . $head . substr( $html, $pos + 6 );
+	} else {
+		$html = $head . $html;
+	}
+	return $html;
+}
+
+function regelo_output_app( $view, $id = '', $resz = '' ) {
+	$meta = regelo_page_meta( $view, $id, $resz );
+	if ( $meta['redirect'] ) {
+		wp_safe_redirect( $meta['redirect'], 301 );
+		exit;
+	}
+	$html = regelo_render_app( $view, $id, $resz );
+	if ( '' === $html ) {
+		return false;
+	}
+	status_header( $meta['status'] );
+	header( 'Content-Type: text/html; charset=utf-8' );
+	if ( 200 === $meta['status'] ) {
+		header( 'Cache-Control: public, max-age=300' );
+	} else {
+		nocache_headers();
+	}
+	echo $html; // phpcs:ignore WordPress.Security.EscapeOutput -- saját, statikus oldal, a fejléc fent escape-elve.
+	exit;
+}
+
+function regelo_maybe_serve_route() {
+	$view = get_query_var( 'regelo_app' );
+	if ( ! $view || is_admin() ) {
+		return;
+	}
+	$id   = sanitize_title( (string) get_query_var( 'regelo_id' ) );
+	$resz = trim( (string) get_query_var( 'regelo_resz' ), '/' );
+	regelo_output_app( $view, $id, $resz );
+}
+add_action( 'template_redirect', 'regelo_maybe_serve_route', 0 );
+
+/**
+ * A /tortenetek... oldalak a WordPress beépített oldaltérképébe (wp-sitemap.xml).
+ */
+function regelo_register_sitemap() {
+	if ( ! function_exists( 'wp_register_sitemap_provider' ) || ! class_exists( 'WP_Sitemaps_Provider' ) ) {
+		return;
+	}
+	if ( ! class_exists( 'Regelo_Sitemaps_Provider' ) ) {
+		require_once plugin_dir_path( REGELO_FILE ) . 'includes/class-regelo-sitemaps-provider.php';
+	}
+	wp_register_sitemap_provider( 'regelo', new Regelo_Sitemaps_Provider() );
+}
+add_action( 'init', 'regelo_register_sitemap' );
+
+/* -------------------------------------------------------------------------
  * Beállítások: Beállítások → Regélő
  * ---------------------------------------------------------------------- */
 

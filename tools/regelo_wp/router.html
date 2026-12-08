@@ -1,0 +1,131 @@
+<script id="regelo-router">
+/* Regélő: tiszta URL-ek (History API) a WordPress oldalon.
+   /tortenetek, /tortenetek/kategoria/<kat>, /tortenetek/<mese>[/<szakasz>[/<címke>]], /sztorijaim
+   A régi #/... linkek az új címre irányítanak. Csak akkor kapcsol be, ha a
+   WordPress a REGELO_CONFIG.cleanUrls beállítással szolgálja ki az oldalt. */
+(function(){
+  var cfg = window.REGELO_CONFIG;
+  if(!cfg || !cfg.cleanUrls || !window.history || !history.pushState) return;
+  var base = (cfg.base || '/').replace(/\/?$/, '/');
+  var titles = cfg.titles || { stories:{}, cats:{} };
+  var site = cfg.siteName || 'Regélő';
+
+  function strip(p){
+    try{ p = decodeURIComponent(p); }catch(e){}
+    if(p.indexOf(base) === 0){ p = p.slice(base.length); }
+    else if(p + '/' === base){ p = ''; }
+    return p.replace(/\/+$/, '');
+  }
+  function hashToPath(h){
+    var m;
+    if(!h || h === '#' || h === '#/') return base;
+    if(h === '#/sztoripolc') return base + 'tortenetek';
+    if((m = h.match(/^#\/sztoripolc\/([a-z0-9-]+)$/))) return base + 'tortenetek/kategoria/' + m[1];
+    if((m = h.match(/^#\/olvas\/(.+)$/))) return base + 'tortenetek/' + m[1];
+    if(h === '#/sztorijaim') return base + 'sztorijaim';
+    return null;
+  }
+  function pathToHash(p){
+    var r = strip(p), m;
+    if(r === 'tortenetek') return '#/sztoripolc';
+    if((m = r.match(/^tortenetek\/kategoria\/([a-z0-9-]+)$/))) return '#/sztoripolc/' + m[1];
+    if((m = r.match(/^tortenetek\/(.+)$/))) return '#/olvas/' + m[1];
+    if(r === 'sztorijaim') return '#/sztorijaim';
+    return '';
+  }
+  function isAppPath(p){
+    var r = strip(p);
+    return r === '' || r === 'tortenetek' || r.indexOf('tortenetek/') === 0 || r === 'sztorijaim';
+  }
+
+  // Régi, hashtages linkek (pl. /#/olvas/tokeletes-falu) átirányítása.
+  function cleanOldHash(){
+    if(/^#\//.test(location.hash)){
+      var np = hashToPath(location.hash);
+      if(np){ history.replaceState(null, '', np + location.search); return true; }
+    }
+    return false;
+  }
+  cleanOldHash();
+  window.addEventListener('hashchange', function(){ if(cleanOldHash()) updateTitle(); });
+
+  function current(){
+    if(/^#\//.test(location.hash)) return location.hash;
+    return pathToHash(location.pathname);
+  }
+  function updateTitle(){
+    var h = current(), m, t = null;
+    if(h === '#/sztoripolc') t = 'Történetek';
+    else if((m = h.match(/^#\/sztoripolc\/([a-z0-9-]+)$/))) t = titles.cats[m[1]] || 'Történetek';
+    else if((m = h.match(/^#\/olvas\/([a-z0-9-]+)/))) t = titles.stories[m[1]] || null;
+    else if(h === '#/sztorijaim') t = 'Sztorijaim';
+    document.title = t ? (t + ' – ' + site) : (cfg.homeTitle || site);
+  }
+  function render(){
+    if(typeof window.regeloRenderRoute === 'function') window.regeloRenderRoute();
+    updateTitle();
+  }
+  function scrollToHash(hash){
+    if(!hash || hash.length < 2 || hash.charAt(1) === '/') return;
+    setTimeout(function(){
+      var el = document.getElementById(hash.slice(1));
+      if(el) el.scrollIntoView({ behavior:'smooth', block:'start' });
+    }, 30);
+  }
+  function go(h){
+    var p = hashToPath(h);
+    if(!p){ location.hash = h; return; }
+    if(p !== location.pathname || location.hash) history.pushState(null, '', p);
+    render();
+  }
+
+  // A #/... hivatkozások átírása tiszta címre (a keresők és a link másolása miatt is).
+  function fix(root){
+    if(!root || !root.querySelectorAll) return;
+    if(root.tagName === 'A') fixOne(root);
+    root.querySelectorAll('a[href^="#/"]').forEach(fixOne);
+  }
+  function fixOne(a){
+    var href = a.getAttribute('href');
+    if(href && href.indexOf('#/') === 0){
+      var p = hashToPath(href);
+      if(p) a.setAttribute('href', p);
+    }
+  }
+  new MutationObserver(function(list){
+    list.forEach(function(rec){ rec.addedNodes.forEach(function(n){ if(n.nodeType === 1) fix(n); }); });
+  }).observe(document.documentElement, { childList:true, subtree:true });
+  document.addEventListener('DOMContentLoaded', function(){ fix(document); updateTitle(); });
+  window.addEventListener('popstate', updateTitle);
+
+  document.addEventListener('click', function(e){
+    if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest ? e.target.closest('a[href]') : null;
+    if(!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+    var href = a.getAttribute('href');
+    if(href.indexOf('#/') === 0){
+      e.preventDefault(); go(href); return;
+    }
+    if(href.charAt(0) === '#'){
+      // Oldalon belüli horgony (pl. #mukodes): ha nem a kezdőlapon vagyunk, előbb oda lépünk.
+      if(strip(location.pathname) !== ''){
+        e.preventDefault();
+        history.pushState(null, '', base + href);
+        render();
+        scrollToHash(href);
+      }
+      return;
+    }
+    var url;
+    try{ url = new URL(a.href, location.href); }catch(err){ return; }
+    if(url.origin !== location.origin || url.search || !isAppPath(url.pathname)) return;
+    e.preventDefault();
+    var target = url.pathname + url.hash;
+    if(target !== location.pathname + location.hash) history.pushState(null, '', target);
+    render();
+    scrollToHash(url.hash);
+  }, true);
+
+  window.REGELO_ROUTER = { hash: current, go: go, path: hashToPath };
+})();
+</script>
