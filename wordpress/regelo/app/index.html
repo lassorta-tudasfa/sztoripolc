@@ -7950,7 +7950,7 @@ var EB_GARAMOND_BOLD_BASE64 = "AAEAAAAPAIAAAwBwR0RFRjJFMtIAAtcsAAACtkdQT1P4Voh4A
     var afterHtml = '';
     if(node.decision){
       afterHtml = '<div class="decision-card">' +
-        '<div class="decision-label">' + node.decision.label + '</div>' +
+        '<div class="decision-label">' + (node.decision.label || 'Válassz!') + '</div>' +
         (node.decision.prompt ? '<p class="decision-prompt">' + node.decision.prompt + '</p>' : '') +
         '<div class="decision-choices">' +
         node.decision.choices.map(function(c, i){
