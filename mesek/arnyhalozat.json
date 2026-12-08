@@ -1,0 +1,36 @@
+{
+  "azonosito": "arnyhalozat",
+  "cim": "Árnyhálózat",
+  "kategoria": "hetkoznapi-szuperhosok",
+  "kezdopont": "opening",
+  "befejezesek": [],
+  "szakaszok": {
+    "opening": {
+      "haladas": 15,
+      "bekezdesek": [
+        "Kata három monitor fényében ül a lakása sötétjében, a redőny lehúzva, a telefonja repülő üzemmódban. Az álneve, amit a fórumokon használ, mára ismertebb bizonyos körökben, mint a saját neve.",
+        "A célpont egy zsarolóhálózat szervere, ami fiatal lányokról készült felvételekkel zsarol családokat egész Közép-Európában. Kata hat hónapja építi fel a hozzáférést, és ma éjjel végre bejutott a belső rendszerbe.",
+        "Harminc perce van, mire a tűzfal automatikus védelme kiszűri az aktivitását, és visszakövethetővé válik az IP-címe. Ennyi idő alatt kell kimentenie az összes bizonyítékot, és eljuttatnia egy újságírónak, akiben megbízik.",
+        "A letöltés feleúton jár, amikor a képernyő sarkában felvillan egy figyelmeztetés: valaki más is bent van a rendszerben, ugyanabban a pillanatban, mint ő.",
+        "Kata megdermed. Lehet, hogy a banda saját biztonsági embere az, aki észrevette a behatolást. De az is lehet, hogy rendőrségi nyomkövető szoftver, ami épp most kezdte bemérni az ő gépét is, nem csak a bandáét.",
+        "A kurzor villog a képernyőn. A letöltés sávja araszolva halad előre, de minden másodperc, amíg bent marad, egyre nagyobb kockázat, hiszen bárki is figyelheti most őt."
+      ],
+      "dontes": {
+        "felirat": "Válassz! · A letöltés",
+        "kerdes": "Mit teszel, amikor rájössz, hogy valaki más is bent van a rendszerben veled egy időben?",
+        "valasztasok": [
+          {
+            "szoveg": "Végigviszed a letöltést, bármi áron, amíg van rá esélyed",
+            "kovetkezo": null,
+            "cimke": "kockazatvallalo"
+          },
+          {
+            "szoveg": "Azonnal megszakítod a kapcsolatot, és eltünteted a nyomaidat",
+            "kovetkezo": null,
+            "cimke": "ovatos"
+          }
+        ]
+      }
+    }
+  }
+}

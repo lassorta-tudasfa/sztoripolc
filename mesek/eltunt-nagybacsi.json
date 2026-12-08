@@ -1,0 +1,244 @@
+{
+  "azonosito": "eltunt-nagybacsi",
+  "cim": "Eltűnt Nagybácsi",
+  "kategoria": "csaladi-titok",
+  "kezdopont": "opening",
+  "befejezesek": [
+    "zaras_kimondott_mult",
+    "zaras_csendes_egyezseg",
+    "zaras_tiszta_hagyatek",
+    "zaras_kozos_kuszob",
+    "zaras_megtort_legenda",
+    "zaras_zart_kor",
+    "zaras_nyilt_lapok",
+    "zaras_orzott_titok"
+  ],
+  "szakaszok": {
+    "opening": {
+      "haladas": 15,
+      "bekezdesek": [
+        "Fülöp Dániel a nagyszülei halála után a régi családi ház padlását pakolja ki, amikor egy lepecsételt bádogdoboz mélyén megtalálja nagybátyja, Fülöp Tamás húszas éveiben írt leveleit és egy soha el nem küldött jegyzőkönyvet. A családi történet szerint Tamás harmincnyolc éve kivándorolt a tengerentúlra, és a kalandvágy miatt szakította meg a kapcsolatot az otthoniakkal.",
+        "A dobozban azonban nincs nyoma sem kivándorlásnak, sem tengerentúli címnek: csak egy közjegyzői lemondónyilatkozat, egy régi fénykép, amelyen Tamás a szülői ház udvarán áll, és egy sárga papírlap, amelyen a családfő, Dániel apjának kézírása olvasható. A sorok arra utalnak, hogy Tamás eltűnése nem önkéntes volt, hanem egy családi döntés eredménye.",
+        "Dániel aznap este leül a konyhában a szüleivel és a nagynénjével, akik évtizedek óta ugyanazt a mesét mondják a rokonoknak és a gyerekeknek. Amikor Dániel az asztalra teszi a régi fényképet, a csend hirtelen olyan súlyossá válik, mintha a falak is lélegeznének, az apja tekintete pedig először bizonytalanodik el.",
+        "„Azt hittük, így lesz a legjobb mindenkinek,” mondja halkan a nagynénje, miközben az ujjai görcsösen szorítják a teáscsészét. „Ha tudtad volna, mit tett, te sem akartad volna, hogy a nevünk mellett emlegessék.”"
+      ],
+      "dontes": {
+        "kerdes": "Mit teszel, amikor kiderül, hogy a nagybácsi kivándorlása csak családi legenda volt, a szüleid pedig elzárkóznak a részletektől?",
+        "valasztasok": [
+          {
+            "szoveg": "A család belső körében próbálod rávenni a szüleidet és a nagynénédet, hogy mondják el a teljes igazságot",
+            "kovetkezo": "csaladon_belul",
+            "cimke": "batorsag"
+          },
+          {
+            "szoveg": "A múlt nyomait követve felkeresed a régi szomszédokat és a levéltárat, hogy külső szemmel rakd össze a történetet",
+            "kovetkezo": "kulso_nyomok",
+            "cimke": "ovatossag"
+          }
+        ]
+      }
+    },
+    "csaladon_belul": {
+      "haladas": 40,
+      "bekezdesek": [
+        "Dániel nem hagyja annyiban a konyhai kitérőt: másnap reggel felkeresi az apját a műhelyében, és ragaszkodik hozzá, hogy elmondja, miért kellett Tamásnak eltűnnie. Az apa hosszú hallgatás után megtörik, és bevallja, hogy a fiatal Tamás súlyos hibát követett el a családi vállalkozás pénzével, amely a testvéreket és a szülőket is tönkretehette volna.",
+        "A család akkor úgy döntött, hogy eltünteti a nyomot, a birtok és a jó hírnév megmentése érdekében kifizette a követeléseket, és kitalálta a tengerentúli történetet, miközben Tamás valahol a közelben, egy másik városban húzta meg magát.",
+        "Délután a nagynéni felhívja Dánielt, és elárulja, hogy Tamás még él, egy vidéki kisvárosban él visszavonultan, és ha Dániel odamegy, a család eddigi békéje végleg meginoghat."
+      ],
+      "dontes": {
+        "kerdes": "Mit lépsz, amikor kiderül, hogy a nagybácsi él, és a család a saját fennmaradásáért tartotta életben a hazugságot?",
+        "valasztasok": [
+          {
+            "szoveg": "Elutazol a nagybácsihoz, hogy a saját szemével lásd, mi maradt belőle az évtizedek után",
+            "kovetkezo": "csalad_utazas",
+            "cimke": "bizalom"
+          },
+          {
+            "szoveg": "A házban maradsz, és arra kéred a szüleidet, hogy ők maguk szembesüljenek a múltjukkal",
+            "kovetkezo": "csalad_szembesites",
+            "cimke": "gyanakvas"
+          }
+        ]
+      }
+    },
+    "kulso_nyomok": {
+      "haladas": 40,
+      "bekezdesek": [
+        "Dániel a család hallgatása helyett a környékbeli öreg szomszédokhoz fordul, és átnézi a helyi irattár régi feljegyzéseit. Kiderül, hogy Tamás eltűnésének évében egy hirtelen birtokátruházás és egy csendes megegyezés zajlott le, amelyből a szülők és a nagynéni anyagilag is jól jöttek ki, miközben a nagybácsi nevét szinte minden hivatalos papírból kihagyták.",
+        "Az egyik idős szomszéd halkan megjegyzi, hogy Tamást utoljára a vasútállomáson látták, nem bőrönddel, hanem egyetlen szatyorral, és mintha valaki más helyett vállalta volna el a szégyent.",
+        "Amikor Dániel hazatér a jegyzetekkel, az anyja a kapuban várja, és először nem védekezik, hanem fáradtan azt kérdezi, mit akar kezdeni olyan dolgokkal, amelyek már évtizedekkel ezelőtt lezárultak."
+      ],
+      "dontes": {
+        "kerdes": "Mit teszel, amikor a külső nyomok arra utalnak, hogy a család érdeke is ott volt a hallgatás mögött?",
+        "valasztasok": [
+          {
+            "szoveg": "Eléred, hogy a család üljön le egy asztalhoz, és tisztázzátok, ki mit tudott és ki mit nyert vele",
+            "kovetkezo": "nyomok_asztal",
+            "cimke": "bizalom"
+          },
+          {
+            "szoveg": "Egyedül jársz tovább a nyomokon, és csak akkor szólsz, ha minden összefüggést összeállítottál",
+            "kovetkezo": "nyomok_egyedul",
+            "cimke": "gyanakvas"
+          }
+        ]
+      }
+    },
+    "csalad_utazas": {
+      "haladas": 70,
+      "bekezdesek": [
+        "Dániel lehajt a kisvárosba, és egy szerény, csendes házban találja meg nagybátyját, Tamást, aki a kerítés mellett ültetett fákat metsz. Az idős férfi nem lepődik meg a látogatáson, csak halkan megjegyzi, hogy a családnak mindig könnyebb volt azt hinni, hogy messze van, mint szembenézni azzal, ami itt maradt.",
+        "Tamás elmondja, hogy nem csak a saját hibája miatt távozott, hanem azért is, mert a szülei és a testvérei így tudták megőrizni a házat és a tekintélyüket, miközben ő cserébe elfogadta a névtelenséget.",
+        "Dániel hazafelé tartva érzi, hogy a nagybácsi békét kötött a sorsával, de a családi házban még mindig ott kísért a kimondatlan alku."
+      ],
+      "dontes": {
+        "kerdes": "Mit teszel, miután találkoztál a nagybácsival, és hazaérsz a családhoz?",
+        "valasztasok": [
+          {
+            "szoveg": "Elmondod a családnak, hogy találkoztál Tamással, és követeled, hogy ne hazudjanak tovább a rokonoknak",
+            "kovetkezo": "zaras_kimondott_mult",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "Megtartod a találkozást magadnak, és nem bolygatod fel a szüleid öregkorát",
+            "kovetkezo": "zaras_csendes_egyezseg",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "zaras_kimondott_mult": {
+      "haladas": 100,
+      "fejezetcim": "A Kimondott Múlt",
+      "bekezdesek": [
+        "Dániel leülteti a családot, és elmondja, hogy látta Tamást, valamint azt is, hogyan épült a legenda a közös hallgatásra. A szülők és a nagynéni először megsértődnek, majd napokig alig szólnak egymáshoz, de a régi történet végre lekerül a napirendről. A családi összejöveteleken már nincs meg a korábbi könnyedség, Dániel mégis úgy érzi, hogy egy hosszú, fojtogató hazugság alól szabadult meg a név."
+      ],
+      "befejezes": true
+    },
+    "zaras_csendes_egyezseg": {
+      "haladas": 100,
+      "fejezetcim": "A Csendes Egyezség",
+      "bekezdesek": [
+        "Dániel nem beszél a nagybácsival való találkozásról, és továbbra is fenntartja a látszatot a szülei előtt. Havi rendszerességgel meglátogatja Tamást a kisvárosban, de a két világot élesen elválasztja egymástól. Megőrizte a családi békét, miközben egyetlen emberként ő ismeri mindkét oldalt, és néha maga sem tudja, melyik az igazi élete."
+      ],
+      "befejezes": true
+    },
+    "csalad_szembesites": {
+      "haladas": 70,
+      "bekezdesek": [
+        "Dániel nem utazik el azonnal: ragaszkodik hozzá, hogy a szülei és a nagynéni együtt álljanak ki a múltjuk mellett, és ne hárítsák át a felelősséget a távollétre. A feszültség a házban napról napra nő, míg végül előkerülnek a régi iratok, amelyekből kiderül, hogy Tamás eltűnésével egy kényes családi titok is eltűnt a szem elől.",
+        "Az apa elismeri, hogy féltek a szégyentől, az anya pedig halkan hozzáteszi, hogy a hallgatás ára az lett, hogy soha többé nem tudtak őszintén beszélni egymással.",
+        "A család most arra vár, hogy Dániel milyen irányt szab a közös folytatásnak."
+      ],
+      "dontes": {
+        "kerdes": "Mit lépsz, amikor a családtagok végre beismerik a hallgatásuk okát, de a múlt terhe még ott van a szobában?",
+        "valasztasok": [
+          {
+            "szoveg": "Ragaszkodsz hozzá, hogy a család tiszta lappal, a valós tények kimondásával rendezze a hagyatékot",
+            "kovetkezo": "zaras_tiszta_hagyatek",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "Elfogadod, hogy a múlton már nem lehet változtatni, és a közös jövőre helyezed a hangsúlyt",
+            "kovetkezo": "zaras_kozos_kuszob",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "zaras_tiszta_hagyatek": {
+      "haladas": 100,
+      "fejezetcim": "A Tiszta Hagyaték",
+      "bekezdesek": [
+        "Dániel ragaszkodik ahhoz, hogy a családi iratok és a valós történet nyíltan szerepeljenek a hagyatéki eljárásban, még akkor is, ha ezzel csorbul a család régi képe. A rokonok között feszültség támad, de a régi hamis mítosz végleg szertefoszlik. Dániel kevesebb örökséggel, de őszintébb alapokkal lép tovább."
+      ],
+      "befejezes": true
+    },
+    "zaras_kozos_kuszob": {
+      "haladas": 100,
+      "fejezetcim": "A Közös Küszöb",
+      "bekezdesek": [
+        "Dániel nem erőlteti tovább a múlt perelését, és elfogadja, hogy a családtagok a saját félelmeik szerint cselekedtek akkoriban. A régi történet nem válik hivatalossá, de a házban enyhül a fojtogató csend. Dániel rájön, hogy a családi összetartás néha nem az igazság tökéletességén, hanem a megértés határain múlik."
+      ],
+      "befejezes": true
+    },
+    "nyomok_asztal": {
+      "haladas": 70,
+      "bekezdesek": [
+        "Dániel a külső nyomokkal a kezében leülteti a szüleit és a nagynénjét, és sorra veszi a birtokátruházás és a csendes megegyezés részleteit. A családtagok először védekeznek, majd az anya halkan elmondja, hogy Tamás eltűnésével egy olyan családi viszonyt is eltemettek, amelyet akkoriban nem tudtak felvállalni.",
+        "Kiderül, hogy a legenda nem csak a pénzről szólt, hanem arról is, hogy a család mindenki mást kizárt a saját belső szabályai szerint, és senki nem akarta, hogy a külvilág belelásson.",
+        "Dániel előtt ott a kérdés, hogyan zárja le ezt a beszélgetést."
+      ],
+      "dontes": {
+        "kerdes": "Mit teszel, amikor kiderül, hogy a legenda a család zárt világát védte a külvilágtól?",
+        "valasztasok": [
+          {
+            "szoveg": "Nyíltan kimondod a család többi tagjának is, mi történt valójában, hogy véget érjen a képmutatás",
+            "kovetkezo": "zaras_megtort_legenda",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "Tiszteletben tartod a család határait, és csak a szűk körön belül zárod le az ügyet",
+            "kovetkezo": "zaras_zart_kor",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "zaras_megtort_legenda": {
+      "haladas": 100,
+      "fejezetcim": "A Megtört Legenda",
+      "bekezdesek": [
+        "Dániel elmondja az igazságot a tágabb családnak is, amikor felmerül a régi tengerentúli történet. A kezdeti döbbenet után a régi mese elhalványul, és helyét a bonyolultabb, de valódi családi valóság veszi át. Dánielnek szembe kell néznie a rokonok reakcióival, de többé nem kell hazugságot ismételgetnie."
+      ],
+      "befejezes": true
+    },
+    "zaras_zart_kor": {
+      "haladas": 100,
+      "fejezetcim": "A Zárt Kör",
+      "bekezdesek": [
+        "Dániel nem viszi ki a történetet a szűk családi körön túlra, hanem ott zárja le, ahol a hallgatás is született. A külvilág számára továbbra is él a régi kép, a házon belül viszont már mindenki tudja, mi áll mögötte. Dániel megérti, hogy a családok sokszor saját maguknak írnak történeteket, hogy elviselhető legyen a múlt."
+      ],
+      "befejezes": true
+    },
+    "nyomok_egyedul": {
+      "haladas": 70,
+      "bekezdesek": [
+        "Dániel egyedül kutat tovább a régi iratok és a helyi feljegyzések között, anélkül hogy azonnal szembesítené a szüleit. Összeáll a kép: a nagybácsi valóban nem ment külföldre, hanem egy családi megállapodás részeként tűnt el a szem elől, miközben a többiek tovább vitték a megszokott életüket.",
+        "Amikor Dániel hazatér a mappával, az apja már a dolgozószobában várja, és csendben azt mondja, hogy évtizedeken át mindenki a saját szerepét játszotta, hogy ne kelljen kimondani a kimondhatatlant.",
+        "Dánielnek el kell döntenie, hogyan használja fel mindazt, amit összegyűjtött."
+      ],
+      "dontes": {
+        "kerdes": "Mit lépsz, amikor egyedül állsz össze a teljes kép a nagybácsi eltűnéséről?",
+        "valasztasok": [
+          {
+            "szoveg": "Az apád elé teszed az összes dokumentumot, és közös lezárást kérsz",
+            "kovetkezo": "zaras_nyilt_lapok",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "Megőrzöd az iratokat a magad számára, és nem kényszeríted a családot a múlt újrajátszására",
+            "kovetkezo": "zaras_orzott_titok",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "zaras_nyilt_lapok": {
+      "haladas": 100,
+      "fejezetcim": "A Nyílt Lapok",
+      "bekezdesek": [
+        "Dániel átadja az iratokat az apjának, és ragaszkodik hozzá, hogy őszintén beszéljenek a történtekről. A beszélgetés nehéz és szűkszavú, de a régi feszültség enged a szorításán. Dániel tudja, hogy a múltat nem lehet eltörölni, de már nem egy kitalált történet árnyékában él."
+      ],
+      "befejezes": true
+    },
+    "zaras_orzott_titok": {
+      "haladas": 100,
+      "fejezetcim": "Az Őrzött Titok",
+      "bekezdesek": [
+        "Dániel elteszi a dokumentumokat a dobozba, és nem terheli tovább velük a szüleit. A családi ház falai között továbbra is csend marad, de Dániel másképp néz a szüleire és a saját örökségére. Megtanulta, hogy a családi titkok sokszor nem gonoszságból születnek, hanem félelemből és esendőségből."
+      ],
+      "befejezes": true
+    }
+  }
+}

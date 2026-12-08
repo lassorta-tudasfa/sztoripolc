@@ -1,0 +1,384 @@
+{
+  "azonosito": "sziget-a-kodben",
+  "cim": "Sziget a Ködben",
+  "kategoria": "rejtely",
+  "kezdopont": "opening",
+  "befejezesek": [
+    "fenykep_megtudod",
+    "fenykep_hagyod",
+    "viharba_mentek",
+    "bezarkoztok",
+    "ajto_benyittok",
+    "ajto_visszamentek",
+    "lista_elmondja",
+    "lista_hallgat"
+  ],
+  "szakaszok": {
+    "opening": {
+      "haladas": 15,
+      "bekezdesek": [
+        "A hajó motorja köhögve halkul el, ahogy a kapitány megkezdi a kikötést a szikla alatti mólónál. \"Innen gyalog folytatjuk,\" mondja. \"Vihar jön, és az nagyon nem vicces. Nem megyek addig tovább.\"",
+        "Hanna a parti ösvényt kémleli, ami meredeken kanyarog fel a ködbe. A Holló szirt tetején egy torony külalakja sejlik fel. Egyetlen ablakában sárga fény pislákol halványan.",
+        "A meghívó egy hónapja érkezett. Feladó nélkül, csak egy dátummal és egy címmel. Hanna sosem hallott a Korvay kúriáról, de a boríték mellé csatolt összeg bőven elég volt ahhoz, hogy ne kérdezősködjön.",
+        "Öten várják már a mólón, hogy felérjen. Egy idősebb ügyvéd, aki folyamatosan az órájára nézeget. Egy fiatal nő, aki a telefonját próbálja kétségbeesett bekapcsolni, mindhiába. Két testvér, akik nem beszélnek egymással. És egy férfi, aki a szikla szélén áll, háttal a többieknek, mintha a tengert figyelné, nem a társaságot.",
+        "\"Maga is kapott meghívót?\" kérdezi Hanna, és odalép mellé.",
+        "A férfi nem fordul meg azonnal. \"Andor,\" mondja végül, mintha ez volna a válasz a kérdésre is. \"És igen. Bár fogalmam sincs, miért és kitől.\"",
+        "A kúria ajtaja tárva várja őket, de nincsen semmilyen fogadóbiztottság. Belül gyertyák égnek. Az asztalon hat teríték, hat névkártya, mindegyiken a vendégek neve. Szép, kézzel írt betűkkel.",
+        "A házigazda neve sehol. Csak egy üres szék az asztalfőn, és mellette egy hetedik, érintetlen teríték.",
+        "\"Korvay úr hamarosan csatlakozik,\" mondja egy írott cédula a tálaló szélén, ismeretlen kéztől. \"Addig is, érezzék otthon magukat.\"",
+        "Odakint a szél egyre erősebben zúg a tornyok körül. Az ügyvéd az órájára pillant, majd az ablakra, ahol a köd már szinte teljesen elnyelte a partot és a hajót is.",
+        "Hanna körbenéz a teremben. A hat vendég között nincs egyetlen közös pont sem, amit látna, csak annyi, hogy mindannyian egyedül érkeztek, és mindannyian hallgatnak arról, miért is hívták meg éppen őket.",
+        "Telik az idő. A gyertyák egyre inkább csonkig égnek. Végül az egyik testvér feláll és bejelenti, hogy megkeresi a házigazdát, ha már senki más nem teszi.",
+        "Nem sokkal később visszatér a többiekhez az ebédlőbe, falfehéren. Alig tud szóhoz jutni. A dolgozószoba ajtaja nyitva áll. Az íróasztalon vértócsa sötétlik. Testnek nyoma sincs. A többi vendég ebből még mit sem sejt."
+      ],
+      "dontes": {
+        "felirat": "Válassz! · Az eltűnés",
+        "kerdes": "Te mit tennél, amikor kiderül, hogy a házigazda nyomtalanul eltűnt, és vértócsa maradt utána?",
+        "valasztasok": [
+          {
+            "szoveg": "Azonnal elmondanád mindenkinek, amit gondolsz, és közösen próbálnátok rendet tenni",
+            "kovetkezo": "kozos",
+            "cimke": "bizalom"
+          },
+          {
+            "szoveg": "Megtartanád a gyanúdát magadnak, amíg nem tudod, kiben bízhatsz ezen a szigeten",
+            "kovetkezo": "titkolja",
+            "cimke": "gyanakvas"
+          }
+        ]
+      }
+    },
+    "kozos": {
+      "haladas": 45,
+      "bekezdesek": [
+        "\"Mindenkinek tudnia kell,\" mondja Hanna, és a hangja hangosabban cseng, mint szerette volna. \"Korvay úr eltűnt. Vér van a dolgozószobában. Ha most nem kezdünk el kutakodni, csak időt adunk annak, aki ezt tette.\"",
+        "Az ügyvéd azonnal talpra ugrik, és a bejárat felé indul, mintha a puszta mozdulat megoldaná a helyzetet. A testvérek összenéznek, először aznap este. A fiatal nő karba teszi a kezeit és Andorra pillant, mintha tőle várna megerősítést.",
+        "\"Igaza van,\" mondja Andor végül, és odalép Hanna mellé. \"Átkutatjuk a házat, együtt. Senki nem megy sehova egyedül.\"",
+        "Hatan indulnak el a folyosókon, gyertyákkal a kezükben, mert az áram éppen akkor ment el, amikor a testvér elindult megkeresni a házigazdát. A dolgozószoba ajtaja előtt mindenki megtorpan. A vértócsa a szőnyegen még mindig nedvesen csillog.",
+        "Az egyik testvér lép be elsőként, és egy kettényílt könyvespolc mögött egy rejtett ajtóra bukkan. Nyitva van. Lépcső vezet lefelé, a pince sötétjébe.",
+        "\"Ezt nem hagyjuk figyelmen kívül,\" mondja Hanna, és a gyertyát a lépcsőhöz közelebb. A többiek bizonytalanul néznek egymásra, senki nem akar elsőként elindulni lefelé.",
+        "Andor a válla fölött Hannára néz. \"Ha lemegyünk, lehet, hogy pontosan azt találjuk, amit valaki nem akar, hogy megtaláljunk,\" mondja halkan, csak neki. \"De ha nem megyünk le, sosem tudjuk meg, mi történt itt valójában.\"",
+        "A fiatal nő hátrál egy lépést. \"Én nem megyek le oda. Az biztos.\"",
+        "Az idősebb ügyvéd a karóráját nézi megint, idegesen. \"A vihar két órán belül ide fog érni. Ha le akarunk menni, most kell.\""
+      ],
+      "dontes": {
+        "felirat": "Válassz! · A pince",
+        "kerdes": "Lemész a rejtett lépcsőn, vagy inkább együtt maradtok fent, amíg nem tisztázódik, kiben lehet bízni?",
+        "valasztasok": [
+          {
+            "szoveg": "Lemész Andorral a pincébe, amíg a többiek fent maradnak",
+            "kovetkezo": "pince",
+            "cimke": "kockazat"
+          },
+          {
+            "szoveg": "Ragaszkodsz hozzá, hogy senki ne váljon külön a csoporttól",
+            "kovetkezo": "egyutt_marad",
+            "cimke": "ovatossag"
+          }
+        ]
+      }
+    },
+    "pince": {
+      "haladas": 75,
+      "bekezdesek": [
+        "Andor megy elöl a lépcsőn, Hanna szorosan a nyomában. A gyertyafény imbolyog a nedves kőfalakon, és minden lépésük visszhangot kelt a sötétben.",
+        "A pince hidegebb, mint vártak volna, és szűkebb is. Boros üvegekkel teli polcok sorakoznak körben, de az egyik sarokban egy felforgatott asztal áll, körülötte szétszórt papírok.",
+        "Egy bőrmappa fekszik a padlón, résnyire nyitva. Fényképek csúsznak ki belőle: Korvay látható rajtuk ismeretlen emberekkel, elhagyatott raktárak előtt, éjszakai találkozókon.",
+        "Odafentről zörej hallatszik. Valaki kinyitja a bejárati ajtót. Andor és Hanna egyszerre riadnak meg, és egymásra néznek a félhomályban.",
+        "Andor elfújja a gyertyát. Teljes sötétségben várnak, és Hanna érzi, hogy a férfi keze megtalálja az ő kezét, nem azért, hogy megnyugtassa, inkább mert ő is támaszra szorul.",
+        "Lépések közelednek, aztán elhalkulnak, mintha a szél csapta volna be az ajtót. Odakint most már egészen a közeliek a dörrenések és a villámlások.",
+        "Andor újra meggyújtja a gyertyát, és felvesz egy fényképet a földről. Az arca megváltozik, mintha felismert volna valakit a képen.",
+        "\"Mi az?\" kérdezi Hanna, és közelebb lép, hogy ő is lássa, mire mered a férfi ilyen feszülten.",
+        "Andor egy pillanatra habozik, mielőtt válaszolna, és a tekintete most rajtad marad, mintha azt várná, hogy te mondd meg, mennyire akarod tudni az igazságot."
+      ],
+      "dontes": {
+        "felirat": "Válassz! · A fénykép",
+        "kerdes": "Andor felismerte az egyik arcot a képen, de nem biztos benne, hogy el akarja mondani. Addig erősködsz, amíg elárulja, kit lát, vagy hagyod, hogy ő döntsön arról, mennyit mond el?",
+        "valasztasok": [
+          {
+            "szoveg": "Addig erősködsz, amíg Andor el nem árulja, kit ismert fel a képen",
+            "kovetkezo": "fenykep_megtudod",
+            "cimke": "bizalom"
+          },
+          {
+            "szoveg": "Hagyod, hogy Andor eldöntse, mit oszt meg veled, és nem feszegeted a kérdést",
+            "kovetkezo": "fenykep_hagyod",
+            "cimke": "titok"
+          }
+        ]
+      }
+    },
+    "fenykep_megtudod": {
+      "haladas": 90,
+      "fejezetcim": "Szövetségben a sötétben",
+      "bekezdesek": [
+        "Andor kibontja a történetet. A képen látott férfi Korvay üzleti társa volt, aki fél évvel ezelőtt állítólag külföldre költözött, és azóta senki nem hallott róla.",
+        "\"Csakhogy soha nem érkezett meg sehová,\" mondja Andor halkan. \"Eltűnt. Pontosan úgy, ahogy most Korvay.\"",
+        "Hanna hátán végigfut a hideg. Ha ez igaz, lehet, hogy nem Korvay az első, aki így tűnt el ezen a szigeten.",
+        "Andor közelebb húzza, mintha védeni akarná attól, amit most kimondott, és egy pillanatra elfelejtik a félelmet, csak egymást érzik a sötétben.",
+        "Odafentről újra léptek hallatszanak, most a pince lépcsőjén. Valaki közeledik feléjük.",
+        "Alig van idejük elrejteni a mappát, mielőtt az ajtó kinyílik, és gyertyafény világítja meg a lépcsőt.",
+        "Az egyik testvér áll ott, remegő kézzel tartva a gyertyát, és gyanakodva néz rájuk kettőre. \"Mit csináltok itt lent?\" kérdezi, és a hangjában most először hallatszik valódi félelem.",
+        "Hanna és Andor egymásra néznek, aztán úgy döntenek, hogy nincs idő magyarázkodásra. Megmutatják a testvérnek a fényképet, és elmondják, mit gyanítanak.",
+        "A testvér elsápad, majd bevallja: ő is gyanús volt a kertészre, aki túl sokat tud a házról ahhoz, hogy csak alkalmazott legyen, és aki az elmúlt napokban furcsán viselkedett.",
+        "Hárman együtt indulnak felfelé, és az emeleti folyosón ráakadnak a kertészre, aki pont egy zárt ajtó előtt áll, kulcscsomóval a kezében.",
+        "Amikor szembesítik, a férfi arcáról leolvad az addigi alázatos mosolya. \"Varady vagyok,\" mondja végül, mert már nincs értelme tovább hazudnia. \"És igazságot akarok azért, amit Korvay elvett tőlem.\"",
+        "Menekülni próbál a torony felé, de hárman könnyen körbezárják a szűk folyosón.",
+        "A toronyban, egy lezárt szoba mélyén rátalálnak Korvayra: megkötözve, kimerülten, de élve.",
+        "Odakint a vihar lassan csendesedik. Andor Hannára néz, és tudja, hogy ezen az éjszakán nem csak egy rejtélyt oldottak meg együtt, hanem valami mást is elkezdtek, amit sem ő, sem Hanna nem akar már visszavonni."
+      ],
+      "befejezes": true
+    },
+    "fenykep_hagyod": {
+      "haladas": 90,
+      "fejezetcim": "A hallgatás ára",
+      "bekezdesek": [
+        "Andor visszateszi a fényképet a mappába, és nem folytatja. Hanna várja a folytatást, de az nem jön.",
+        "\"Ez minden, amit elmondasz?\" kérdezi végül, és próbálja leplezni, mennyire bántja a hallgatása.",
+        "\"Most ez minden, amit el tudok,\" feleli a férfi, és a hangjában van valami, ami inkább félelemre, mint hazugságra utal.",
+        "A feszültség kettejük között most másfajta, mint korábban: nem a vonzalomé, hanem a bizalmatlanságé.",
+        "Fentről léptek, aztán egy kiáltás hallatszik - valaki segítségért kiált az emeleten.",
+        "Andor az ajtóhoz ugrik. \"Most mennünk kell. Beszélhetünk erről még, később is.\"",
+        "Hanna követi, de már tudja: ha ki akar jutni ebből élve, nem elég csak Andorban bíznia, magának is résen kell lennie.",
+        "Felérnek a lépcsőn, és azt látják, hogy az egész társaság az ebédlőben áll, az egyik testvér a padlón fekszik, eszméletlenül.",
+        "Hanna odarohan, és próbálja magához téríteni. A testvér kábán tér magához, és azt hajtja, hogy valaki lelökte, amikor a kertész után indult, aki furcsán viselkedett egész este.",
+        "Mire Andor és Hanna összerakják, mit jelenthet ez, a kertész már nincs sehol a házban, és a torony ajtaja is üresen tátong.",
+        "Reggelre a vihar elül, de Korvaynak nyoma sincs. Andor hallgatása az éjjel miatt, amit a fényképről nem mondott el időben, egy döntő óra veszett el, amit talán nem lehetett volna visszaszerezni.",
+        "Hanna és Andor egymásra néznek a hajnali fényben. A kapcsolatuk az éjszaka próbáját kiállta, de a sziget titka velük marad: egy megoldatlan rejtély, amit mindketten magukkal visznek, amikor végre elhagyják a Korvay kúriát."
+      ],
+      "befejezes": true
+    },
+    "egyutt_marad": {
+      "haladas": 75,
+      "bekezdesek": [
+        "Hanna nem engedi, hogy a csoport szétváljon. \"Ha most külön indulunk el, pontosan azt tesszük, amit a tettes szeretne,\" mondja, és a hangjában nincs helye ellentmondásnak.",
+        "Andor bólint, bár látszik rajta, hogy leginkább egyedül ment volna le. A hat vendég összezárkózik az ebédlőben, miközben kint a vihar egyre erősebben zúg a tetőszerkezet körül.",
+        "Az ügyvéd gyertyákat gyújt sorban, mintha a fény önmagában bármilyen védelmet is jelentene. A testvérek most, először egész este, egymás mellé ülnek, és suttogva beszélgetnek.",
+        "A fiatal nő hirtelen feláll, azt állítva, hogy friss levegőre van szüksége. Senki nem állítja meg, csak Hanna néz utána gyanakodva, amíg a nő el nem tűnik a folyosó sötétjében.",
+        "Percek telnek el. A nő nem jön vissza. Andor Hannára néz, és a tekintetében ott a kérdés, amit ki sem kell mondania: utánamennek, vagy betartják azt, amiben az imént megállapodtak?",
+        "Odakint az egy ablakszárny kicsapódik a széltől, és valaki felsikolt a sötétben, nem messze onnan, ahol a fiatal nő eltűnt.",
+        "Az ügyvéd a bejárat felé indulna, de Hanna megállítja. \"Együtt megyünk, vagy senki,\" mondja, és a csoport most már kényszerűen mozdul egy irányba.",
+        "A folyosó végén egy nyitott ablakot találnak, a függöny beszívódva kilengett rajta, és a padlón néhány csepp vér, túl kevés ahhoz, hogy biztosat lehessen tudni.",
+        "A fiatal nőnek nyoma sincs. Hanna és Andor összenéznek: most dönteniük kell, hogy azonnal utána induljanak a viharba, vagy inkább bent maradnak a házban és megvárják a reggelt."
+      ],
+      "dontes": {
+        "felirat": "Válassz! · Az eltűnt vendég",
+        "kerdes": "A fiatal nő nyomtalanul eltűnt az ablakon át. Azonnal utána mentek a viharban, vagy inkább bezárkóztok, és megvárjátok a reggelt?",
+        "valasztasok": [
+          {
+            "szoveg": "Azonnal kimentek a viharba, hogy megkeressétek, mielőtt túl késő lenne",
+            "kovetkezo": "viharba_mentek",
+            "cimke": "kockazat"
+          },
+          {
+            "szoveg": "Bezárkóztok, és inkább a reggelig próbáljátok megőrizni a többiek biztonságát",
+            "kovetkezo": "bezarkoztok",
+            "cimke": "csoport"
+          }
+        ]
+      }
+    },
+    "viharba_mentek": {
+      "haladas": 90,
+      "fejezetcim": "A barlang titka",
+      "bekezdesek": [
+        "A csoport esőköpenyeket kerít elő, és kilépnek a viharba, lámpákkal a kezükben, a szél majdnem kitépi Hanna kezéből a sajátját.",
+        "Az eső vízszintesen vágja az arcukat. Andor karon fogja Hannát, hogy el ne veszítsék egymást a sötétben.",
+        "A sziklák között egy cipőt találnak, a fiatal nőét, félig a vízben, mintha menekülés közben vesztette volna el.",
+        "Nem messze tőle egy barlangbejáratot fedeznek fel, amiről korábban senki nem beszélt, és amit a térkép sem jelölt.",
+        "Odabentről halk nyöszörgés hallatszik, túl halvány ahhoz, hogy biztosan emberi hangnak hallják.",
+        "A többiek lemaradtak a viharban. Andor Hannára néz, és tudja, hogy most dönteniük kell: bemennek ketten, vagy visszafordulnak a csoportért, mielőtt egyedül bármit is tennének.",
+        "Nincs idő visszafordulni. Együtt lépnek be a barlangba, és a mélyben rátalálnak az eltűnt fiatal nőre, aki él, de kimerült és reszket a hidegtől.",
+        "Mellette, a sötétebb zugban egy másik alak mozdul. Korvay az, sápadtan, de magához térve, a kötelékei félig eloldva.",
+        "\"Egy férfi hozott ide mindkettőnket,\" mondja elcsukló hangon. \"Alig ismertem fel. Varadynak hívták, évekkel ezelőtt.\"",
+        "Négyen indulnak ki a barlangból a hajnal első fényébe, a vihar utolsó dörgései közt. Andor Hanna kezét fogja, és tudja, hogy ezen az éjszakán sokkal többet találtak, mint egy elveszett nyomot."
+      ],
+      "befejezes": true
+    },
+    "bezarkoztok": {
+      "haladas": 90,
+      "fejezetcim": "Az ostrom éjszakája",
+      "bekezdesek": [
+        "A csoport elbarikádozza a bejárati ajtót egy nehéz szekrénnyel, és megosztják egymás között az őrséget, egyikük mindig ébren marad.",
+        "Hanna és Andor kapják az első váltást. Egymás mellett ülnek a félhomályban, és hallgatják, hogy zúg a vihar a tetőszerkezet körül.",
+        "\"Ha reggelig kibírjuk, talán segítség jön,\" mondja Andor, bár a hangjából hiányzik a megnyugtatás.",
+        "Az ügyvéd nyugtalanul járkál, és azt állítja, hogy ismeri az eltűnt nő családját - talán ez nem is véletlen, hogy pont ő tűnt el elsőként.",
+        "Az egyik testvér hirtelen azt mondja, hallott valamit a fal túloldaláról: kaparást, mintha valaki próbálna bejutni.",
+        "Mindenki elhallgat, és figyel. A kaparás abbamarad, majd újrakezdődik, most közelebbről.",
+        "Andor felkapja a gyertyát, és Hannára néz, mintha azt kérdezné: most ellenőrzitek, mi az, vagy inkább hagyjátok, és csendben kivártok?",
+        "Elindulnak a hang felé, és a fal mögötti szolgálati átjáróban rajtakapják a kertészt, aki épp próbál visszajutni a házba, miután a viharban elvesztette a nyomát annak, akit elrejtett.",
+        "\"Korvay,\" mondja neki Andor nyugodtan, \"hol van?\"",
+        "A férfi, aki valójában Varady, egy pillanatra megtörik. A toronyba vezeti őket, ahol Korvayt megkötözve, de élve találják.",
+        "Reggelre megérkezik a segítség a szárazföldről. A csoport együtt élte túl az éjszakát, és Hanna tudja, hogy Andorral kötött szövetsége ezen a viharos éjszakán valamivé nőtt, amit nem akar elengedni."
+      ],
+      "befejezes": true
+    },
+    "titkolja": {
+      "haladas": 45,
+      "bekezdesek": [
+        "Hanna csendben hátrál a dolgozószoba ajtajából, és visszamegy az ebédlőbe, mintha nem is látta volna a vértócsát. A többiek zajongva próbálják kitalálni, mi történhetett, de hiába kérdezgetik, hogy mit látott, nem mond semmi konkrétumot.",
+        "Minden arcot megjegyez. Az ügyvéd keze remeg, de az övé is remegne, ha ilyen jól ismerné a Korvay családot. A fiatal nő idegesen pakolászik a táskájában, mintha menekülni készülne. A testvérek egymást figyelik, nem a szobát.",
+        "Andor az egyetlen, aki nem mutat semmit. Amikor Hanna rápillant, a férfi tekintete pontosan annyi ideig marad rajta, hogy az egyértelmű legyen: ő is figyel. Csak éppen őt.",
+        "\"Te sem hiszed, hogy ez baleset volt,\" mondja Andor halkan, amikor sikerül kettesben maradniuk a folyosón. Nem kérdés. Megállapítás.",
+        "\"Nem mondtam semmit,\" feleli Hanna óvatosan.",
+        "\"Nem is kellett,\" mondja a férfi, és közelebb lép, elég közel ahhoz, hogy Hanna érezze a bőrén az esőillatot, ami még mindig ott van a kabátján. \"Látom rajtad. Ugyanazt csinálod, amit én. Figyelsz, és hallgatsz.\"",
+        "Odakint a vihar első dörgése rázza meg az ablaküvegeket. A gyertyafény megremeg a huzatban, és egy pillanatra Andor arca szinte eltűnik az árnyékban, mielőtt újra előbukkanna.",
+        "\"Van valami, amit találtam,\" mondja Hanna végül, és a hangja alig hallható. \"A dolgozószoba íróasztalán, mielőtt mindenki odaért volna. Egy fél mondat, amit valaki sietve írt, és nem fejezett be.\"",
+        "Andor szeme felcsillan. \"Megmutatod?\"",
+        "Hanna haboz. Ha megbízik benne, és téved, talán épp azzal a személlyel osztja meg a legfontosabb nyomot, aki nagyon is tudja hol van Korvay."
+      ],
+      "dontes": {
+        "felirat": "Válassz! · A cédula",
+        "kerdes": "Megmutatod Andornak, amit találtál, vagy megtartod magadnak, amíg nem vagy biztos benne, hogy megbízhatsz-e benne?",
+        "valasztasok": [
+          {
+            "szoveg": "Megmutatod neki a cédulát, és megbízol benne",
+            "kovetkezo": "cedula_megmutatja",
+            "cimke": "bizalom"
+          },
+          {
+            "szoveg": "Kitérsz a válasz elől, és egyedül próbálsz utánajárni",
+            "kovetkezo": "cedula_titkolja",
+            "cimke": "gyanakvas"
+          }
+        ]
+      }
+    },
+    "cedula_megmutatja": {
+      "haladas": 75,
+      "bekezdesek": [
+        "Hanna előveszi a cédulát a zsebéből, és Andor kezébe adja, mielőtt meggondolhatná magát. \"Ezt találtam az íróasztalon. Nem tudom, kinek szól, de valaki nagyon sietve írta.\"",
+        "Andor a gyertyafényhez tartja a papírt, és a szeme végigfut a félbehagyott soron. Az arca elkomorul. \"Ezt a kézírást ismerem,\" mondja csendesen.",
+        "\"Kié?\" kérdezi Hanna, és közelebb lép, úgy, hogy a karjuk összeér. Andor nem húzódik el.",
+        "\"Korvay ügyvédjéé. De nem azé, aki most itt van velünk,\" mondja a férfi. \"Egy másik ügyvédről van szó, akiről senki nem beszélt.\"",
+        "A szavak súlya ott lebeg kettejük között, és egy pillanatra sem a cédula, sem Korvay eltűnése nem tűnik annyira fontosnak, mint az, hogy Andor most Hannára néz, és nem fordítja el a tekintetét.",
+        "\"Köszönöm, hogy megmutattad,\" mondja a férfi végül, és az ujjai egy pillanatra Hannáéira simulnak, mielőtt elhúzná a kezét. \"Innentől vakon megbízhatunk egymásban.\"",
+        "Odakint a vihar teljes erővel zúdul a kúriára, és a gyertyák lángja vadul táncol a huzatban. A többiek az ebédlőben aggódnak, amiért ők ketten ilyen sokáig távol maradtak.",
+        "Visszafelé a folyosón Andor hirtelen megáll. Az egyik ajtó, amely korábban zárva volt, most résnyire nyitva áll. Belülről halk nesz hallatszik.",
+        "Hanna ránéz Andorra, és tudja, hogy most döntenie kell: együtt benyitnak, vagy inkább szól a többieknek, mielőtt bármit is tennének."
+      ],
+      "dontes": {
+        "felirat": "Válassz! · A nyitott ajtó",
+        "kerdes": "Egy korábban zárt ajtó most résnyire nyitva áll, és hangot hallasz belülről. Ketten benyittok, vagy előbb visszamentek a többiekért?",
+        "valasztasok": [
+          {
+            "szoveg": "Andorral ketten benyittok, mielőtt bárki más megtudná",
+            "kovetkezo": "ajto_benyittok",
+            "cimke": "kockazat"
+          },
+          {
+            "szoveg": "Visszamentek a többiekért, mielőtt bármit is tennétek",
+            "kovetkezo": "ajto_visszamentek",
+            "cimke": "bizalom"
+          }
+        ]
+      }
+    },
+    "ajto_benyittok": {
+      "haladas": 90,
+      "fejezetcim": "A napló igazsága",
+      "bekezdesek": [
+        "Andor és Hanna óvatosan belökik az ajtót. A szoba üres, de az ablak tárva van, és besüvít a szél.",
+        "Az íróasztalon egy nyitott napló fekszik, Korvay kézírásával teleírva.",
+        "Hanna gyorsan átfutja az utolsó bejegyzést: valaki fenyegette Korvayt, hetekkel ezelőtt, és ő félt eleget tenni a vendégeinek ígért igazságnak.",
+        "Andor az ablakhoz lép, és lenéz. Egy létra támaszkodik a falnak, egészen a földig. \"Valaki ezen menekült el,\" mondja, \"vagy ezen jött fel.\"",
+        "Odakintről, a folyosó felől léptek közelednek. A többiek keresik őket, és már hallani a hangjukat.",
+        "Andor Hannára néz: most el kell dönteniük, elrejtik a naplót, mielőtt bárki más meglátná, vagy megmutatják mindenkinek, amit találtak.",
+        "Úgy döntötök, hogy nem titkoltok tovább semmit. Lemennek a nappaliba, és Andor felolvassa a napló utolsó bejegyzését a döbbenten hallgató vendégek előtt.",
+        "A hatás azonnali: az egyik férfi, akit addig \"kertésznek\" hívtak a ház körül, hátrálni kezd az ajtó felé. \"Varady vagyok,\" mondja végül, amikor senki nem engedi ki a szobából. \"Dolgoztam Korvaynak, amíg el nem vette tőlem mindenem. Igazságot akartam, nem bosszút.\"",
+        "Beismeri: ő hívta meg őket mind, Korvay nevében, hamis meghívókkal. Azt akarta, hogy szembesítsék az üzlettársat azzal, amit tett, de amikor Korvay megtagadta, hogy bármit is beismerjen a vendégek előtt, Varady bezárta a toronyba, hogy legyen ideje \"meggondolni magát\".",
+        "Andorral az élen a csoport felfelé rohan. A toronyszoba ajtaja zárva, de a kulcs Varady zsebében van, és most, hogy mindenki látja, nincs hova menekülnie.",
+        "Korvayt kimerülten, de élve találják. \"Igaza volt mindenben, amit elmondott rólam,\" mormolja, amikor kiszabadítják. \"Csak azt nem gondoltam, hogy valaki ennyire akarja, hogy beismerjem.\"",
+        "A hajnali fényben, miközben a hatóságokra várnak, Andor megfogja Hanna kezét. \"Jól tetted, hogy nem hallgattál,\" mondja. \"Egyikünk sem hallgatott, és ezért van most mindenkinek esélye az igazságra.\""
+      ],
+      "befejezes": true
+    },
+    "ajto_visszamentek": {
+      "haladas": 90,
+      "fejezetcim": "A bezárt ház",
+      "bekezdesek": [
+        "Hanna és Andor visszafordulnak, és sietve visszatérnek az ebédlőbe, hogy szóljanak a többieknek a nyitott ajtóról.",
+        "Mire odaérnek, az ügyvéd már a bejárati ajtót próbálja kinyitni, de az kívülről zárva van.",
+        "\"Valaki ránk zárta az ajtót,\" mondja falfehéren.",
+        "Andor az ablakokhoz rohan, de mindegyik be van szorulva. Egyik sem nyílik.",
+        "A csoport egyre feszültebb: valaki idebent van velük. Valaki, aki nagyon baljósló dolgot tervez és nem akarja, hogy kijussanak.",
+        "Hanna Andorra néz: most tovább keresik a korábban talált nyitott ajtót, hátha arra ki lehet jutni, vagy a csoporttal maradnak, hogy együtt próbáljanak más kiutat találni.",
+        "Visszavezetitek a csoportot a nyitott ajtós szobához, ahol korábban a kívülről a falig érő létrát látták. Az ablakon kimászva, egyenként, mindannyian lejutnak a földre.",
+        "A parti úton gyalogolva találnak rá a legközelebbi halászházra, ahonnan Andor riasztja a parti őrséget. Alig egy óra múlva motorcsónakok közelednek a sziget felé.",
+        "Amikor a mentőcsapat átkutatja a házat, a toronyszobában rábukkannak Korvayra, kimerülten, megkötözve, de élve. \"Azt hittem, soha senki nem jön,\" suttogja, amikor kiszabadítják.",
+        "A \"kertészt\", Varadyt a dokkon fogják el, ahogy próbál elvitorlázni egy kis csónakon. Nem áll ellen; mintha már napok óta várta volna, hogy valaki megállítsa.",
+        "A hajnali fényben, a parton állva Hanna Andor felé fordul. \"Soha nem hittem volna, hogy egy vihar közepén tanulom meg, kiben bízhatok,\" mondja.",
+        "Andor elmosolyodik, és nem válaszol szavakkal, csak megfogja a kezét, és együtt néznek a felkelő nap felé, tudva, hogy a sziget most már mögöttük van."
+      ],
+      "befejezes": true
+    },
+    "cedula_titkolja": {
+      "haladas": 75,
+      "bekezdesek": [
+        "Hanna visszacsúsztatja a cédulát a zsebébe, és azt mondja, hogy semmi fontosat nem talált. Andor szeme egy pillanatra elsötétül, mintha pontosan tudná, hogy hazudik, de nem erőlteti a kérdést.",
+        "\"Rendben,\" mondja csak, és hátrébb lép, a távolság közöttük most hirtelen nagyobbnak tűnik, mint korábban bármikor.",
+        "Hanna egyedül indul vissza a dolgozószoba felé, amikor a többiek nem figyelnek. A cédula félbehagyott mondata nem hagyja nyugodni: valaki nagyon közel állt Korvayhoz, amikor ezt írta.",
+        "Az íróasztal fiókjait átkutatva egy másik papírra bukkan, egy listára, amin hat név szerepel. A hat vendég neve, mindegyik mellett egy-egy rövid megjegyzés, amit valaki más kézírásával írtak oda.",
+        "A saját neve mellett három szó áll: \"nem fog gyanakodni.\" Hanna gyomra összerándul.",
+        "Léptek közelednek a folyosón. Nincs idő elrejtőzni, csak annyi, hogy a listát a ruhájába csúsztassa, mielőtt az ajtó kinyílik.",
+        "Ekkor Andor lép be. \"Kerestelek,\" mondja, és a tekintete végigfut a szobán, mintha érezné, hogy valami nincs rendben. \"Mit csinálsz itt egyedül?\"",
+        "Hanna habozik. A lista ott van nála, a bizonyíték arra, hogy valaki a vendégek közül pontosan tudta, mi fog történni ezen a szigeten.",
+        "Megmondod Andornak, amit találtál, vagy inkább most is megtartod magadnak, amíg nem tudod biztosan, hogy a férfi neve szerepel-e a listán?"
+      ],
+      "dontes": {
+        "felirat": "Válassz! · A lista",
+        "kerdes": "Egy listát találtál a hat vendég nevével, és a saját neved mellett egy fenyegető megjegyzést. Megmutatod Andornak, amit találtál, vagy továbbra is hallgatsz?",
+        "valasztasok": [
+          {
+            "szoveg": "Megmutatod Andornak a listát, és megkockáztatod, hogy benne is megbízz",
+            "kovetkezo": "lista_elmondja",
+            "cimke": "gyanakvas"
+          },
+          {
+            "szoveg": "Továbbra is hallgatsz, amíg nem tudod biztosan, hogy Andor neve szerepel-e rajta",
+            "kovetkezo": "lista_hallgat",
+            "cimke": "kockazat"
+          }
+        ]
+      }
+    },
+    "lista_elmondja": {
+      "haladas": 90,
+      "fejezetcim": "A közös nyom",
+      "bekezdesek": [
+        "Hanna előveszi a listát, és Andor elé tartja. \"Ezt találtam az íróasztal fiókjában. A nevünk mind rajta van.\"",
+        "Andor elolvassa, és az arca elsápad, amikor a saját nevéhez ér. \"Ez nem az én kézírásom, de ismerem, kié.\"",
+        "\"Kié?\" kérdezi Hanna, és most ő várja a választ, pontosan úgy, ahogy korábban Andor várta tőle.",
+        "A férfi egy pillanatra habozik, aztán kimondja az ügyvéd nevét. De nem azét, aki itt van velük.",
+        "Hirtelen hangos zaj hallatszik a szomszéd szobából: léptek, majd egy tárgy csörömpölése, mintha valaki feldöntött volna valamit.",
+        "Andor és Hanna összenéznek: most induljanak el megnézni, mi történt, vagy inkább maradjanak itt, és várjanak, hátha magától elmúlik a veszély?",
+        "Együtt indultok el a hang felé. A szomszédos szobában az ügyvédet találjátok, amint az egyik vendéget, egy idősebb nőt, aki eddig alig szólt egy szót, próbálja csendben kivezetni egy rejtett oldalajtón.",
+        "Amikor meglát titeket, az ügyvéd arca megváltozik: leesik a lepel. \"Varady vagyok,\" mondja végül, feladva a színjátékot. \"Csak azt akartam, hogy mindenki, akinek köze van Korvay múltjához, végre szembenézzen vele.\"",
+        "A nő, akit menteni próbált volna elvinni, remegve mondja el: ő is a listán van, és Varady attól félt, hogy a nő idő előtt felfedi, mi folyik valójában a szigeten.",
+        "A teljes csoport most együtt fordul Varady felé, és a férfi, aki eddig egyedül irányított mindent, hirtelen egyedül marad a sok szemmel szemben. Megadja magát, és elvezeti őket a toronyhoz, ahol Korvay napok óta van bezárva.",
+        "Korvayt élve, de megtörten találják. \"Igazatok volt, hogy együtt jöttetek,\" mondja, amikor meglátja a csoportot az ajtóban.",
+        "Hanna Andor mellé lép, és először egész este nem érez félelmet, csak azt, hogy végre nem egyedül kellett kitalálnia, kiben bízhat."
+      ],
+      "befejezes": true
+    },
+    "lista_hallgat": {
+      "haladas": 90,
+      "fejezetcim": "Az elhallgatott lista",
+      "bekezdesek": [
+        "Visszacsúsztatod a listát a zsebedbe, és nem szólsz semmit Andornak, bár a férfi tekintete most is rajtad marad, mintha tudná, hogy valamit elhallgatsz.",
+        "\"Jól vagy?\" kérdezi Andor, és a hangjában most aggodalom van, nem gyanú.",
+        "\"Csak fáradt vagyok,\" hazudod, és próbálsz másfelé nézni.",
+        "A feszültség kettőtök között most élesebb, mint korábban bármikor, nem csak a félelemtől, hanem attól is, amit elhallgatsz.",
+        "Az ebédlő felől hangos kiáltás hallatszik: valaki talált valamit.",
+        "Te és Andor egyszerre indultok a hang felé, de te tudod: a listát magadnál kell tartanod, amíg nem döntöd el, kiben bízhatsz igazán.",
+        "Mire az ebédlőbe értek, az ügyvédet találjátok a padlón, kezén csúnya vágással: egyedül próbált bejutni egy zárt szobába, és egy törött ablak üvege megsebezte.",
+        "\"Mondtam volna, hogy várjatok meg,\" nyög fel, miközben Andor elsősegélyt nyújt neki. \"De senki nem figyelt rám, úgyhogy magam próbáltam.\"",
+        "A szoba, amit próbált feltörni, zárva marad: abban sejtette, hogy Korvay van elrejtve, de most, az éjszaka hátralévő részében senki nem meri újra megkísérelni.",
+        "Hanna zsebében a lista egyre nehezebbnek érződik. Tudja, hogy ha korábban megmutatta volna, talán az ügyvéd nem indul el egyedül, és talán már tudnák, hol van Korvay.",
+        "A hajnal úgy éri őket, hogy a kérdések nagy része nyitva marad: Korvay sorsa ismeretlen, a \"kertész\" eltűnt a kavalkádban, és Hanna csak annyit tud biztosan, hogy a hallgatás, amivel időt akart nyerni, valakinek az árát is megnövelte.",
+        "Andor nem kérdez, csak ránéz, és a tekintetében most nem bizalom van, hanem csendes, fáradt aggodalom, mintha azt kérdezné, mennyi mást is elhallgatott még előle."
+      ],
+      "befejezes": true
+    }
+  }
+}

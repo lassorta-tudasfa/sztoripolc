@@ -1,0 +1,244 @@
+{
+  "azonosito": "emlekezet-cselje",
+  "cim": "Emlékezet Cselje",
+  "kategoria": "bunugyi-hazugsagok",
+  "kezdopont": "opening",
+  "befejezesek": [
+    "zaras_torekeny_igazsag",
+    "zaras_felhomalyos_vallomas",
+    "zaras_kettos_tukrozodes",
+    "zaras_csendes_visszavonulas",
+    "zaras_visszaadott_napok",
+    "zaras_vedofal",
+    "zaras_tiszta_merleg",
+    "zaras_megorzott_kep"
+  ],
+  "szakaszok": {
+    "opening": {
+      "haladas": 15,
+      "bekezdesek": [
+        "Fehér Júlia négy hónapja próbál visszatérni a mindennapokba egy súlyos lakásbetörési és rablási ügy után, amelyben kulcstanúként azonosította a gyanúsítottat, Bálint Gábort. Júlia vallomása alapján Gábort őrizetbe vették, és a vádhatóság szinte kizárólag az ő részletes, megingathatatlannak tűnő beszámolójára építi az ügyet.",
+        "A heti rendszerességű terápián azonban egy apró részlet megakasztja a beszélgetést: Júlia pontosan felidézi a támadó kabátjának gombjait és a folyosói óra kattanását, ám a terapeutája csendben rámutat arra, hogy a leírt óra fél évvel korábban tönkrement, a kabátot pedig egy másik ügy fényképein láthatta a rendőrőrsön várakozva.",
+        "Júlia hazafelé a villamoson ülve érzi, ahogy a gyomra összerándul: a sokk és a bűntudat után az elméje úgy foltozta össze a hiányzó perceket, hogy egy bűnbakot rajzolt ki belőlük. A tárgyalás két nap múlva kezdődik, a védőügyvéd pedig már keresi, mivel lehetne megrendíteni a koronatanú szavát.",
+        "Júlia tudja, hogy ha most nem lép, egy olyan ember életét teszi tönkre, aki talán ott sem volt a helyszínen, de ha megszólal, saját magát is a vádlottak padjára sodorhatja hamis tanúzásért."
+      ],
+      "dontes": {
+        "kerdes": "Mit teszel, amikor a terápián megrendül a saját emléked, a tárgyalás pedig két nap múlva esedékes?",
+        "valasztasok": [
+          {
+            "szoveg": "Felkeresed a helyszínt és a saját nyomaidat, hogy kiderítsd, mi történt valójában a sokk pillanatában",
+            "kovetkezo": "nyomozas_helyszin",
+            "cimke": "batorsag"
+          },
+          {
+            "szoveg": "Azonnal elmondod a kételyeidet a terapeutának és az ügyészségnek, vállalva a következményeket",
+            "kovetkezo": "vallomas_hivatalos",
+            "cimke": "ovatossag"
+          }
+        ]
+      }
+    },
+    "nyomozas_helyszin": {
+      "haladas": 40,
+      "bekezdesek": [
+        "Júlia délután visszamegy a bérházhoz, ahol a bűncselekmény történt, és a lépcsőházi ablaknál állva próbálja szétválasztani azt, amit valóban látott, attól, amit utólag képzelt hozzá. A gondnokkal beszélgetve kiderül, hogy aznap este nem egy magas, sötét kabátos férfi hagyta el az épületet, hanem egy alacsonyabb, sántító ember, aki egy régi sporttáskát cipelt.",
+        "Júlia hazaérve előveszi a rendőrségtől kapott iratok másolatát, és észreveszi, hogy a gyanúsított Gábor alibije a kerületi kamerafelvételeken részben igazolható, csak a vizsgálat nem fésülte át elég alaposan a mellékutcát.",
+        "Ekkor csörög a telefonja: Gábor védőügyvédje hívja, aki találkozót kér egy csendes kávézóban, mert állítása szerint új információk kerültek elő a védence múltjáról, amelyek még sötétebb színben tüntetik fel az ügyet."
+      ],
+      "dontes": {
+        "kerdes": "Hogyan lépsz tovább, miután a helyszínen új nyomra bukkansz, és megkeres a védőügyvéd?",
+        "valasztasok": [
+          {
+            "szoveg": "Elfogadod a találkozót az ügyvéddel, és megosztod vele mindazt, amit az emlékeid bizonytalanságáról felfedeztél",
+            "kovetkezo": "helyszin_ugyved",
+            "cimke": "bizalom"
+          },
+          {
+            "szoveg": "Nem mész el a találkozóra, hanem egyedül mész be a rendőrségre, hogy kiegészítsd a vallomásodat a mellékutcai részletekkel",
+            "kovetkezo": "helyszin_rendorseg",
+            "cimke": "gyanakvas"
+          }
+        ]
+      }
+    },
+    "vallomas_hivatalos": {
+      "haladas": 40,
+      "bekezdesek": [
+        "Júlia még aznap este felhívja a nyomozást vezető ügyészt, és remegő hangon elmondja, hogy a terápia során komoly kételyei támadtak a saját emlékezetének pontosságával kapcsolatban. Az ügyész hangja hűvös és távolságtartó: közli, hogy a vallomás visszavonása súlyos következményekkel járhat, és kéri, hogy másnap reggel jelenjen meg a hivatalban.",
+        "A lakásban Júlia egész éjjel ébren fekszik, és újra végigpörgeti a bűncselekmény estéjét: arra gondol, hogy a saját félelme és a tehetetlensége mennyire könnyen átalakította a valóságot egyetlen jól körülhatárolható ellenséggé.",
+        "Reggel, mielőtt elindulna az ügyészségre, kopognak az ajtón: Gábor édesanyja áll a küszöbön, aki tudni akarja, miért kezdett hirtelen mozgolódni az ügy a tárgyalás előtt."
+      ],
+      "dontes": {
+        "kerdes": "Mit teszel reggel, amikor az ügyészségi meghallgatás előtt Gábor édesanyja megjelenik az ajtódban?",
+        "valasztasok": [
+          {
+            "szoveg": "Beengeded az asszonyt, és őszintén elmondod neki, hogy a fiát talán tévesen azonosítottad",
+            "kovetkezo": "hivatalos_anya",
+            "cimke": "bizalom"
+          },
+          {
+            "szoveg": "Udvariasan elutasítod a beszélgetést, és egyenesen az ügyészségre mész, hogy ott mondd ki az igazat",
+            "kovetkezo": "hivatalos_ugyeszseg",
+            "cimke": "gyanakvas"
+          }
+        ]
+      }
+    },
+    "helyszin_ugyved": {
+      "haladas": 70,
+      "bekezdesek": [
+        "A kávézó sarokasztalnál a védőügyvéd higgadtan hallgatja végig Júliát, de amikor a nő bevallja, hogy a saját emlékei összekeveredtek, az ügyvéd tekintete élesebbé válik. Nem lepődik meg, sőt, elővesz egy dossziét, amelyből kiderül, hogy Gábor korábban már keveredett kisebb vitákba a környéken, ugyanakkor a rablás éjszakáján valóban nem volt a ház közelében.",
+        "„Ha ezt a tárgyaláson elmondod, Gábor szabadulhat,” mondja halkan az ügyvéd, „de az ügyészség azonnal vizsgálni fogja, szándékosan vezetted-e félre a hatóságot, vagy csupán összeomlottál. Akkor te leszel a célpont.”",
+        "A tárgyalás reggelén Júlia a bíróság épülete előtt áll a szürke esőben, és érzi, hogy egyetlen mondatával átírhatja mindkettőjük sorsát."
+      ],
+      "dontes": {
+        "kerdes": "Mit teszel a tárgyalás napján, amikor az ügyvéd figyelmeztet a rád leselékedő vádakra?",
+        "valasztasok": [
+          {
+            "szoveg": "Tanúkként kiállsz a bíróság elé, és nyíltan beismered, hogy az emlékeid hamisak voltak",
+            "kovetkezo": "zaras_torekeny_igazsag",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "Csak a bizonytalanságodról beszélsz, de nem vállalod fel a teljes tévedést, hogy megvédd magad",
+            "kovetkezo": "zaras_felhomalyos_vallomas",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "zaras_torekeny_igazsag": {
+      "haladas": 100,
+      "fejezetcim": "A Törékeny Igazság",
+      "bekezdesek": [
+        "Júlia a tárgyalóteremben hangosan és tisztán kimondja, hogy a gyanúsított felismerése a saját elméjének hamis konstrukciója volt. Gábort néhány napon belül szabadon engedik, Júlia ellen pedig fegyelmi és hamis vád miatti eljárás indul, amelyet végül enyhébb ítélettel zárnak le a szakértői vélemények miatt. Elveszíti a régi biztonságát és a megbecsülését, de amikor kisétál a bíróság kapuján, már nem cipel bűntudatot egy ártatlan ember rabsága miatt."
+      ],
+      "befejezes": true
+    },
+    "zaras_felhomalyos_vallomas": {
+      "haladas": 100,
+      "fejezetcim": "A Félhomályos Vallomás",
+      "bekezdesek": [
+        "Júlia óvatosan fogalmaz a bíróság előtt: csak annyit mond, hogy a sokk miatt bizonyos részletekben már nem biztos. A bíróság elbizonytalanodik, a vádat elhalasztják, Gábor pedig óvadék ellenében távozhat, de a bűn árnyéka továbbra is rajta marad. Júlia megúszja a súlyosabb felelősségre vonást, ám minden alkalommal, amikor tükörbe néz, tudja, hogy a saját önvédelme miatt hagyta félbe az igazságot."
+      ],
+      "befejezes": true
+    },
+    "helyszin_rendorseg": {
+      "haladas": 70,
+      "bekezdesek": [
+        "Júlia egyedül megy be a kapitányságra, és kéri, hogy vegyék jegyzőkönyvbe a mellékutcai új észrevételeit és a gyanúsítottal kapcsolatos kétségeit. A nyomozó türelmetlenül hallgatja, majd közli, hogy a lezárt nyomozati anyaghoz már nem lehet csak úgy hozzányülni egy „érzés” miatt, hacsak nincs kézzelfogható bizonyíték.",
+        "A kihallgatószobából kilépve Júlia észreveszi a folyosón a sértett szomszédját, aki szintén ott volt a bérházban azon az estén, és aki eddig még nem adott ki minden részletet. A férfi halkan megjegyzi, hogy a rendőrség sietve zárta le az ügyet, mert egy magasabb beosztású személy érdekeit is érintette a lakásbetörés.",
+        "Júlia rájön, hogy a saját hamis emlékei mellett egy külső, tudatos elhallgatás is működött az ügyben."
+      ],
+      "dontes": {
+        "kerdes": "Mit lépsz, amikor rájössz, hogy a saját tévedésed mellett más is eltitkolt valamit?",
+        "valasztasok": [
+          {
+            "szoveg": "Megkeresed a védőügyvédet, és összekötitek a hamis emlék szálát a rejtett érdekekkel",
+            "kovetkezo": "zaras_kettos_tukrozodes",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "Visszalépsz a nyilvános szerepléstől, és csak a terápiában dolgozod fel a történteket",
+            "kovetkezo": "zaras_csendes_visszavonulas",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "zaras_kettos_tukrozodes": {
+      "haladas": 100,
+      "fejezetcim": "A Kettős Tükröződés",
+      "bekezdesek": [
+        "Júlia átadja a védőügyvédnek a megfigyeléseit a bérházról és a lakásbetörés hátteréről, ami segít feltárni a nyomozás hiányosságait. Gábort felmentik, a valódi elkövető és a háttérben meghúzódó érdekek pedig napvilágra kerülnek. Júlia saját hibáját is vállalja a nyilvánosság előtt, és bár az esete esettanulmányként híresül el, végre nem a saját elméje foglya többé."
+      ],
+      "befejezes": true
+    },
+    "zaras_csendes_visszavonulas": {
+      "haladas": 100,
+      "fejezetcim": "A Csendes Visszavonulás",
+      "bekezdesek": [
+        "Júlia nem avatkozik bele tovább az eljárásba, és inkább a saját belső egyensúlyának helyreállítására összpontosít. Gábor sorsá a bíróság kezében marad, Júlia pedig hónapokig kerüli a híreket és a bérház környékét. Megtanulja elfogadni, hogy az emlékezete nem tökéletes tükrö, de a lelkében megmarad a kérdés, vajon nem lépett-e túl későn."
+      ],
+      "befejezes": true
+    },
+    "hivatalos_anya": {
+      "haladas": 70,
+      "bekezdesek": [
+        "Júlia leülteti az idős asszonyt a konyhában, és elmondja neki mindazt, amit a terápián felismert: hogy a sokk alatt összekeveredtek a képek, és fél, hogy Gábort tévesen vádolta meg. Az anya először haragosan néz rá, majd a könnyeit visszatartva elővesz egy régi fényképet a fiáról, amelyen egyértelműen látszik, hogy Gábor aznap este egy másik városban tartózkodott egy családi eseményen.",
+        "„Én hittem benned, amikor azt mondtad, hogy láttad,” suttogja az anya. „Most rajtad múlik, hogy a bíróság is elhiszi-e, hogy tévedtél.”",
+        "Délután mindketten megérkeznek az ügyészségre, ahol a fotó és Júlia vallomásának módosítása új fordulatot ad az eljárásnak."
+      ],
+      "dontes": {
+        "kerdes": "Mit teszel az ügyészségen, amikor a fotó alátámasztja a kételyeidet, de a vádhatóság keményen kérdez?",
+        "valasztasok": [
+          {
+            "szoveg": "Teljes körű, őszinte vallomást teszel a tévedésedről, és kéred a gyanúsított azonnali felmentését",
+            "kovetkezo": "zaras_visszaadott_napok",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "Megpróbálod a rendőrségi eljárás hibáira terélni a hangsúlyt, hogy enyhítsd a saját felelősségedet",
+            "kovetkezo": "zaras_vedofal",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "zaras_visszaadott_napok": {
+      "haladas": 100,
+      "fejezetcim": "A Visszaadott Napok",
+      "bekezdesek": [
+        "Júlia őszintén elmondja az ügyésznek, hogyan jöttek létre a hamis emlékek, és átadja a családi fotót is. Gábort rövid időn belül tisztázzák, az anya pedig halkan megköszöni, hogy Júlia nem tartott ki a büszkesége mellett. Júlia a következő hónapokban önkéntesként segít áldozatoknak és tévesen vádoltaknak, mert megértette, milyen könnyű eltévedni a saját fejünkben."
+      ],
+      "befejezes": true
+    },
+    "zaras_vedofal": {
+      "haladas": 100,
+      "fejezetcim": "A Védőfal",
+      "bekezdesek": [
+        "Júlia kiemeli a nyomozás hiányosságait, és kevésbé beszél a saját belső tévedéseiről. Gábort végül felmentik az új adatok alapján, de a feszültség a családok között megmarad. Júlia megőrzi a pozícióját és a társadalmi helyzetét, mégis úgy érzi, egy láthatatlan falat épített maga köré, amelyen át már senki nem jut el hozzá igazán."
+      ],
+      "befejezes": true
+    },
+    "hivatalos_ugyeszseg": {
+      "haladas": 70,
+      "bekezdesek": [
+        "Júlia egyedül lép be az ügyész irodájába, és leteszi az asztalra a terápiás jegyzeteinek lényegét: elmondja, hogy a támadó kabátjáról és az időpontról alkotott képe nem biztos, hogy valós emlék. Az ügyész hosszan nézi, majd megjegyzi, hogy a vád így meggyenged, de a bűncselekmény megtörtént, és valakinek felelnie kell érte.",
+        "„Ha most visszakozol,” mondja az ügyész, „a valódi tettes könnyebben eltűnhet, miközben a vádhatóság hitelessége is csorbát szenved. Biztos vagy benne, hogy nem csak a félelem beszél belőled?”",
+        "Júlia érzi, hogy a döntés súlyá most már nemcsak a gyanúsítottra, hanem az igazság felderítésének esélyére is ránehezedik."
+      ],
+      "dontes": {
+        "kerdes": "Mit lépsz az ügyész kérdése után, amikor az ügy sorsa a kezedben van?",
+        "valasztasok": [
+          {
+            "szoveg": "Kitartasz amellett, hogy a hamis emlék nem bizonyíték, és kéred az ügy alapos újravizsgálását",
+            "kovetkezo": "zaras_tiszta_merleg",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "Visszavonod a kételyeidet, és ragaszkodsz az eredeti vallomásodhoz, hogy ne akadjon el az eljárás",
+            "kovetkezo": "zaras_megorzott_kep",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "zaras_tiszta_merleg": {
+      "haladas": 100,
+      "fejezetcim": "A Tiszta Mérleg",
+      "bekezdesek": [
+        "Júlia ragaszkodik ahhoz, hogy csak a valós, ellenőrizhető tények számíthatnak, még akkor is, ha ezzel újra megnyitják a bizonytalan nyomozást. Gábor ügyét felülvizsgálják, és bár az eljárás elhúzodódik, Júlia nem hazudik tovább önámagának. A csendes estékben tudja, hogy legalább megpróbálta helyretenni azt, amit a sokk eltorzított."
+      ],
+      "befejezes": true
+    },
+    "zaras_megorzott_kep": {
+      "haladas": 100,
+      "fejezetcim": "A Megőrzött Kép",
+      "bekezdesek": [
+        "Júlia úgy dönt, nem ingathatja meg a vádhatóság álláspontját, és visszatér az eredeti állításaihoz. Gábort elítélik a vallomás alapján, de Júlia a tárgyalás utáni éjszakákon már nem tud elaludni anélkül, hogy ne látná maga előtt a tönkrement órát. Megőrizte a korábbi történetét, de az ára az lett, hogy örökre kételkedik a saját lelkiismeretében."
+      ],
+      "befejezes": true
+    }
+  }
+}

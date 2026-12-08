@@ -1,0 +1,273 @@
+{
+  "azonosito": "kettos-hang",
+  "cim": "Kettős Hang",
+  "kategoria": "kettos-eletek",
+  "kezdopont": "opening",
+  "befejezesek": [
+    "zaras_nyilvanos_felvetel",
+    "zaras_kegyelem_a_vadasznak",
+    "zaras_hatso_kijarat",
+    "zaras_alku",
+    "zaras_sajtonak",
+    "zaras_ujrakezdes",
+    "zaras_felfedett_arc",
+    "zaras_a_nagy_hallgatas"
+  ],
+  "szakaszok": {
+    "opening": {
+      "haladas": 15,
+      "bekezdesek": [
+        "Halmos Bence harmincnégy éves, és a Hársfa utcai Általános Iskola negyedik osztályát tanítja. Nappal dolgozatokat javít, a folyosón ügyel, és a gyerekek csak annyit tudnak róla, hogy mindig és mindenre van egy türelmes mondata.",
+        "Éjjel viszont a Fekete Tinta nevű blogot írja, névtelenül. Tegnap este tette közzé eddigi legnagyobb lelepézését: dokumentumokat arról, hogyan szerzett meg Dorogi Vilmos építési vállalkozó városi telkeket hamis szakvélemények segítségével.",
+        "Reggel hétkor a bejegyzést már negyvenezren osztották meg. Bence a tanári sarkában kávét tölt, amikor az igazgatónő bejelenti, hogy egy külsős ellenőr érkezett, aki a tantestület tagjait kérdezgeti a környék éjszakai életéről. A férfi neve Rónai Gábor, és a tekintete túl figyelmes ahhoz, hogy ellenőr legyen.",
+        "Bence telefonja halkan rezzen. A blog titkosított postaládájába üzenet érkezett: „Az éjszakai poszt időbélyegei egy kertvárosi hálózatról jöttek. Estig tudni fogom, melyik utcából. Aki a szivárogtatóm, jobb, ha addig beszél velem.”",
+        "Bence nem mozdul. Tudja, hogy a vadász már két kerületen belül jár, és kevesebb mint két órája van a nagyszünetig, mielőtt Rónai eljut a számítógépteremig."
+      ],
+      "dontes": {
+        "kerdes": "Mit teszel, amikor rájössz, hogy a vadász a nyomodban jár, és alig két órád van?",
+        "valasztasok": [
+          {
+            "szoveg": "Hamis nyomot készítesz, és a lehető legtávolabbra vezeted a vadászt a saját iskoládtól",
+            "kovetkezo": "hamis_nyom",
+            "cimke": "batorsag"
+          },
+          {
+            "szoveg": "Eltünteted a nyomaidat, és mozdulatlanul meghúzod magad, amíg a vihar el nem vonul",
+            "kovetkezo": "elbujsz",
+            "cimke": "ovatossag"
+          }
+        ]
+      }
+    },
+    "hamis_nyom": {
+      "haladas": 40,
+      "bekezdesek": [
+        "Bence az első óra után órát cserél egy kollégával, és kisurran az iskolából. A Rózsa utcában egy rég bezárt nyomda áll, amelynek a hátsó ajtaját az utóbbi hónapokban éjszakánként használta, ha csendre és biztonságra volt szüksége.",
+        "A poros iroda sarkában egy régi laptopot nyit fel, amelyet még a blog indulása előtt vásárolt egy másik néven. Beállítja, hogy délután négykor a gép egy üres, hamis szivárogtatói bejegyzést töltsön fel a nyomda eltulajdonított wifijéről. Ha minden úgy megy, a nyom itt ér véget, és az iskola kapuja több kilométerre marad tőle.",
+        "A nyílászárónál azonban észrevesz egy ismerős szürke autót az utca végén. Rónai nem az iskolában vár, hanem már itt köröz.",
+        "Bence mosolytalan arccal éppen akkor néz a telefonjára, amikor újabb üzenet érkezik. A küldő Vámos Eszter, az egyetemi barátnője, aki ma már oknyomozó újságíró: „Láttam a Fekete Tintát. Tudom, hogy te vagy. Segíthetek, de csak ha bevonsz.”",
+        "A hamis nyom életben tartja, de egyedül nem lesz elég ahhoz, hogy az egész történet napvilágra kerüljön, és Eszter ajánlata az utóbbi hetek első igaz szóva."
+      ],
+      "dontes": {
+        "kerdes": "Mit válaszolsz Eszternek, amíg a vadász az utcában vár?",
+        "valasztasok": [
+          {
+            "szoveg": "Bevonod Esztert a játékba, és felajánlod neki, hogy együtt állítsatok csapdát a vadásznak",
+            "kovetkezo": "hamis_nyom_eszter",
+            "cimke": "bizalom"
+          },
+          {
+            "szoveg": "Nem bízol benne, és egyedül próbálsz kijutni a nyomdából",
+            "kovetkezo": "hamis_nyom_egyedul",
+            "cimke": "gyanakvas"
+          }
+        ]
+      }
+    },
+    "elbujsz": {
+      "haladas": 40,
+      "bekezdesek": [
+        "Bence a nagyszünetben a tornaterem melletti raktárba zárkózik, ahol a legutolsó másolatot tárolja egy pendrive-on. Az éjszakai laptopját gyors mozdulatokkal újraformázza, a bejelentkezési adatokat törli, és a készüléket visszaállítja gyári állapotba.",
+        "A folyosón Rónai végigjárja a tantermeket. Bence a résen kiles, és látja, hogy a férfi leguggol Lília, a legkisebb tanítványa mellé, és kérdez tőle valamit. A kislány elmosolyodik, aztán a pad alá mutat, ahol a tanári szekrényben őrzik a régi számítógépterem kulcsát.",
+        "Bence tudja, hogy a többi nyom eltűnt, de Rónai egyre közelebb ér, és a megmaradt pendrive az egyetlen bizonyíték, amely mindent összeköt.",
+        "Telefonja megint rezzen. Ádám, a régi jogász barátja ír: „Hallottam a posztról. Ha bármire szükséged van, itt vagyok.”",
+        "Az ablakból látszik, hogy egy szürke autó áll meg az iskola előtt. Talán már csak percek vannak hátra."
+      ],
+      "dontes": {
+        "kerdes": "Mit kezdesz az utolsó másolattal, amíg Rónai az iskola folyosóin jár?",
+        "valasztasok": [
+          {
+            "szoveg": "Átadod Ádámnak a pendrive-ot, hogy elrejtse, és bízol benne, hogy nem árul el",
+            "kovetkezo": "elbujsz_ugyved",
+            "cimke": "bizalom"
+          },
+          {
+            "szoveg": "Mindent megsemmisítesz, és senkire nem bízod a többit",
+            "kovetkezo": "elbujsz_torles",
+            "cimke": "gyanakvas"
+          }
+        ]
+      }
+    },
+    "hamis_nyom_eszter": {
+      "haladas": 70,
+      "bekezdesek": [
+        "Eszter még aznap délután megérkezik a nyomdához egy teherautó fedézékében, és anélkül hogy szót vesztegetne, egy kis kamerát szerel a polc fölé. „Ha ide jön, mindent rögzítünk,” mondja halkan. „De csak akkor, ha tényleg ide jön.”",
+        "A hamis poszt négykor pontosan elindul. Fél órával később Rónai belép a nyomda hátsó ajtaján, és egyenesen a laptophoz megy. Bence és Eszter a szomszédos helyiségből figyelik a kamera képernyőjén, ahogy a férfi a gép fölé hajol.",
+        "Rónai nem nyúl a készülékhez. A telefonját tartja a füléhez, és halkan beszél, miközben a kamera mindent felvesz: „Dorogi úr, megtaláltam. Egy általános iskola tanára, a nyoma ide vezet. Elég egy telefon az iskolaigazgatónak, és holnap reggelre nem tanít többé.”",
+        "Eszter és Bence egymásra néznek. A felvételen ott van Dorogi megbízása, Rónai arca és a mondatok, amelyek mindent egyetlen szálra fűznek. Még van néhány másodpercük, mielőtt Rónai észrevenné a kamerát.",
+        "A felvételt most kell felhasználni, de azt is el kell dönteni, ki lesz a célpontja."
+      ],
+      "dontes": {
+        "kerdes": "Mit kezdesz a felvételen szereplő vadász arcával, ha már a kezedben a bizonyíték?",
+        "valasztasok": [
+          {
+            "szoveg": "Nyilvánosságra hozod a teljes felvételt, Rónai arcával együtt",
+            "kovetkezo": "zaras_nyilvanos_felvetel",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "Kivágod Rónait, és csak Dorogi nevét és ügyét közöljöd, hogy ne törd ripityára egy ember életét",
+            "kovetkezo": "zaras_kegyelem_a_vadasznak",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "hamis_nyom_egyedul": {
+      "haladas": 70,
+      "bekezdesek": [
+        "Bence nem válaszol Eszternek. Az üzenet fénye még ott dereng a telefon képernyőjén, miközben ő a nyomda hátsó kijárata felé oson. A hamis poszt négykor elindul, és a laptop ablakából halk csipogás jelzi, hogy a feltöltés megtörtént.",
+        "Rónai pontosan akkor lép be az előcsarnokba, amikor Bence a pendrive-ot a zsebébe csúsztatná. A férfi nem siet, nem is fenyegetőzik, csak a folyosó végén áll meg, kezében világító telefonnal.",
+        "„Tudtam, hogy nem az iskolában dolgozol,” mondja halkan. „Egy tanító nem hagy ilyen tiszta nyomot. De ide jöttél, és ez elég.”",
+        "Bence ujja a pendrive-on pihen. A hátsó kijárat nyitva van, tíz lépésre tőle. A vadász kezében viszont ott a telefon, és valaki a vonal túlsó végén, a kihangosítón vár.",
+        "Döntenie kell, mielőtt Rónai az ajtóhoz érne."
+      ],
+      "dontes": {
+        "kerdes": "Mit teszel, amikor Rónai pont a nyomda ajtaja előtt áll, és még nyitva a hátsó kijárat?",
+        "valasztasok": [
+          {
+            "szoveg": "Elmenekülsz a hátsó kijáraton, és a pendrive-ot a készülékkel együtt hátrahagyod",
+            "kovetkezo": "zaras_hatso_kijarat",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "Szembenézel a vadásszal, és alkut kötsz vele a pendrive-on lévő bizonyítékokról",
+            "kovetkezo": "zaras_alku",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "elbujsz_ugyved": {
+      "haladas": 70,
+      "bekezdesek": [
+        "Bence a nagyszünet végén két mondatot vált Ádámmal a telefonban. Ádám az iskola kapuján kívül vár egy szürke autóval, és a pendrive-ot egy gyűrtött papírzacskóban viszi el.",
+        "Rónai a nagyszünet után kinyitja a számítógépterem ajtaját, mert Lília megmutatta neki, hol tartják a kulcsot. A gépeken azonban semmit nem talál, mert Bence mindent letörölt.",
+        "Az iskolaudvaron az igazgatónő lép Bencéhez, és halkan megkérdezi: „Kedves Bence, az ellenőr azt kérdezte, ki marad bent éjjel az iskolában. Mit mondjak neki?”",
+        "Bence nem szól semmit. Este tizenegykor Ádám telefonál: „Hallgass meg. Dorogi egyik embere éppen most kopogtatott az irodámban. Nem tudom megtartani, amit adtál.”",
+        "Kevés idő marad, és két rossz lehetőség áll Bence előtt: a másolat vagy a saját titka."
+      ],
+      "dontes": {
+        "kerdes": "Mit kérsz Ádámtól, amikor a szorítás egyre erősebb?",
+        "valasztasok": [
+          {
+            "szoveg": "Add át a másolatot a sajtónak, még ha ezzel a te neved is lelepleződik",
+            "kovetkezo": "zaras_sajtonak",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "Semmisítsd meg a pendrive-ot, és hagyd, hogy a Fekete Tinta örökre elhallgasson",
+            "kovetkezo": "zaras_ujrakezdes",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "elbujsz_torles": {
+      "haladas": 70,
+      "bekezdesek": [
+        "Bence kiviszi a pendrive-ot az iskola mögötti udvarra, egy rozsdás villanyóra-szekrény mögé, és egy kővel széttöri. A darabokat a lefolyóba szórja, és csak ekkor érzi, hogy remeg a keze.",
+        "Rónai az ebédszünetben a tanári szobába lép, és körülnéz. A szeme egy pillanatra Bence kávésbögréjén állapodik meg, amelyre egy gyerek az év elején ráírta: „A legjobb tanító bácsi.”",
+        "„Van egy kollégájuk, aki éjjel itt marad?” kérdezi az igazgatónőtől. Az igazgatónő nem tud válaszolni, mert nem tudja.",
+        "Délután egy névtelen levél érkezik az iskola portájára. Bence a folyosón veszi át, és a borítékban egy kézzel írt cédula van: „Dorogi könyvelője vagyok. Ha tényleg te vagy a Fekete Tinta, tudnod kell, hogy holnap megölnek, ha nem jutok el valakihez. Csak te tudhatsz a számlákról. Éva.”",
+        "Bence a cédulát az ujjai közé szorítja. Minden bizonyítékát elpusztította, és most egyetlen élő emberen múlik, hogy a történet folytatódik-e."
+      ],
+      "dontes": {
+        "kerdes": "Mit teszel, amikor megkapod a könyvelő üzenetét, de minden bizonyítékod eltűnt?",
+        "valasztasok": [
+          {
+            "szoveg": "Felfeded magad Évának, és vállalod, hogy megosztod vele, ki vagy",
+            "kovetkezo": "zaras_felfedett_arc",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "Továbbra is hallgatsz, és nem válaszolsz, mert nem tudod, hogy csapda-e",
+            "kovetkezo": "zaras_a_nagy_hallgatas",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "zaras_nyilvanos_felvetel": {
+      "haladas": 100,
+      "fejezetcim": "A Nyilvános Felvétel",
+      "bekezdesek": [
+        "Bence és Eszter még aznap éjjel feltöltik a teljes felvételt a Fekete Tinta oldalára, Rónai arcával, hangjával és Dorogi nevével együtt. Reggelre négyszázezren látták, és a hatóságok már a kapuk előtt állnak.",
+        "Rónai napokig nem válaszol egyetlen telefonra sem, majd vallomást tesz Dorogi ellen, hogy enyhítse a saját büntetését.",
+        "Bence a következő hétfőn is bemegy az iskolába, türelmesen javít füzeteket, és a gyerekek semmit nem tudnak arról, hogy a tanítójuk egy egész várost rázott meg. De éjjel már nem húzza maga mögé a függönyt: tudja, hogy az igazság néha nem kívánja a rejtőzést."
+      ],
+      "befejezes": true
+    },
+    "zaras_kegyelem_a_vadasznak": {
+      "haladas": 100,
+      "fejezetcim": "A Vadász Kegyelme",
+      "bekezdesek": [
+        "Bence és Eszter kivágják a felvételből Rónai arcát és hangját, csak a Dorogira utaló részletek maradnak meg, gondosan megvágva. A bejegyzés éjfélkor kerül fel, és a telekügyleti per hét nap múlva megindul.",
+        "Rónai később, egy esős éjszakán ott vár Bence kapuja előtt. Nem szól semmit, csak annyit mond: „Megkíméltél.” Aztán elmegy, és Dorogi megbízásait soha többé nem fogadja el.",
+        "Bence rájön, hogy a tanító és a blogger között nem az éjszaka húz határvonást, hanem a kegyelem, és ezt a határt ezután még jobban őrzi."
+      ],
+      "befejezes": true
+    },
+    "zaras_hatso_kijarat": {
+      "haladas": 100,
+      "fejezetcim": "A Hátsó Kijárat",
+      "bekezdesek": [
+        "Bence kiszalad a hátsó ajtón, és nem fordul vissza. A pendrive a laptoppal együtt a nyomdában marad, Rónai pedig két perccel később talál rájuk.",
+        "Dorogi emberei eltüntetik a bizonyítékokat, a blogot törlik, a Fekete Tinta hírnevét szétszórt hazugságok mossák el.",
+        "Bence megmenekült, a neve titokban marad, de a következő hetekben minden este ott ül a lakása ablakánál, és azt várja, mikor kopogtatnak. Tanít, mosolyog, javítja a füzeteket, és tudja, hogy a hallgatás is egyfajta ítélet."
+      ],
+      "befejezes": true
+    },
+    "zaras_alku": {
+      "haladas": 100,
+      "fejezetcim": "Az Alku",
+      "bekezdesek": [
+        "Bence kiegyenesedik, és a pendrive-ot a kezébe fogva szemben áll a vadásszal. „Adok neked valamit,” mondja nyugodtan. „Dorogi hamis szakvéleményeinek az eredetije van rajta. Ezt a te megbízód sosem szerezte meg. Ha ma este nem jelentesz fel, holnap a sajtó neked is megmutatja, mi lesz Dorogi után.”",
+        "Rónai hosszan hallgat. Végül elveszi a pendrive-ot, és csak annyit mond: „Nem ismertelek meg.” Másnap reggel Dorogit őrizetbe veszik, a vádirat pedig olyan részleteket tartalmaz, amelyeket csak a pendrive-ról ismerhettek.",
+        "Bence az iskolában marad, de tudja, hogy az alkuval nemcsak a titkát mentette meg, hanem a vadásszal közös hallgatás terhét is magára vette."
+      ],
+      "befejezes": true
+    },
+    "zaras_sajtonak": {
+      "haladas": 100,
+      "fejezetcim": "A Sajtónak Adott Másolat",
+      "bekezdesek": [
+        "Ádám reggelre elviszi a pendrive-ot a legnagyobb napilap szerkesztőségébe. A cikk délre megjelenik, a Dorogi-ügy már a híradók nyitóhíre.",
+        "Bence neve nem szerepel benne, de Rónai megtalálja a tanári szoba névsorát, és egy héttel később két rendőr áll a negyedik osztály ajtajában. Bence végigtanítja a napot, a gyerekek szeme előtt nem történik semmi.",
+        "Estére bekísérik. A házkutatáson a pendrive egyetlen másolatának hiányzó fele kerül elő, amelyet a lakásában hagyott, és a bíróság enyhítő körülményként értékeli, hogy önként bocsátotta a nyilvánosság elé az igazságot."
+      ],
+      "befejezes": true
+    },
+    "zaras_ujrakezdes": {
+      "haladas": 100,
+      "fejezetcim": "Az Újrakezdés",
+      "bekezdesek": [
+        "Ádám a pendrive-ot a Duna partján semmisíti meg, Bence pedig másnap reggel bemegy az iskolába. A Fekete Tinta blogja nem frissül többé, és néhány hét alatt elfelejti a világ. Dorogit végül egy kisebb ügy miatt letartóztatják, de a nagy telekügy elmarad.",
+        "Bence minden délután a tanteremben ül, javítja a füzeteket, és olykor észreveszi, hogy a legkisebb tanítványa, Lília sokat néz rá. „Tanító bácsi, maga mindig tud valamit, ugye?” kérdezi egyszer. Bence mosolyog: „Igen, de most már csak azt, amit neked kell tudnod.”",
+        "Újra mindkét élet az övé, csak az egyik most örökre néma."
+      ],
+      "befejezes": true
+    },
+    "zaras_felfedett_arc": {
+      "haladas": 100,
+      "fejezetcim": "A Felfedett Arc",
+      "bekezdesek": [
+        "Bence este az iskola hátsó kapujánál várja Évát, és lassan leengedi az arcáról a közönyt. „Én vagyok,” mondja. Éva térdre rogy a megkönnyebbüléstől, és átadja neki az összes számlát, amit eddig a kabátjában rejtegetett.",
+        "Dorogi másnap reggelre végleg elveszíti a nyugalmát. Bence ezúttal már az első posztot a saját nevével írja alá, és bár a következő hetekben kihállágatják, a Hársfa utcai gyerekek csendes tapssal fogadják, amikor visszatér az osztályba.",
+        "Rájön, hogy a két élete közül az igazi az volt, amelyiknek nem kellett takargatnia a hangját."
+      ],
+      "befejezes": true
+    },
+    "zaras_a_nagy_hallgatas": {
+      "haladas": 100,
+      "fejezetcim": "A Nagy Hallgatás",
+      "bekezdesek": [
+        "Bence nem válaszol Évának, és a levél egész este az asztalán fekszik. Reggel a hírekben látja, hogy egy könyvelőnőt holtan találtak a kocsijában a Duna partján. A rendőrség balesetnek minősíti.",
+        "Bence az iskola udvarán áll, és a gyerekek fele körbefutja a focipályát. A telefonja a zsebében marad néma.",
+        "Tudja, hogy a hallgatásnak volt oka, és azt is, hogy ezt az okot soha többé nem lesz képes igazolni önmaga előtt. A Fekete Tinta egész életében nem frissül többé."
+      ],
+      "befejezes": true
+    }
+  }
+}

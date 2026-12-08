@@ -1,0 +1,245 @@
+{
+  "azonosito": "halott-muzsaja",
+  "cim": "Halott Múzsája",
+  "kategoria": "rejtely",
+  "kezdopont": "opening",
+  "befejezesek": [
+    "zaras_repedt_maszk",
+    "zaras_vihar_csendje",
+    "zaras_hideg_kesztyu",
+    "zaras_zart_kor",
+    "zaras_pince_titka",
+    "zaras_szikla_peremen",
+    "zaras_hajnal_elott",
+    "zaras_vihar_utan"
+  ],
+  "szakaszok": {
+    "opening": {
+      "haladas": 15,
+      "bekezdesek": [
+        "Kovács Zsombor felügyelő a vihar első dörgésekor éri el a tengerparti sziklaszirtre épült villát, ahol a híres szobrászt, Gál Vendelt holtan találták a dolgozószobában. Az út leomlott a sziklafalon, a tengeren pedig hat óráig tart a vihar, így senki nem hagyhatja el a házat, és erősítés sem érkezik hajnal előtt.",
+        "A villában a szobrász utolsó múzsája, Szabó Klára áll a fő gyanúsított szerepében: a ruháján friss gipsz és vörös festéknyomok vannak, a kulcsok egy része pedig nála volt, amikor a holttestet megtalálták. Rajtuk kívül mindössze négy ember rekedt bent: a műgyűjtő, a galériavezető, a szobrász titkára és a gondnok.",
+        "Klára hűvösen, szinte bántóan nyugodtan néz Zsombor szemébe, miközben az eső az üvegtáblákat veri. „Azt hiszi, én vágtam át a torkát?” kérdezi csendesen, miközben az ujjai egy bronzszobor peremén pihennek. „Aki itt fél a sötétben, az már rég eldöntötte, kire akarja kenni az egészet.”",
+        "Odakint megremeg a szikla a mennydörgéstől, a villában pedig elmegy a fény a keleti szárnyban. Zsombornak azonnal döntenie kell, merre indul el a hatórás vihar alatt."
+      ],
+      "dontes": {
+        "kerdes": "Mit teszel a vihar kitörésekor, amikor a szűk vendégkör mind Klárára mutogat?",
+        "valasztasok": [
+          {
+            "szoveg": "Kettesben kihallgatod Klárát a műteremben, hogy lásd, mi van a nyugodt felszín mögött",
+            "kovetkezo": "klara_vallatas",
+            "cimke": "batorsag"
+          },
+          {
+            "szoveg": "Előbb a vendégeket és a személyzetet veszed sorra, hogy megtudd, ki manipulálja a gyanút",
+            "kovetkezo": "vendeg_kor",
+            "cimke": "ovatossag"
+          }
+        ]
+      }
+    },
+    "klara_vallatas": {
+      "haladas": 40,
+      "bekezdesek": [
+        "Zsombor felvezeti Klárát a magas, ablakos műterembe, ahol a félkész bronzformák hosszú árnyékokat vetnek a padlóra. Klára nem védekezik úgy, mint aki bűnös, de nem is viselkedik megtört áldozatként: elmondja, hogy Vendel az utolsó napokban el akarta adni a közös munkáikat a műgyűjtőnek, és a kettőjük közötti alku végzetesen megromlott.",
+        "A nő odalép az egyik munkapadhoz, és megmutat egy elrejtett vázlatot, amelyen a galériavezető és a titkár is szerepel egy régi, kétes műkincsvásárlás kapcsán. „Vendel nem csak szobrokat faragott,” mondja halkan Klára, miközben Zsombor tekintetét figyeli. „Hanem adósságokat is. És a vendégek közül többen is tudták, hogy ma este elszámolás lesz.”",
+        "A vihar egyre erősebb, a házban már csak négy óra van hátra a hajnalig. Lent a lépcsőházban valaki óvatosan lépked a sötétben."
+      ],
+      "dontes": {
+        "kerdes": "Hogyan lépsz tovább a műteremben, miután Klára új szálakat dob be a vendégekről?",
+        "valasztasok": [
+          {
+            "szoveg": "Hiszel a megérzésednek, és Klárával együtt lementek a lépcsőházba, hogy rajtakapjátok a sötétben lopakodót",
+            "kovetkezo": "vallatas_rajtautes",
+            "cimke": "bizalom"
+          },
+          {
+            "szoveg": "Bezárod a műterem ajtaját, Klárát szemmel tartod, és egyedül nézed meg, ki járkál odalent",
+            "kovetkezo": "vallatas_egyedul",
+            "cimke": "gyanakvas"
+          }
+        ]
+      }
+    },
+    "vendeg_kor": {
+      "haladas": 40,
+      "bekezdesek": [
+        "Zsombor a nappaliban tartja össze a négy embert, miközben Klára a kandalló mellett hallgat. A kérdések gyorsan felszínre hozzák a repedéseket: a műgyűjtő azt állítja, a szobrász tartozásait akarta rendezni, a titkár viszont elszólja magát arról, hogy a galériavezető heves vitába keveredett Vendellel a gyilkosság előtti órákban.",
+        "A gondnok eközben csendben közli, hogy a vihar előtt a borospince ajtaja nyitva volt, és hiányzik egy nehéz véső, amelyet a szobrász a műhelyben tartott.",
+        "Klára egy pillanatra Zsomborra néz, és halkan megjegyzi: „Nézd meg, ki izzad a legjobban, felügyelő. Nem én vagyok az, aki el akar tűnni erről a szikláról.”",
+        "A vihar már a csúcspontján jár, alig négy óra van a hajnalig, és a folyosón hirtelen eltörik egy pohár."
+      ],
+      "dontes": {
+        "kerdes": "Mit teszel, amikor a vendégek egymásra mutogatnak, a házban pedig zaj tör ki?",
+        "valasztasok": [
+          {
+            "szoveg": "Szétválasztod a társaságot, és a borospincében keresed meg a hiányzó szerszámot és a nyomokat",
+            "kovetkezo": "vendeg_pince",
+            "cimke": "bizalom"
+          },
+          {
+            "szoveg": "Nyílt szembesítést tartasz a nappaliban, és megpróbálod megtörni a leginkább bizonytalan szereplőt",
+            "kovetkezo": "vendeg_szembesites",
+            "cimke": "gyanakvas"
+          }
+        ]
+      }
+    },
+    "vallatas_rajtautes": {
+      "haladas": 70,
+      "bekezdesek": [
+        "Zsombor és Klára csendben ereszkednek le a lépcsőn, és a félhomályban rajtakapják a titkárt, aki éppen egy lezárt iratköteget próbál eltüntetni a kandalló hamuja alatt. A titkár zavartan magyarázkodik, majd rábök Klárára: állítása szerint a nő is ott volt a dolgozószobában a gyilkosság idején, csak más ajtón távozott.",
+        "Klára arcán először villan át valódi indulat, és kemény hangon vág vissza, hogy a titkár hamisította meg a szobrász utolsó szerződését. Zsombor érzi, hogy mindketten takargatnak valamit, miközben a vihar már csak két óráig tart.",
+        "Odakint a szél süvít, az óra pedig közeledik a hajnalhoz, amikor a sötétben el kell dönteni, ki mond igazat."
+      ],
+      "dontes": {
+        "kerdes": "Mit lépsz a lépcsőházban, amikor a titkár és Klára egymást vádolja?",
+        "valasztasok": [
+          {
+            "szoveg": "Klára mellé állsz, és a titkár vallomásával szorítod sarokba a valódi elkövetőt",
+            "kovetkezo": "zaras_repedt_maszk",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "Mindkettőjüket gyanúsítottként kezeled, és a bizonyítékok egyezése alapján hozol döntést",
+            "kovetkezo": "zaras_vihar_csendje",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "zaras_repedt_maszk": {
+      "haladas": 100,
+      "fejezetcim": "A Repedt Maszk",
+      "bekezdesek": [
+        "Zsombor rájön, hogy a titkár mozgatta a szálakat a háttérből, és a szobrász halála mögött egy eltitkolt sikkasztás áll. Mire a vihar elvonul és megérkeznek a mentőcsapatok, az ügy felgöngyölődik, Klára pedig tisztázza magát a gyanú alól. A nő hűvös biccentéssel búcsúzik a villában, Zsombor pedig tudja, hogy a műteremben látott nyugalom mögött még sok minden maradt ki a jegyzőkönyvből."
+      ],
+      "befejezes": true
+    },
+    "zaras_vihar_csendje": {
+      "haladas": 100,
+      "fejezetcim": "A Vihar Csendje",
+      "bekezdesek": [
+        "Zsombor nem enged egyik fél érzelmi nyomásának sem, és a tárgyi nyomok alapján állítja össze a jelentést a hajnalig. A vihar elültekor több résztvevőt is bevisznek kihallgatásra, Klára pedig a sziklaszirten marad, amíg le nem zárják a helyszínt. A felügyelő elvégzi a munkáját, de a vihar alatt látott tekintetek még sokáig visszatérnek benne."
+      ],
+      "befejezes": true
+    },
+    "vallatas_egyedul": {
+      "haladas": 70,
+      "bekezdesek": [
+        "Zsombor a műteremben hagyja Klárát, bezárja maga mögött az ajtót, és egyedül indul le a sötét folyosóra. A galériavezetővel találkozik a könyvtárban, aki idegesen járkál, és elismeri, hogy a szobrász több pénzzel tartozott neki, mint amennyit a villában bárki gondolt.",
+        "Amikor Zsombor visszatér a műterembe, azt látja, hogy az ablak résnyire nyitva áll, Klára pedig eltűnt a szobából, csak a munkapadon hagyott egy sárral és viasszal szennyezett kesztyűt.",
+        "A vihar már csak másfél óráig tart, a ház feszültsége pedig a tetőfokára hág."
+      ],
+      "dontes": {
+        "kerdes": "Mit teszel, amikor Klára eltűnik a bezárt műteremből, a galériavezető pedig újabb részleteket tár fel?",
+        "valasztasok": [
+          {
+            "szoveg": "Felkutatod Klárát a villa felső szintjén, és szembesíted a kesztyűvel",
+            "kovetkezo": "zaras_hideg_kesztyu",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "A galériavezető vallomását és a műhely nyomait rakod össze, és lezárod a gyanúsítottak körét",
+            "kovetkezo": "zaras_zart_kor",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "zaras_hideg_kesztyu": {
+      "haladas": 100,
+      "fejezetcim": "A Hideg Kesztyű",
+      "bekezdesek": [
+        "Zsombor a padlásfeljárón talál rá Klárára, aki a vihar zaja közepette éppen a szobrász utolsó jegyzeteit próbálja megsemmisíteni. A felügyelő közbelép, és kiderül, hogy Klára a saját helyzetét akarta bebiztosítani, miközben a gyilkosságot más követte el. A hajnal megérkezésekor mindenki kikerül a villából, Zsombor pedig egy fojtogató, sötét éjszaka emlékével távozik."
+      ],
+      "befejezes": true
+    },
+    "zaras_zart_kor": {
+      "haladas": 100,
+      "fejezetcim": "A Zárt Kör",
+      "bekezdesek": [
+        "Zsombor a galériavezető vallomása és a műterem nyomai alapján rakja össze a történteket, és a hajnalban bevonuló egységeknek adja át az ügyet. Klára csak a tengerparton kerül újra elő, amikor a vihar teljesen elült. A nyomozás elindul, de a sziklaszirten maradt csendet senki sem tudja igazán feloldani."
+      ],
+      "befejezes": true
+    },
+    "vendeg_pince": {
+      "haladas": 70,
+      "bekezdesek": [
+        "Zsombor leereszkedik a nedves borospincébe, ahol a sötétben rátalál a hiányzó vésőre, rajta alig észrevehető sötét folttal. A lépcső tetején ekkor megjelenik Klára, aki a zseblámpa fényében halkan megjegyzi, hogy a gondnok is járt lent a vihar kitörése előtt.",
+        "A gondnok a sarokban áll, és remegő hangon bevallja, hogy a szobrász durván bánt a személyzettel, és az este folyamán valaki más is lement a pincébe a fegyverért.",
+        "A vihar már csak két óráig tart, a házban pedig mindenki feszülten várja a hajnal érkezését."
+      ],
+      "dontes": {
+        "kerdes": "Mit lépsz a borospincében, amikor előkerül a szerszám, és kiderül, hogy más is járt lent?",
+        "valasztasok": [
+          {
+            "szoveg": "Megvizsgálod a nyomokat és a gondnok szavait, és megnevezed a felelőst",
+            "kovetkezo": "zaras_pince_titka",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "Visszaviszed a szerszámot a nappaliba, és a vendégek reakciójából próbálod kiolvasni az igazat",
+            "kovetkezo": "zaras_szikla_peremen",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "zaras_pince_titka": {
+      "haladas": 100,
+      "fejezetcim": "A Pince Titka",
+      "bekezdesek": [
+        "Zsombor a pincében talált nyomok és a gondnok vallomása alapján azonosítja a tettest, mielőtt a vihar elülne. A hajnalban megérkező rendőrök átveszik a gyanúsítottat, Klára pedig csendben kilép a villából. A felügyelő tudja, hogy a zárt térben mindenki a saját bőrét mentette, még ha a történet vége rendezettnek is tűnik."
+      ],
+      "befejezes": true
+    },
+    "zaras_szikla_peremen": {
+      "haladas": 100,
+      "fejezetcim": "A Szikla Peremén",
+      "bekezdesek": [
+        "Zsombor a nappaliban teszi próbára a társaságot, és figyeli, ki rebben össze a szerszám láttán. Mire a vihar elvonul, a gyanú szálai kirajzolódnak, de a sziklaszirten maradt feszültség nyomot hagy mindenkiben. Zsombor csendben száll be a kocsiba, amikor az első fények megjelennek a tenger felett."
+      ],
+      "befejezes": true
+    },
+    "vendeg_szembesites": {
+      "haladas": 70,
+      "bekezdesek": [
+        "Zsombor a nappaliban szembesíti a vendégeket az ellentmondásos állításaikkal, miközben az eső szakadatlanul veri az ablakokat. A műgyűjtő végül megtörik, és elismeri, hogy a szobrász halála előtt komoly vitába keveredett vele, de tagadja, hogy ő lett volna a támadó.",
+        "Klára eközben higgadtan figyeli a jelenetet, és megjegyzi, hogy a valódi ok sokkal régebbre nyúlik vissza, mint a mai vita.",
+        "A vihar már csak egy vagy két óráig tart, és a villa zárt falai között mindenki kimerült."
+      ],
+      "dontes": {
+        "kerdes": "Mit teszel a nappaliban, amikor a műgyűjtő megtörik, de a gyilkos kiléte még bizonytalan?",
+        "valasztasok": [
+          {
+            "szoveg": "Összekötöd a vita részleteit a helyszíni nyomokkal, és lezárod a gyanút",
+            "kovetkezo": "zaras_hajnal_elott",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "Hagyod, hogy a feszültség kiüljön a jelenlévők arcára, és a hajnalban érkező erősítésre bízod a folytatást",
+            "kovetkezo": "zaras_vihar_utan",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "zaras_hajnal_elott": {
+      "haladas": 100,
+      "fejezetcim": "A Hajnal Előtt",
+      "bekezdesek": [
+        "Zsombor a vita részleteit és a helyszínen talált nyomokat összevetve állítja össze a képet a vihar utolsó óráiban. Mire a szél elcsendesedik, a legfontosabb összefüggések tisztázódnak, Klára pedig csendben távozik a villából. A nyomozó tudja, hogy a vihar vége nem hoz teljes megnyugvást, csak lezár egy fojtogató éjszakát."
+      ],
+      "befejezes": true
+    },
+    "zaras_vihar_utan": {
+      "haladas": 100,
+      "fejezetcim": "A Vihar Után",
+      "bekezdesek": [
+        "Zsombor kivárja a vihar elvonulását, és a hajnalban megérkező kollégáknak adja át a helyszínt és a beszerzett vallomásokat. A sziklaszirten lassan elül a hullámzás, de a villában történtek nyoma ott marad a falak között. A felügyelő fáradtan néz a tengerre, tudva, hogy az igazság néha csak lassan, darabokban áll össze."
+      ],
+      "befejezes": true
+    }
+  }
+}

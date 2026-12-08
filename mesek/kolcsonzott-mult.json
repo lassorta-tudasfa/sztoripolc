@@ -1,0 +1,274 @@
+{
+  "azonosito": "kolcsonzott-mult",
+  "cim": "Kölcsönzött Múlt",
+  "kategoria": "kettos-eletek",
+  "kezdopont": "opening",
+  "befejezesek": [
+    "zaras_kimondott_nev",
+    "zaras_megvasarolt_csend",
+    "zaras_uresjarat",
+    "zaras_hamu",
+    "zaras_kozos_beismeres",
+    "zaras_dora_terve",
+    "zaras_nyilvanos_vallomas",
+    "zaras_ar"
+  ],
+  "szakaszok": {
+    "opening": {
+      "haladas": 15,
+      "bekezdesek": [
+        "Hollós Imre építészmérnök tíz éve él Veszprémben, házas, tisztelt ember, egy felújított híd tervezője. A helyi televízió tegnap este róla készített egy hosszabb portrét. Dóra, a felesége, a kanapéról figyelte, ahogy a képernyőn a férfi arca nagyra nő, és halkan megkérdezte, miért néz ki ilyen feszültnek.",
+        "Imre nem tudta megmondani. Az igazság az, hogy nem Imre. Az igazi neve Varga Márk, és huszonkilenc évvel ezelőtt egy kis alföldi falu benzinkútjánál olyasmi történt, ami miatt egy éjszaka alatt le kellett cserélnie a nevét, az életét, mindent. Egy elhunyt idegen, bizonyos Hollós Imre irataival hagyta el az ország egyik végét, és soha nem nézett vissza.",
+        "Reggel a kapuban egy boríték várja, belül egy fotóval: egy rozsdás benzinkutat ábrázol a nyolcvanas évekből, a hátoldalán elmosódott kézírással: „Nem pénzt kérek. Csütörtökön aláírsz egy szakvéleményt, amit nem olvasol el. Különben Varga Márk hazamegy.”",
+        "Imre, vagyis Márk áll a kert közepén, és a keze nem hajlandó abbahagyni a remegést. A fotó alján egy második sor is van, apró, szinte olvashatatlan: „És kérdezd meg a nővéremet.” Imre soha nem tudta, hogy az elhunyt idegennek volt-e nővére.",
+        "Egyszerre két útnak látja a nyomát: az egyik hazavezet a faluba, ahol minden elkezdődött, a másik a városban hagyja, és kideríti, ki figyeli őt már hetek óta."
+      ],
+      "dontes": {
+        "kerdes": "Hová indulsz el, miután megtaláltad a borítékot?",
+        "valasztasok": [
+          {
+            "szoveg": "Visszaindulsz a faluba, ahol minden elkezdődött, hogy megtudd, mit tudnak róla",
+            "kovetkezo": "falu",
+            "cimke": "batorsag"
+          },
+          {
+            "szoveg": "A városban maradsz, és előbb kideríted, ki a zsaroló, mielőtt bármit lépsz",
+            "kovetkezo": "varos",
+            "cimke": "ovatossag"
+          }
+        ]
+      }
+    },
+    "falu": {
+      "haladas": 40,
+      "bekezdesek": [
+        "A Nádasbokor nevű falu másfél óra autózásra van az országúttól, és Imre, vagyis Márk csak a harmadik kanyar után ismeri fel a domborzatot, a fasort, a leomlott magtárat, az útmenti szürke kereszteket. A benzinkút még áll, de a tetején már nincs tető.",
+        "A romok között egy férfi áll, kezében cigaretta. Amikor Márk közelebb ér, a férfi nem fordul meg, csak annyit mond: „Megint ide jöttek. Hét éve nem jött senki, most háromszor egy hónapban.”",
+        "A kocsma sarkában áll egy asszony, szürke ruhában, kezeit a dereka előtt összefogva, mintha már rég várna rá. Hollós Margitként mutatkozik be, és Márk legelső pillanatban megdermed: az asszony arca ugyanaz az áll, ugyanaz a homlok, mint a hamis személyi igazolvány fotóján, amelyet huszonkilenc éve hord magával.",
+        "„Tudom, hogy te nem az vagy,” mondja halkan. „De gyere be. Nem lesz szükség kíváncsi szemekre.”",
+        "Márk felnéz a kocsma ablakára. Mögötte egy vékony függöny mozdul. Márk nem tudja, hogy a mozgás a széltől vagy valakitől származik."
+      ],
+      "dontes": {
+        "kerdes": "Mit teszel, amikor Margit behív a házába?",
+        "valasztasok": [
+          {
+            "szoveg": "Bemész a házba, és megbízol benne, hogy az asszony nem csapdát állít",
+            "kovetkezo": "falu_margit",
+            "cimke": "bizalom"
+          },
+          {
+            "szoveg": "Nem lépsz be, és inkább a falu többi részét kutatod át",
+            "kovetkezo": "falu_gyanu",
+            "cimke": "gyanakvas"
+          }
+        ]
+      }
+    },
+    "varos": {
+      "haladas": 40,
+      "bekezdesek": [
+        "Imre aznap nem megy be az irodába. A kocsijában ül a híd lejárójánál, és figyeli a tervezőirodájának bejáratát. Egy szemben álló épület harmadik emeletén felé villan valami: egy távcső fénye, vagy csak egy üveglap tükröződése.",
+        "Délután egy férfi lép ki a szemben lévő kapun: szürke, nyúzott arcú, ismerős mozdulatokkal. Imre szíve kihagy egy ütemet. A férfi a Szűcs Ödön névre hallgat, és a tévés portré estéjén a nézők között ült, tárgyilagosan, és semmit nem szólt.",
+        "Szűcs a villamos megállója felé indul, de háromszor visszanéz. Mintha tudná, hogy valaki követi, és lassítana, hogy Imre le ne maradjon.",
+        "Ismeretlen számról üzenet érkezik: „A feleséged a harmadik emeleten van. Gyere fel.” Imre pillantása az épület felé siklik. Dóra ott jár, az irodájában, ahol éppen egy ügyféllel beszél.",
+        "A két kép, a villamos és a háromemeletes épület nem fér össze. Imre nem tudja eldönteni, melyik a valóság, és melyik a csapda."
+      ],
+      "dontes": {
+        "kerdes": "Mit kezdesz a feleségeddel kapcsolatos üzenettel?",
+        "valasztasok": [
+          {
+            "szoveg": "Felhívod Dórát, és elmondod neki, hogy veszélyben lehetsz",
+            "kovetkezo": "varos_dora",
+            "cimke": "bizalom"
+          },
+          {
+            "szoveg": "Nem szólsz neki semmit, és egyedül ellenőrzöd, igaz-e az üzenet",
+            "kovetkezo": "varos_egyedul",
+            "cimke": "gyanakvas"
+          }
+        ]
+      }
+    },
+    "falu_margit": {
+      "haladas": 70,
+      "bekezdesek": [
+        "A ház belső része sötét, a függönyei lehúzva, a konyhában állott káposzta- és dohos szag terjeng. Margit leteszi Márk elé a kávét, de nem iszik belőle.",
+        "„Az öcsém négy évig élt a kártyaadósságokban,” mondja halkan. „Aztán egy éjszaka eltűnt. Mindenki azt hitte, meghalt a tűzben. A holttestet soha nem láttam. Csak az iratait kaptam vissza, csonkán, egy borotvakéses dobozban.”",
+        "Márk szája kiszárad. Az iratokat ő éppen akkor szedte fel egy elhagyott hostel padlójáról. Lehet, hogy az idegen soha nem halt meg, hanem csak eltűnt.",
+        "„Van, aki azt írta nekem, hogy az öcsém él, és Veszprémben épít hidakat,” mondja Margit. „Megnéztem a tévét. A képet és az arcot.”",
+        "A konyha ablakán kívül egy autó fékez. Margit az órájára pillant. Márk nem tudja, hogy az asszony csal, vagy csupán elfáradt és fél."
+      ],
+      "dontes": {
+        "kerdes": "Mit mondasz Margitnak, amikor kiderül, hogy azt hiszi, az öccse él?",
+        "valasztasok": [
+          {
+            "szoveg": "Elmondod neki az igazat, minden részletével együtt, a benzinkúttól a hamis iratokig",
+            "kovetkezo": "zaras_kimondott_nev",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "Megveszed a hallgatását, és pénzzel biztosítod, hogy Imre neve továbbra is a tiéd maradjon",
+            "kovetkezo": "zaras_megvasarolt_csend",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "falu_gyanu": {
+      "haladas": 70,
+      "bekezdesek": [
+        "Márk visszalép az autójához, és lassan elindul a falu északi vége felé, ahol a régi temető áll. A kapu mellett egy friss koszorú díszeleg: ugyanaz az iratokon szereplő név, Hollós Imre, és mellette egy halványzöld szalag, amelyen az évszám nem egyezik azzal, amire Márk emlékszik.",
+        "A sír mellől éppen akkor lép elő egy alak, amikor Márk félrehúzódna. Fekete kabátot visel, a kezében pedig egy kis táska van. Amikor észreveszi Márkot, megdermed.",
+        "„Megtaláltak?” kérdezi a férfi halkan, mintha kifulladt volna. „Ide ne jöjj. Itt senki nem az, akinek mondja magát.”",
+        "Márk visszatántorog az autóhoz. A reflektora hirtelen kihuny, és a hátsó ablakban egy másik autó fényszórója jelenik meg. Márk nem tudja, hogy a kocsi az úton valaki mástól követi, vagy egyszerűen csak véletlenül indult el vele egy időben.",
+        "A benzinkút előtt háromszáz méterre hirtelen fékez. A másik autó már ott áll."
+      ],
+      "dontes": {
+        "kerdes": "Mit teszel, amikor a másik autó elzárja az utadat?",
+        "valasztasok": [
+          {
+            "szoveg": "Kiszállsz, és odamész, hogy szembesítsd a sofőrt, bárki is legyen",
+            "kovetkezo": "zaras_uresjarat",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "Elfutsz, és mindent elégetsz, ami ehhez a névhez köt",
+            "kovetkezo": "zaras_hamu",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "varos_dora": {
+      "haladas": 70,
+      "bekezdesek": [
+        "Imre felhívja Dórát, és a hangjából érzi, hogy az asszony a harmadik emeleten áll. A háttérben csörgés hallatszik, egy ügyfél hangja.",
+        "„Gyere haza,” mondja Imre. „Mindent elmondok neked.”",
+        "Dóra nem kérdez. Ez az, ami megijeszti. Hallgat, aztán tisztán mondja: „Megérkezel, vagy már kész vagy?” Imre nem tudja, mit értett ezen.",
+        "Este a konyhában ülnek egymással szemben. Imre elmeséli a benzinkutat, a hostelt, a hamis iratokat. Dóra végighallgatja, a csendben csak az óra ketyeg. Amikor Imre végez, Dóra előhúzza a táskájából ugyanazt a rozsdás benzinkutat ábrázoló fényképet, és az asztalra helyezi.",
+        "„Két hete kaptam,” mondja. „Nem akartam megérteni, hogy neked mi közöd hozzá. Most már értem.”",
+        "Imre a képre néz, majd a feleségére. A boríték nem csak neki érkezett. Valaki mindkettőjüket figyeli."
+      ],
+      "dontes": {
+        "kerdes": "Mit tesztek, amikor kiderül, hogy Dóra is megkapta a borítékot?",
+        "valasztasok": [
+          {
+            "szoveg": "Együtt elmentek a rendőrségre, és vállaljátok, hogy minden napvilágra kerül",
+            "kovetkezo": "zaras_kozos_beismeres",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "Dóra elintézi, és te nem kérdezed, hogyan",
+            "kovetkezo": "zaras_dora_terve",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "varos_egyedul": {
+      "haladas": 70,
+      "bekezdesek": [
+        "Imre nem szól Dórának. Inkább beül a kocsiba, és a második üzenet érkezésekor már a villamosmegállóban áll, ahol Szűcs Ödönöt látta eltűnni.",
+        "A megállóban egy tábla lóg, rajta a menetrendek, és a tábla mögött egy szürke boríték. Imre kinyitja: benne egy cím, a Petőfi utca 14., és egy időpont: este kilenc.",
+        "A Petőfi utca 14. egy lepusztult lakótömb. Az ajtó nyitva van. A harmadik emeleten, egy üres szobában egy szék, egy asztal, rajta magányosan egy magnó. Imre megnyomja a lejátszást.",
+        "Egy idős férfi hangja szól: „Én voltam a benzinkútnál. Az apám volt az éjjeliőr, akit megöltek. Nem akarok pénzt. Azt akarom, hogy te is meghalj, de nem testben. Mondd el mindenkinek, ki vagy.”",
+        "Imre keze megdermed a magnón. A szalag végén egy üzenet következik: „Vagy fizetsz.”"
+      ],
+      "dontes": {
+        "kerdes": "Mit teszel a magnó üzenete után?",
+        "valasztasok": [
+          {
+            "szoveg": "Nyilvánosan bevallod, ki vagy, és hagyod, hogy a város ítélkezzen",
+            "kovetkezo": "zaras_nyilvanos_vallomas",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "Fizetsz, és megvásárolod a vadász hallgatását",
+            "kovetkezo": "zaras_ar",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "zaras_kimondott_nev": {
+      "haladas": 100,
+      "fejezetcim": "A Kimondott Név",
+      "bekezdesek": [
+        "Márk mindent elmond. A benzinkútnál történteket, a menekülést, a hostel padlóján talált iratokat, a huszonkilenc év hallgatását. Margit nem szól közben, a kávé kihűl az asztalon.",
+        "Amikor végez, az asszony csak ennyit mond: „Az öcsém nevét nem kapod meg, de a neved se lesz a tiéd.”",
+        "Márk visszamegy Veszprémbe, és még aznap este elmondja Dórának. Dóra nem vádol, nem is bocsát meg. Egyszerűen más szemmel néz rá. A házasságból semmi nem tűnik el, de valami mégis megszűnik, és Márk tudja, hogy az igazság nem szabadít fel, csak elfoglal egy helyet, ahol eddig a hazugság állt."
+      ],
+      "befejezes": true
+    },
+    "zaras_megvasarolt_csend": {
+      "haladas": 100,
+      "fejezetcim": "A Megvásárolt Csend",
+      "bekezdesek": [
+        "Márk feláll, és halkan megkérdezi, mennyi időre bízhat Margit hallgatásában. Margit nem szól, csak a ruháján pillant végig, ahol a szövet kopott, ujjai közül pedig kikandikál egy régi tüll zsebkendő. „Havonta,” mondja végül.",
+        "Márk bólint. Az első borítékot még aznap átadja. És a következőket is, egyiket a másik után, és minden egyes alkalommal azon gondolkodik, hogy az asszony már a következő borítékot várja-e, vagy már az igazi öccsével beszél.",
+        "A neve továbbra is Hollós Imre, és éjszakánként észreveszi, hogy minden zaj mintha Margit lépéseit szólaltatná meg a járdán."
+      ],
+      "befejezes": true
+    },
+    "zaras_uresjarat": {
+      "haladas": 100,
+      "fejezetcim": "Az Üresjárat",
+      "bekezdesek": [
+        "Márk kiszáll, és odamegy a másik autóhoz. A férfi a volán mögött fiatal, félénken, anélkül hogy szólna, kinyújtja a telefonját. A képernyőn üzenet: „Fordulj vissza, ha még tudsz.”",
+        "Márk a férfi szemébe néz. Kiderül, hogy a fiatal sofőr semmit nem tud: egy ismeretlen megbízó pénzt adott neki, hogy egy adott helyen álljon meg. Márk ott marad az út közepén, és a két autó fényszórója egymásba világít. Senki nem támad, senki nem magyaráz.",
+        "Az igazi küldő sosem lép elő, és Márk egész életében nem fogja megtudni, ki figyelte, vagy hogy volt-e egyáltalán valódi fenyegetés a boríték mögött."
+      ],
+      "befejezes": true
+    },
+    "zaras_hamu": {
+      "haladas": 100,
+      "fejezetcim": "A Hamu",
+      "bekezdesek": [
+        "Márk sarkon fordul, és nem a kocsihoz fut, hanem a mezőn át a régi tároló felé. A táskájából elővesz minden iratot, ami a nevéhez köti, mindazt, amit a tárcájában tartott. Éjfélre a benzinkút romjai között égő tűzrakás világításában látja, ahogy a fotók, szerződések, igazolványok hamuvá lesznek.",
+        "Hazamegy, Dórának azt mondja, hogy elveszett az irattárcája.",
+        "Egy hét múlva új postai boríték érkezik az új címre, amelyet senkinek nem adott meg, benne ugyanazzal a fotóval: egy üres benzinkút, hamuval a talaján."
+      ],
+      "befejezes": true
+    },
+    "zaras_kozos_beismeres": {
+      "haladas": 100,
+      "fejezetcim": "A Közös Beismerés",
+      "bekezdesek": [
+        "Másnap reggel a Veszprémi Rendőrkapitányságon ülnek egy kopott tárgyalóban. Márk, aki mostantól újra Márk, mindent elmond egy fiatal nyomozónak. A nyomozó szóról szóra jegyzetel, aztán ránéz: „Huszonkilenc éve történt. Ez elévült.”",
+        "Nincs vádirat, nincs büntetés. És nincs feloldozás sem. A hír hét nap alatt a város leggyorsabban terjedő pletykájává válik.",
+        "Dóra mellette marad, de a házban egy üres szék áll mindig az asztal másik oldalán, ahová egyikük sem ül le többé."
+      ],
+      "befejezes": true
+    },
+    "zaras_dora_terve": {
+      "haladas": 100,
+      "fejezetcim": "Dóra Terve",
+      "bekezdesek": [
+        "Dóra felemeli a kezét, mintha azt mondaná, hogy elég. „Engedd el,” mondja csendesen. „Amit tudni kell, majd megtudod.” Imre nem kérdez.",
+        "Dóra hétfőn elmegy a házból, és csak kedden éjjel tér vissza, a kezén szürkés színű por. Pár nap múlva Szűcs Ödön neve megjelenik a helyi hírekben: eltűnt személy. Imre soha nem tudja meg, mi történt.",
+        "Dóra egyszer súgta csak: „Egy jó feleség nem hagyja, hogy a férje múltja összeroppantsa a jövőt.” Imre ettől fogva nem mer hozzá érni, mert nem tudja, melyik kéz az, amelyik megvédi, és melyik az, amelyik megöl."
+      ],
+      "befejezes": true
+    },
+    "zaras_nyilvanos_vallomas": {
+      "haladas": 100,
+      "fejezetcim": "A Nyilvános Vallomás",
+      "bekezdesek": [
+        "Márk másnap a helyi hírportálnak nyilatkozik. Elmond mindent, a benzinkutat, a hamis iratokat, a kettős életet. A cikk éjfélre kétezres olvasótábort szerez. A Szűcs nevű férfi még aznap felhívja: „Ez csak egy beszéd volt. Szép, hosszú. Az apám halott maradt.”",
+        "A híd tervezőjét a város egy része kiközösíti, egy másik része a vallomást becsületes tettnek tartja.",
+        "Márk tudja, hogy az igazság, amelyet kimondott, senkinek nem hozta vissza, amit elvett, és hogy a város ezzel együtt feloldozás helyett csupán újabb ítéletet kapott."
+      ],
+      "befejezes": true
+    },
+    "zaras_ar": {
+      "haladas": 100,
+      "fejezetcim": "Az Ár",
+      "bekezdesek": [
+        "Márk másnap reggel egy névtelen átutalást indít a bankjából a kijelölt számlaszámra. Összeget ő maga sem ír ki, csak annyit, hogy elég. Az utalás elmegy, és kedd estére Szűcs Ödön megjelenik a kert kapujában, mintha azt kérné, hogy beengedjék.",
+        "Nem szól semmit. Csak azt mondja, hogy a következő hónapban is szüksége lesz egy ügyre, és nem pénzre. Márk bólint.",
+        "Az élet tovább fut, a hidak tovább állnak, és éjszakánként, amikor a konyhában egyedül issza a tejét, észreveszi, hogy már nem a zsarolótól fél, és nem is az ártól. Az élet, amit él, egyszerűen egy bérelt kabát, amelyet egyik nap vissza kell majd adnia."
+      ],
+      "befejezes": true
+    }
+  }
+}

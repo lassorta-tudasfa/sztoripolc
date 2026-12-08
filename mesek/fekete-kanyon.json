@@ -1,0 +1,298 @@
+{
+  "azonosito": "fekete-kanyon",
+  "cim": "Fekete Kanyon",
+  "kategoria": "kaland",
+  "kezdopont": "opening",
+  "befejezesek": [
+    "atadas_harc_megvedik",
+    "atadas_harc_hagyja",
+    "atadas_barlang_megvedik",
+    "atadas_barlang_hagyja",
+    "bizalom_harc_megvedik",
+    "bizalom_harc_hagyja",
+    "bizalom_barlang_megvedik",
+    "bizalom_barlang_hagyja"
+  ],
+  "szakaszok": {
+    "opening": {
+      "haladas": 15,
+      "bekezdesek": [
+        "A Fekete-kanyon pereme felől Léna a rádió recsegésén keresztül hallja meg a hírt: a felső gát repedése kitágult, és alig négy órájuk maradt, mielőtt a kiszabaduló víztömeg elárasztja a szurdokot.",
+        "Lenéz a mélybe, ahol a sziklafalak között még békésen csobog a patak, mintha nem is tudná, hogy pár óra múlva ez a kanyon egy robbanó víztömeg medre lesz.",
+        "A nyomok, amiket két napja követ, egy keskeny hasadékhoz vezetnek, ahol végre megtalálja azt, akit keres: egy sebzett, kimerült férfit, aki egy sziklatömb mögé húzódva próbálja elállítani a vérzést a karján.",
+        "A férfi a szikla hideg falának dönti a fejét. Sötét vér szivárog a zubbonyán át, de amikor meglátja Lénát, a tekintetében nincs félelem – csak a végső kimerültség.",
+        "„Zalán...” – zihálja. „Tudom, miért vagy itt. De ha meg akarod érteni, mi folyik itt, hallgass meg, mielőtt döntesz.”",
+        "Léna tudja a tényeket: Zalán egykori különleges egységének tisztje, akit dezertálással és egy felettes meggyilkolásával gyanúsítanak, és akire a parancsnoka, Keszler, élő vérdíjat tűzött ki.",
+        "„Nem én öltem meg az ezredest,” folytatja Zalán. „Keszler tette, és most engem akar hibásnak mutatni, mert láttam, amit nem kellett volna.” Mögöttük, a kanyon másik végén, fények villannak fel a szürkületben.",
+        "A rádión Léna fülébe cseng Keszler hangja, aki megerősíti: élő akarja Zalánt, és a vérdíj dupálájára emelkedik, ha napnyugta előtt a kezükbe kerül. A víz mély morgása már most felerősödött a kanyon alján – a szurdok lassan csapdává válik."
+      ],
+      "dontes": {
+        "felirat": "Válassz! · Az átadás kérdése",
+        "kerdes": "Mit teszel, amikor Keszler megerősíti a vérdíjat Zalánért, ő pedig könyörög, hogy előbb hallgasd meg az igazságot?",
+        "valasztasok": [
+          {
+            "szoveg": "Lefegyverzed, és felkészülsz, hogy átadd Keszler embereinek",
+            "kovetkezo": "atadas_elokeszul",
+            "cimke": "bizalom"
+          },
+          {
+            "szoveg": "Hiszel neki, és inkább együtt próbáltok kijutni a kanyonból",
+            "kovetkezo": "bizalom_egyutt",
+            "cimke": "gyanakvas"
+          }
+        ]
+      }
+    },
+    "atadas_elokeszul": {
+      "haladas": 40,
+      "bekezdesek": [
+        "Léna kicsavarja Zalán kezéből a kést, amit a férfi eddig rejtve tartott, és gyors mozdulattal hátrakötözi a csuklóját egy nejlonszíjjal. „A megbízásom az, hogy élve vigyelek vissza,” mondja. „Nem több, nem kevesebb.”",
+        "Zalán nem küzd ellene, csak a szemébe néz. „Ha most átadsz, sosem fogod megtudni, mi van ebben,” mondja, és a fejével a csizmája béléseibe rejtett, vékony adathordozó felé biccent. „Ez bizonyítja, hogy Keszler parancsot adott az ezredes megölésére.”",
+        "Léna egy pillanatra megáll, de aztán folytatja az útját lefelé a szurdokban, a hangja kemény: „Ez nem rám tartozik. Vigyázz a lábadra, a kő csúszik.” A rádión Keszler türelmetlen hangja jelzi, hogy csapata már a kanyon alsó bejáratánál várja őket.",
+        "A víz most már állandó, dübörgő morajlássá erősödött a sziklafalak között – a gát repedése gyorsabban tágul, mint ahogy Léna számította. Odalent az út elágazik: az egyik lehetőség a szűk szurdok, amit Keszler emberei már lezártak és csapdákkal rakták teli; a másik a mélyben húzódó barlangrendszer, amit a lezúduló áradat perceken belül teljesen elönt.",
+        "„Melyik utat választod?” kérdezi Zalán halkan, ahogy a sziklafalnak dőlve megállnak az elágazásnál. „Én csak a foglyod vagyok, de egy dolgot tudj: mindkét út egyenesen a halálba vezet, még mielőtt Keszler egyáltalán a közelünkbe érne.”"
+      ],
+      "dontes": {
+        "felirat": "Válassz! · A menekülő útvonal",
+        "kerdes": "Melyik úton indulsz lefelé Zalánnal, hogy időben kijuss a kanyonból Keszler emberei elől?",
+        "valasztasok": [
+          {
+            "szoveg": "A csapdákkal teli szurdokon át, szembenézve Keszler embereivel",
+            "kovetkezo": "atadas_harc",
+            "cimke": "batorsag"
+          },
+          {
+            "szoveg": "A vízelárasztó barlangrendszeren keresztül",
+            "kovetkezo": "atadas_barlang",
+            "cimke": "ovatossag"
+          }
+        ]
+      }
+    },
+    "bizalom_egyutt": {
+      "haladas": 40,
+      "bekezdesek": [
+        "Léna leereszti a fegyverét, és a saját kötszeréért nyúl, hogy ellássa Zalán sebét. „Ha hazudsz,” mondja, miközben szorosra húzza a kötést, „ez lesz az utolsó hiba, amit elkövetek.”",
+        "Zalán előhúzza csizmájából a rejtett adathordozót, és Léna kezébe adja. „Ezen van minden: a parancs, amit Keszler adott, a hangfelvétel, amin bevallja az ezredes halálát. Ha ezt eljuttatjuk valakihez, aki hisz nekünk, vége a vérdíjnak.”",
+        "A rádión ekkor szólal meg Keszler hangja, immár Lénának szólva: „Hallottuk, hogy nem adtad meg a pozíciódat. Ez azt jelenti, hogy most te is célpont vagy.” Léna kikapcsolja a készüléket. A keze teljesen mozdulatlan.",
+        "A kanyon mélyéből feláradó morajlás jelzi, hogy a gát egyre jobban enged, és a kettejük előtt elágazó ösvény egyik ága a csapdákkal teli szurdokba, a másik a lentebbi, vízzel fenyegetett barlangrendszerbe vezet.",
+        "„Bízom benned,” mondja Zalán, ahogy megállnak az elágazásnál. „Te ismered jobban ezt a terepet, te döntesz, melyik úton van esélyünk a túlélésre.”"
+      ],
+      "dontes": {
+        "felirat": "Válassz! · A menekülő útvonal",
+        "kerdes": "Melyik úton indulsz el Zalánnal, immár szövetségesként, hogy kijussatok a kanyonból?",
+        "valasztasok": [
+          {
+            "szoveg": "A csapdákkal teli szurdokon át",
+            "kovetkezo": "bizalom_harc",
+            "cimke": "batorsag"
+          },
+          {
+            "szoveg": "A vízelárasztó barlangrendszeren keresztül",
+            "kovetkezo": "bizalom_barlang",
+            "cimke": "ovatossag"
+          }
+        ]
+      }
+    },
+    "atadas_harc": {
+      "haladas": 70,
+      "bekezdesek": [
+        "A szurdok szűk bejáratánál Léna azonnal észreveszi az első csapdát: egy vékony huzal, alig látható a kövek között, egy becsapódó sziklatömbhöz vezet. Óvatosan átlépik a drótot. Zalán keze még hátra van kötve, de Léna biztos kézzel támogatja a meredek lejtőn lefelé.",
+        "Keszler három embere elébük kerül egy keskeny résznél, és tűzharc robban ki a sziklák között. Léna két lövéssel harcképtelenné teszi az egyiket, de egy felpattanó lövedék megkarcolja a karját. Zalán még hátrakötözött kézzel is nekiront a másik támadónak, teljes testsúlyával a sziklafalnak préseli, amíg az ki nem ejti a fegyverét.",
+        "Amikor a füst eloszlik, egyedül Keszler van még életben a leomlott sziklák alatt, törött lábbal a porban fekve, a fegyvere pedig elérhetetlen távolságba sodródott tőle. Zalán fölé lép, és az arcán olyan jeges gyűlölet jelenik meg, amilyet Léna még nem látott nála.",
+        "„Ő rendelte el az ezredes halálát, és rám kente a bűnt,” mondja Zalán csendesen, a tehetetlen parancsnok fölé hajolva. „Most a kezünkben van. Megölhetem itt, senki nem tudná meg, vagy magunkkal vihetjük, hogy bíróság elé álljon.”",
+        "A víz zúgása most már a szurdok falait is megremegteti, és Lénának alig néhány másodperce maradt dönteni a tehetetlen parancsnok sorsáról, mielőtt az árhullám mindhármukat elérné."
+      ],
+      "dontes": {
+        "felirat": "Válassz! · A sebzett parancsnok",
+        "kerdes": "Mit teszel, amikor Keszler a kegyelmetekre szorul, és Zalán megkérdezi, hogy végezzen-e vele?",
+        "valasztasok": [
+          {
+            "szoveg": "Megakadályozod, és ragaszkodsz hozzá, hogy élve vigyétek ki",
+            "kovetkezo": "atadas_harc_megvedik",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "Hagyod, hogy Zalán döntsön a sorsáról",
+            "kovetkezo": "atadas_harc_hagyja",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "atadas_barlang": {
+      "haladas": 70,
+      "bekezdesek": [
+        "A barlangrendszer bejáratánál már bokáig ér a víz, és Léna tudja, hogy minden percben nő a szint. Zalán kötött kézzel araszol előtte a nedves kőfalak között, miközben a mélyből egyre erősebb zuhatag hangja hallatszik.",
+        "Egy omlás elzárja az eredeti útvonalat, és kényszerűségből egy szűk, alacsony járatba kényszerülnek, ahol a víz már derékig ér. Keszler és két embere, akik a felső bejáraton követték őket, ugyanebbe a csapdába futnak bele, és a betörő víz hirtelen mindannyiukat egy tágasabb terembe sodorja.",
+        "Amikor a víz sodrása kissé lecsillapodik, már csak Keszler látszik a felszínen, ahogy egy kiálló sziklatömbbe kapaszkodik a törött lábával. Zalán összekötözött kézzel odagázol hozzá a hideg árban, és egyenesen a szemébe néz.",
+        "„Ha itt hagyjuk, nem éli túl az árasztást,” mondja Zalán. „Ha magunkkal visszük, minden perc veszteség, és minket is lehúz a mélybe az áradat. Te mit választanál?”",
+        "A víz szintje ismét emelkedni kezd a lábuk körül, és Lénának azonnal döntenie kell, mi legyen a tehetetlen, csapdába esett parancsnokkal."
+      ],
+      "dontes": {
+        "felirat": "Válassz! · A sebzett parancsnok",
+        "kerdes": "Mit teszel, amikor a csapdába esett, sérült Keszler sorsa a kezetekben van, és az ár emelkedik körülöttetek?",
+        "valasztasok": [
+          {
+            "szoveg": "Magatokkal viszitek, és megvéditek az út hátralévő részén",
+            "kovetkezo": "atadas_barlang_megvedik",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "Hagyjátok, hogy Zalán eldöntse, veletek jön-e egyáltalán",
+            "kovetkezo": "atadas_barlang_hagyja",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "bizalom_harc": {
+      "haladas": 70,
+      "bekezdesek": [
+        "A szurdok bejáratánál Léna és Zalán immár szövetségesként mozognak együtt. A férfi keze szabad, egymást biztosítva kerülik ki az első csapdát, miközben kézjelekkel figyelmeztetik a másikat minden veszélyes pontra.",
+        "Keszler emberei egy szűk kanyarban csapnak le rájuk, a védekezésük viszont teljesen összehangolt. Léna fedezi Zalánt, amíg a férfi egy kőomlást zúdít a támadók fölé, mire a fegyveresek fejvesztve szétrebbennek.",
+        "A por leülepedése után egyedül Keszler marad előttük, beszorult lábbal a lezúdult kövek alatt, fegyvere pedig messze elrepült tőle.",
+        "„Ő tette ezt velem,” mondja Zalán Lénának, a tekintetét le nem véve a sebzett parancsnokról. „Mondd meg te, mit kezdjünk vele, mert én most képes lennék rá, hogy ne jusson ki innen élve.”",
+        "A víz már a szurdok alsó részét nyaldossa, és Lénának választania kell, hogyan avatkozzon közbe, mielőtt Zalán dönt helyette."
+      ],
+      "dontes": {
+        "felirat": "Válassz! · A sebzett parancsnok",
+        "kerdes": "Mit teszel, amikor Zalán bosszúra készül a sebzett Keszlerrel, és rajtad áll, közbeszólsz-e?",
+        "valasztasok": [
+          {
+            "szoveg": "Megállítod, és ragaszkodsz hozzá, hogy élve vigyétek ki",
+            "kovetkezo": "bizalom_harc_megvedik",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "Hagyod, hogy Zalán döntsön a sorsáról",
+            "kovetkezo": "bizalom_harc_hagyja",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "bizalom_barlang": {
+      "haladas": 70,
+      "bekezdesek": [
+        "A barlangban a víz már a térdükig ér, amikor Zalán szabad kézzel Léna után nyúl, hogy átsegítse egy csúszós kőlépcsőn. Az együttműködésük mostanra teljesen ösztönössé vált, mintha évek óta ismernék egymás mozdulatait.",
+        "Egy hirtelen áradat mindkettejüket egy tágabb terembe sodorja, ahol Keszler és egyik embere már ott van, a vízbe zuhanva a felső járatból. Zalán gyorsan a sebzett parancsnok mellett találja magát, aki egy kiálló kövön próbál megkapaszkodni.",
+        "„Könnyű lenne itt hagyni,” mondja Zalán, amikor Léna odaér hozzájuk, a hangjában nem gyűlölet, csak kimerültség. „De nem tudom, képes lennék-e élni azzal, ha megtenném. Te mit gondolsz?”",
+        "Léna a szemébe néz, és érzi, hogy ez a döntés most kettejük közös sorsát is meghatározza, nem csak Keszlerét – mert attól függ, milyen emberek lesznek, ha végre kijutnak innen.",
+        "A víz ismét emelkedni kezd, és nincs több idő a tétovázásra."
+      ],
+      "dontes": {
+        "felirat": "Válassz! · A sebzett parancsnok",
+        "kerdes": "Mit teszel, amikor a sebzett Keszler sorsa rajtatok áll, és Zalán a döntésedre vár?",
+        "valasztasok": [
+          {
+            "szoveg": "Ragaszkodsz hozzá, hogy magatokkal vigyétek és megvéditek",
+            "kovetkezo": "bizalom_barlang_megvedik",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "Hagyod, hogy Zalán döntsön, és nem szólsz közbe",
+            "kovetkezo": "bizalom_barlang_hagyja",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "atadas_harc_megvedik": {
+      "haladas": 100,
+      "fejezetcim": "Az Ítélet Helyett",
+      "bekezdesek": [
+        "Léna lefogja Zalán karját, mielőtt az lecsapna. „Élve kell kivinnünk,” mondja. „Nem azért, hogy megkíméljük, hanem hogy a bíróság előtt bizonyítsa, amit elmondtál.” Zalán egy hosszú pillanatig küzd önmagával, majd hátrébb lép.",
+        "Együtt, Keszlert féloldalasan támogatva, kiérnek a szurdok alsó torkolatához, pár perccel azelőtt, hogy az árhullám végigszáguldana a hasadékon, és mindent elsöpörne, amit maguk után hagytak.",
+        "A kanyon kijáratánál várakozó hatósági egység, akiket Léna még a kijutás előtt hívott rádión, átveszi a magatehetetlen Keszlert. A parancsnok még próbál mentegetőzni, de a Zalán csizmájából előkerült adathordozó megcáfolhatatlan bizonyíték marad ellene.",
+        "Hetekkel később a tárgyaláson Zalán nevét tisztázzák, és törlik a körözési listáról. Léna, aki eredetileg a vérdíj miatt indult a hajszára, úgy dönt, hogy nem veszi fel a felajánlott pénzt, inkább megvárja a férfi szabadulását, hogy elmondja neki az okát.",
+        "A Fekete kanyon fölött újra csendes a víz, és Léna arra gondol, hogy a legnehezebb döntések néha nem azt kérdezik, kinek higgyük, hanem azt, kik akarunk maradni, amikor végre választhatnánk."
+      ],
+      "befejezes": true
+    },
+    "atadas_harc_hagyja": {
+      "haladas": 100,
+      "fejezetcim": "A Szurdok Igazsága",
+      "bekezdesek": [
+        "Léna egy pillanatra elfordul, és ez elég Zalánnak, hogy végezzen a sebesült Keszlerrel, mielőtt az árhullám elérné őket. Amikor visszanéz, a parancsnok már mozdulatlanul fekszik a kövek között, és Zalán arca kifejezéstelen.",
+        "„Megérte,” mondja Zalán, amikor kiérnek a szurdok torkolatához, de a hangjában nincs megkönnyebbülés, csak fáradtság. Léna nem válaszol, csak lépdel előre a köveken, miközben próbál nem belegondolni abba, mit jelentett a döntésük, vagy éppen a döntés elmulasztása kettőjük számára.",
+        "A víz pár perccel később elönti a hasadékot, és magával mossa azt, ami Keszlerből maradt, így soha senki nem fogja megtudni biztosan, mi történt odafent, csak Léna és Zalán, akik ettől a naptól kezdve egy közös titkot hordoznak.",
+        "Zalán nevét tisztázzák a megmaradt bizonyítékok alapján, de a visszakapott szabadsága egészen más súlyú, mint amire számított. Léna pontosan tudja az igazságot, és ez mindörökre összeköti őket, még ha nem is feltétlenül jó értelemben."
+      ],
+      "befejezes": true
+    },
+    "atadas_barlang_megvedik": {
+      "haladas": 100,
+      "fejezetcim": "A Víz Alatti Fogadalom",
+      "bekezdesek": [
+        "Léna és Zalán közösen emelik ki Keszlert a sodrásból, és bár a parancsnok minden lépésnél akadályozza őket törött lábával, kiviszik a barlang szűk száján, pár pillanattal azelőtt, hogy a víz végleg elzárná az utat.",
+        "A sziklák közül kiérve azonnal a felszíni mentőegységbe botlanak, akiket Léna a peremre bukkanva azonnal riasztott. Keszlert gyorsan ellátják, miközben a volt parancsnok némán, megtörten hallgatja, ahogy Zalán higgadtan elmondja az igazságot az odaérkező tiszteknek.",
+        "Az adathordozó vízálló tokban vészelte át az áradatot, és már néhány nap múlva elegendő bizonyítékot szolgáltat ahhoz, hogy Keszlert letartóztassák, Zalán nevét pedig végleg tisztázzák.",
+        "Léna, aki eredetileg a kitűzött vérdíjért indult a kanyonba, már nem gondol a pénzre. A férfi, aki pár órája még csak egy feladat volt a számára, mostanra az egyetlen emberré vált, akiben feltétel nélkül megbízhat.",
+        "A Fekete kanyon vize lassan leapad, és a két, egymás mellett álló alak a parton arra gondol, hogy a legnagyobb veszély néha pontosan azt az embert hozza eléjük, akire a legjobban szükségük van."
+      ],
+      "befejezes": true
+    },
+    "atadas_barlang_hagyja": {
+      "haladas": 100,
+      "fejezetcim": "A Sodrás Döntése",
+      "bekezdesek": [
+        "Léna nem avatkozik közbe, amikor Zalán elengedi Keszler karját a sodrásban, és a parancsnok lassan elmerül a vízben, a kiáltása belefullad a zuhatag zajába. Zalán nem néz vissza, csak tovább húzza magát a kijárat felé.",
+        "Amikor kiérnek a napvilágra, Zalán hosszan hallgat, majd csak annyit mond: „Nem tudtam volna kihozni, és te is tudod ezt.” Léna nem vitatja, de valami megváltozik köztük abban a pillanatban, amit nem lehet egyszerűen szavakba önteni.",
+        "A hivatalos jelentésben Keszler neve az áradás áldozatai közé kerül, a hatóságok közül pedig senki sem kérdőjelezi meg Léna beszámolóját, pedig ő pontosan tudja, mi maradt ki a vallomásból.",
+        "A megmaradt bizonyítékok alapján Zalán nevét végleg tisztázzák a vádak alól. Szabad emberként távozhat, de Léna később is gyakran látja a szemében azt a rideg eltökéltséget, ami odalent villant meg, és maga sem tudja, hogy ez megnyugtatja vagy inkább nyugtalanítja.",
+        "A víz idővel lecsendesedik a Fekete kanyon mélyén, de Léna tudja, hogy a barlangban történteket az áradat sem mosta el kettejük közül, bármilyen messzire sodorja is őket az élet."
+      ],
+      "befejezes": true
+    },
+    "bizalom_harc_megvedik": {
+      "haladas": 100,
+      "fejezetcim": "A Közös Döntés",
+      "bekezdesek": [
+        "Léna Zalán elé lép, és a kezét a férfi karjára teszi. „Ha most megölöd, ugyanaz leszel, mint ő,” mondja csendesen. Zalán hosszan néz rá, majd lassan leereszti a kezét, és hátrébb lép a sebzett Keszlertől.",
+        "Együtt támogatják ki a magatehetetlen tisztet a szurdokból, alig pár perccel a rohanó árhullám érkezése előtt. A kanyon pereme felett már feltűnnek a felszíni mentőegység fényszórói, akiket Léna még az összecsapás előtt riasztott.",
+        "Keszlert letartóztatják, és a bizonyítékok, amiket Zalán az út során megőrzött, elég erősek ahhoz, hogy a parancsnokot az ezredes meggyilkolásáért is elítéljék, nem csak a vérdíj jogtalan kitűzéséért.",
+        "Léna eredetileg a fejpénz miatt vállalta a küldetést, de most úgy érzi, a valódi jutalom egészen más. Zalán, aki kezdetben csupán egy koordináta volt a térképén, mostanra olyan társsá vált, akivel gondolkodás nélkül továbbindulna, bárhová vigyen is a következő út.",
+        "A Fekete kanyon mélyén lassan elül a víz zúgása. A parton álló két ember már biztosan tudja, hogy a legnehezebb pillanatban hozott döntésük nemcsak az életüket mentette meg, hanem azt is megmutatta, milyen emberek akarnak maradni."
+      ],
+      "befejezes": true
+    },
+    "bizalom_harc_hagyja": {
+      "haladas": 100,
+      "fejezetcim": "A Hallgatás Ára",
+      "bekezdesek": [
+        "Léna nem szól, amikor Zalán a sebzett Keszler fölé hajol, és néhány másodperccel később csend lesz. Amikor felegyenesedik, a tekintete furcsán üres, és Léna úgy dönt, nem kérdez semmit.",
+        "Alig pár pillanattal az árhullám betörése előtt érnek ki a szurdokból. A hivatalos jelentés szerint Keszler az áradásban veszett oda, és a hatóságok közül senki sem vitatja a történetet, hiszen kettejükön kívül nincs más túlélő.",
+        "A mentett bizonyítékok alapján Zalán nevét törlik a körözési listáról, így szabadon távozhat. Léna azonban pontosan látja, hogy valami végleg összetört a férfiban abban a percben, amikor meghozta a döntést, amiről azóta sem beszélnek.",
+        "Együtt indulnak tovább, mert a közös titok furcsa kapocsként tartja össze őket. Léna mégis gyakran kapja magát azon, hogy a férfit figyeli: milyen dermesztően könnyen tudott ítéletet mondani ott lenn, és vajon mit jelent ez kettejük közös jövőjére nézve.",
+        "A víz lecsendesedik a Fekete kanyon mélyén, de a csend, amit magukkal hoztak a sziklák közül, Léna szerint sokkal hosszabb ideig kíséri majd őket, mint bármilyen pusztító áradat."
+      ],
+      "befejezes": true
+    },
+    "bizalom_barlang_megvedik": {
+      "haladas": 100,
+      "fejezetcim": "A Kéz, Amely Nem Enged",
+      "bekezdesek": [
+        "Léna és Zalán közösen húzzák ki Keszlert a sodrásból, és bár a parancsnok minden lépésnél próbálja lassítani őket, kiviszik a barlang szűk száján, mielőtt a víz véglegesen elzárná a kijáratot.",
+        "A felszínen, ahol Léna korábbi vészjelzésére már készenlétben vár a mentőegység, Keszlert azonnal ellátják. Zalán immár szabad emberként, emelt fővel adja át a megőrzött adathordozót az odaérkező hatósági tiszteknek.",
+        "A parancsnokot letartóztatják, és hetekkel később, a tárgyaláson, Zalán nevét véglegesen törlik a körözési listáról, miközben Keszler szerepe az ezredes halálában is napvilágra kerül.",
+        "Léna, aki a fejpénz reményében indult útnak, most úgy érzi, a pénznél mérhetetlenül fontosabbá vált számára a férfi jelenléte. Amikor a bíróság lépcsőjén eljön a búcsú ideje, Zalán meg sem kérdezi, hogy elválnak-e, csupán arra kíváncsi, hová mennek most együtt.",
+        "A Fekete kanyon vize lassan leapad a partok között. Mindketten tudják, hogy a legnehezebb pillanatban hozott közös döntésük, miszerint nem engedik el egymás kezét, és az ellenségüket sem lökik a halálba, elpusztíthatatlan alapot adott a közös jövőjüknek."
+      ],
+      "befejezes": true
+    },
+    "bizalom_barlang_hagyja": {
+      "haladas": 100,
+      "fejezetcim": "Az Árral Szemben",
+      "bekezdesek": [
+        "Léna egyetlen szóval sem avatkozik közbe, amikor Zalán szorítása meglazul Keszler karján. A parancsnok teste pillanatok alatt elmerül a mélyben, még mielőtt bármelyikük utánanyúlhatna. Amikor tekintetük ismét összevillan a sötétben, mindketten pontosan tudják, mi történt, de a szót egyikük sem meri kiejteni.",
+        "Kiérnek a barlangból, pár pillanattal azelőtt, hogy a víz teljesen elzárná a járatot, és a hivatalos jelentésben Keszler az árasztás áldozatai közé kerül, amit senki nem kérdőjelez meg.",
+        "Zalán nevét a megőrzött bizonyítékok alapján törlik a listáról, és szabadon távozhat Lénával, de a kettejük közötti bizalom most egy olyan hallgatáson alapul, amit soha nem beszélnek ki egymás között.",
+        "Léna később is gyakran kapja magát azon a gondolaton, hogy Zalán, sőt a lelke mélyén ő maga is, milyen kísértetiesen könnyen békélt meg a barlangban történtekkel. Ez az emlék pedig sokkal jobban nyugtalanítja, mint bármilyen fejvadász, aki valaha a nyomukba eredhet.",
+        "A Fekete kanyon vize végül teljesen lecsendesedik. Kettejük közös élete innentől egy olyan kimondatlan csendre épül, amit Léna szerint soha nem lehet maguk mögött hagyni, bármilyen távolra sodorja is őket a sors."
+      ],
+      "befejezes": true
+    }
+  }
+}

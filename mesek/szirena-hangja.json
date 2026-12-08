@@ -1,0 +1,295 @@
+{
+  "azonosito": "szirena-hangja",
+  "cim": "A Sziréna Hangja",
+  "kategoria": "hetkoznapi-szuperhosok",
+  "kezdopont": "opening",
+  "befejezesek": [
+    "rejtett_rekesz",
+    "gyalog_a_hoban",
+    "radio_csend",
+    "bizol_a_protokollban",
+    "meghallgatod",
+    "csak_a_tuleles",
+    "bezarkozol",
+    "kiszallsz_elterelni"
+  ],
+  "szakaszok": {
+    "opening": {
+      "haladas": 15,
+      "bekezdesek": [
+        "A hóvihar másfél órája zárta el az utat. Villa mentőápoló a rohamkocsi vezetőfülkéjéből nézi, ahogy a hó szinte vízszintesen hull a szélvédőre. Tudja, hogy senki nem jön segíteni, amíg a vihar el nem vonul.",
+        "A beteg a hordágyon fekszik: egy negyvenes férfi, lőtt sebbel az oldalán, akit egy magányos turista talált az út szélén. A férfi papírjai hiányoznak, de az arcát Villa ismeri a híradóból, egy nemzetközi körözési listáról.",
+        "Két órájuk van. Ennyi ideig bírja a vérnyomása, ha nem avatkoznak be időben. 2 óra alatt a hó annyira ellepi majd az utat, hogy akkor sem jönne segítség, ha tudna.",
+        "A férfi felnyög, és résnyire nyitja a szemét. \"Ne hívj senkit,\" mondja rekedten. \"Kérlek. Ha most lokalizálnak, mindkettőnket megölnek.\"",
+        "Villa a táskájáért nyúl, hogy ellássa a sebet, amikor megakad a keze egy tárgyon a férfi kabátja alatt: egy pisztoly, még meleg a csőtorkolata.",
+        "A rádió recseg a fülkében, de csak statikus zajt ad, a vihar elnyomja a jelet. Odakint, valahol a fehérségben, fényszórók villannak fel, majd eltűnnek. Lehet, hogy semmi. Lehet, hogy pontosan az, amitől a férfi fél.",
+        "A férfi magabiztosan néz bele Villa szemébe. Nem könyörög. Csak vár. De tudja, hogy ez a döntés az ápolónőé, nem az övé."
+      ],
+      "dontes": {
+        "felirat": "Válassz! · Fegyver a kézben",
+        "kerdes": "Mit teszel, amikor rájössz, hogy a férfi táskájában egy nemrég elsült fegyver lapul?",
+        "valasztasok": [
+          {
+            "szoveg": "Alaposan kikérdezed, mielőtt bármihez is hozzákezdenél",
+            "kovetkezo": "lefogod_es_kikerdezed",
+            "cimke": "gyanakvas"
+          },
+          {
+            "szoveg": "Kérdések nélkül ellátod a sebét, és bízol az ösztöneidben",
+            "kovetkezo": "ellatod_a_sebet",
+            "cimke": "bizalom"
+          }
+        ]
+      }
+    },
+    "lefogod_es_kikerdezed": {
+      "haladas": 45,
+      "bekezdesek": [
+        "Villa nem nyúl a sebhez. \"Mondd el, mi folyik itt, mielőtt egy ujjal is hozzáérek a sebedhez,\" mondja, és a hangja nem enged alkut.",
+        "A férfi egy hosszú pillanatig méregeti Villát, majd bólint, és a plafonra néz. \"Tasnádi Gábor vagyok. Rendőr voltam, amíg rá nem jöttem, hogy a saját egységem csempészetet fedez a határátkelőn. Volt egy pendrive-om a bizonyítékokkal. Most azok után vagyok, akik el akarják venni tőlem, mielőtt eljuttatom valakihez, aki hisz nekem.\"",
+        "\"Miért higgyek neked?\" kérdezi Villa, és kihúzza a pisztolyt a férfi kabátja alól, távolabb teszi tőle, a saját oldalára.",
+        "\"Nem kell hinned. De ha nem teszel semmit, ők megtalálnak, és akkor mindkettőnket megölnek, nem csak engem.\" A rádió recseg a fülkében, majd elhallgat, mintha valaki épp most próbálna áthallgatni a csatornát.",
+        "Villának döntenie kell: higgyen a férfi szavának, és próbálja elrejteni, amit talál, vagy jelentse a hatóságoknak, hogy egy fegyveres, körözött férfi van a mentőautóban, és hagyja, hogy a protokoll vegye át az irányítást."
+      ],
+      "dontes": {
+        "felirat": "Válassz! · A vallomás",
+        "kerdes": "Mit teszel, amikor Tasnádi bevallja, hogy körözött, és egy bizonyíték miatt üldözik?",
+        "valasztasok": [
+          {
+            "szoveg": "Hiszel neki, és próbálod elrejteni, amit találtál nála",
+            "kovetkezo": "elrejted",
+            "cimke": "bizalom"
+          },
+          {
+            "szoveg": "Jelented a hatóságoknak, hogy fegyveres szökött van a kocsiban",
+            "kovetkezo": "jelented",
+            "cimke": "gyanakvas"
+          }
+        ]
+      }
+    },
+    "ellatod_a_sebet": {
+      "haladas": 45,
+      "bekezdesek": [
+        "Villa nem kérdez semmit. A kezébe veszi a kötszert, és dolgozni kezd a sebén, úgy, ahogyan bárki mással tenné, aki hozzá kerül.",
+        "Munka közben a szeme sarkából észreveszi, hogy fényszórók jelennek meg a hóviharban, lassan közelednek az úton. A férfi megfeszül a hordágyon. \"Ha ez ők,\" mondja elhaló hangon, \"nem szabad, hogy megtaláljanak.\"",
+        "\"Kik ők?\" kérdezi Villa, de a válasz helyett csak annyit kap, hogy a férfi a szemét lehunyja, mintha a válasz túl nehéz lenne kimondani egy ilyen pillanatban.",
+        "A fényszórók egyre közelebb jutnak, a hó szűri a fényüket foltokká. Villának pillanatok alatt kell döntenie, mielőtt a kocsi odaér hozzájuk.",
+        "Vagy kikapcsolja a mentő fényeit, és csendben kivárja, hogy a kocsi elhaladjon, vagy próbál jelezni neki, hátha az tényleg segítség, amire szükségük van."
+      ],
+      "dontes": {
+        "felirat": "Válassz! · A fényszórók",
+        "kerdes": "Mit teszel, amikor fényszórók jelennek meg a hóviharban, és a férfi rémülten figyeli őket?",
+        "valasztasok": [
+          {
+            "szoveg": "Kikapcsolod a fényeket, és csendben vártok",
+            "kovetkezo": "fenyek_le",
+            "cimke": "batorsag"
+          },
+          {
+            "szoveg": "Jelzel a közeledő kocsinak, hátha segítség",
+            "kovetkezo": "jelzel",
+            "cimke": "ovatossag"
+          }
+        ]
+      }
+    },
+    "elrejted": {
+      "haladas": 75,
+      "bekezdesek": [
+        "Villa bólint, és a mentő hátsó részében keres egy helyet, ahol a pendrive elrejthető, egy üreges panel alatt, amit csak a szerviztechnikusok ismernek.",
+        "Épp amikor végez, a rádió életre kel: a diszpécser egy közeledő járműről ad hírt, amely feléjük tart, de nem tudja megerősíteni, kié. \"Lehet, hogy segítség,\" mondja a diszpécser, \"de a jelzés nem egyértelmű.\"",
+        "Tasnádi azt javasolja, hogy várják ki az autóban, a pendrive-ot a rejtekhelyén hagyva, mert odakint a hóban könnyebben elkapnák őket, mint a mentőben.",
+        "Villa viszont arra gondol, hogy ha az üldözők ismerik a mentőautó típusát, pontosan tudják, hol kell keresniük, és hogy gyalog, a hóban, nehezebb lenne nyomon követni őket.",
+        "Döntenie kell: kivárja az autóban, bízva a rejtekhelyben, vagy azonnal elindul vele gyalog a hóban, mielőtt a közeledő jármű odaér."
+      ],
+      "dontes": {
+        "felirat": "Válassz! · A rejtekhely",
+        "kerdes": "Mit teszel, amikor egy ismeretlen jármű közeledik, és nem tudod, kié?",
+        "valasztasok": [
+          {
+            "szoveg": "Kivárjátok az autóban, bízva a rejtekhelyben",
+            "kovetkezo": "rejtett_rekesz",
+            "cimke": "batorsag"
+          },
+          {
+            "szoveg": "Azonnal elindultok gyalog a hóban",
+            "kovetkezo": "gyalog_a_hoban",
+            "cimke": "ovatossag"
+          }
+        ]
+      }
+    },
+    "jelented": {
+      "haladas": 75,
+      "bekezdesek": [
+        "Villa megfogja a rádiót, és nyugodt hangon jelenti a diszpécsernek, hogy egy fegyveres, körözött férfi van a mentőben, sérülten. A diszpécser megerősíti, hogy rendőrséget küld, de a hóvihar miatt legalább egy órát vesz igénybe, mire odaérnek.",
+        "Tasnádi a hír hallatán elsápad. \"Ha ezen a csatornán mentek keresztül, ők is hallhatták,\" mondja. \"Az egykori egységem pont ezt a frekvenciát figyeli.\"",
+        "\"Honnan tudnád ezt?\" kérdezi Villa, de a férfi csak annyit felel: \"Mert én állítottam be a rendszert, mielőtt felmondtam.\"",
+        "A rádió ismét recseg, majd furcsa, szaggatott zajt ad, mintha valaki próbálná beazonosítani a csatornát, amin keresztül beszéltek.",
+        "Villának választania kell: higgyen a figyelmeztetésnek, és azonnal leállítsa a rádiós kommunikációt, vagy folytassa a szabályos jelentést, bízva abban, hogy a protokoll megvédi őket."
+      ],
+      "dontes": {
+        "felirat": "Válassz! · A csatorna",
+        "kerdes": "Mit teszel, amikor Tasnádi azt állítja, hogy a rádiócsatornát az üldözői is figyelhetik?",
+        "valasztasok": [
+          {
+            "szoveg": "Hiszel a figyelmeztetésnek, és leállítod a rádiós kommunikációt",
+            "kovetkezo": "radio_csend",
+            "cimke": "bizalom"
+          },
+          {
+            "szoveg": "Folytatod a jelentést, bízva a protokollban",
+            "kovetkezo": "bizol_a_protokollban",
+            "cimke": "gyanakvas"
+          }
+        ]
+      }
+    },
+    "fenyek_le": {
+      "haladas": 75,
+      "bekezdesek": [
+        "Villa lekapcsolja a mentő minden fényét, és csendben ülnek a sötétben, a hó hangtalanul hull a szélvédőre. A kocsi lassan elhalad mellettük, anélkül, hogy megállna.",
+        "A feszültség lassan enged fel bennük, de a sötétségben a fűtés is leállt, és a hideg kezdi átjárni a mentő belsejét.",
+        "Tasnádi, mintha a megmenekülés hálával töltené el, megszólal: \"Elmondanám a többit is, ha hallgatnál rá. Azt, hogy miért igazán üldöznek.\"",
+        "Villa érzi, hogy a kimerültség és a hideg ellenére kíváncsi lenne a teljes történetre, de azt is tudja, hogy minél többet tud, annál nagyobb veszélybe kerülhet ő is.",
+        "Döntenie kell: meghallgatja a történetét, és eldönti, mit tegyen azzal, amit megtud, vagy inkább nem akar tudni semmit, és csak a túlélésükre koncentrál."
+      ],
+      "dontes": {
+        "felirat": "Válassz! · A történet",
+        "kerdes": "Mit teszel, amikor Tasnádi felajánlja, hogy elmondja a teljes történetét?",
+        "valasztasok": [
+          {
+            "szoveg": "Meghallgatod a történetét, és eldöntöd, mit teszel vele",
+            "kovetkezo": "meghallgatod",
+            "cimke": "bizalom"
+          },
+          {
+            "szoveg": "Nem akarod tudni, csak a túlélésre koncentrálsz",
+            "kovetkezo": "csak_a_tuleles",
+            "cimke": "gyanakvas"
+          }
+        ]
+      }
+    },
+    "jelzel": {
+      "haladas": 75,
+      "bekezdesek": [
+        "Villa megvillantja a mentő fényeit, jelezve a közeledő autónak. A kocsi lefékez, és megáll néhány méterre tőlük. Nem rendőrségi jelzés van rajta, csak egy fekete terepjáró, sötétített ablakokkal.",
+        "Két férfi száll ki belőle, lassan, mintha idejük lenne. Tasnádi a hordágyon megmerevedik. \"Ez nem segítség,\" suttogja.",
+        "Az egyik férfi elindul a mentő felé, a másik a kocsi mellett marad, szemmel tartva a környéket. Villának másodpercei vannak dönteni.",
+        "Lezárhatja az ajtókat, és próbálhat védekezni odabent, vagy kiszállhat, hogy elterelő magyarázatot adjon, és időt húzzon, amíg kitalál valamit."
+      ],
+      "dontes": {
+        "felirat": "Válassz! · A terepjáró",
+        "kerdes": "Mit teszel, amikor a megállított autóból két idegen férfi száll ki, és nem úgy néznek ki, mint a segítség?",
+        "valasztasok": [
+          {
+            "szoveg": "Lezárod az ajtókat, és próbálsz védekezni",
+            "kovetkezo": "bezarkozol",
+            "cimke": "batorsag"
+          },
+          {
+            "szoveg": "Kiszállsz, hogy elterelő magyarázatot adj, és időt húzz",
+            "kovetkezo": "kiszallsz_elterelni",
+            "cimke": "ovatossag"
+          }
+        ]
+      }
+    },
+    "rejtett_rekesz": {
+      "haladas": 100,
+      "fejezetcim": "A Rejtekhely",
+      "bekezdesek": [
+        "A kocsi lassan elhalad mellettük, és a fényszórói egy pillanatra megvilágítják a mentő oldalát, majd eltűnnek a hóban. Villa és Tasnádi csak akkor engedik ki a levegőt, amikor a motorzaj végleg elhal.",
+        "Kiderül, hogy a jármű egy útkarbantartó hósimító volt, nem az üldözők. A pendrive a rejtekhelyén marad, biztonságban, amíg húsz perccel később egy valódi mentőegység ér oda hozzájuk.",
+        "A kórházban Tasnádi átadja a bizonyítékokat egy olyan ügyésznek, akiben még bízik, és a pendrive tartalma hetekkel később egy egész csempészhálózatot buktat le.",
+        "Villa, amikor hazafelé tart a hóviharon át, azt gondolja, hogy néha a legjobb döntés az, ha nem csinálunk semmit, csak kivárunk, amíg a vihar elmúlik."
+      ],
+      "befejezes": true
+    },
+    "gyalog_a_hoban": {
+      "haladas": 100,
+      "fejezetcim": "Nyomok a Hóban",
+      "bekezdesek": [
+        "Villa és Tasnádi a hóban indulnak el, a mentőt sötétben és üresen hagyva maguk után. A jármű lámpái még percekig látszanak a visszapillantóban, mielőtt a hóvihar elnyeli őket.",
+        "A gyaloglás kimerítő, Tasnádi sebe minden lépésnél jobban fáj, de a nyomuk gyorsan eltűnik a friss hóban, mire a közeledő jármű odaérhetne a mentőhöz.",
+        "Egy óra múlva egy valódi mentőegység talál rájuk egy útmenti fészernél, ahova menedéket kerestek. A pendrive, amit Tasnádi végig magánál tartott, később kulcsbizonyítéknak bizonyul a vizsgálatban.",
+        "Villa a kórházi váróban arra gondol, hogy a bátorságuk, amivel elindultak a hóba, talán kockázatosabb volt, mint kivárni, de legalább a saját kezükben tartották a sorsukat."
+      ],
+      "befejezes": true
+    },
+    "radio_csend": {
+      "haladas": 100,
+      "fejezetcim": "A Csend Vonala",
+      "bekezdesek": [
+        "Villa lekapcsolja a rádiót, és csendben hagyja, hogy a hóvihar hangja töltse be a fülkét. Tasnádi hálásan néz rá, de a csend nyomasztóbb, mint amire számítottak.",
+        "Percekkel később egy ismeretlen jármű ismét elhalad mellettük, de nem áll meg, mintha nem találta volna a jelzést, amire számított.",
+        "Órákkal később egy mentőegység a mentőautó beépített GPS-jelzése alapján talál rájuk, nem a rádión keresztül, pontosan úgy, ahogy Tasnádi javasolta.",
+        "A csend bizonyul a helyes döntésnek: az üldözők soha nem tudják meg, hol kötött ki a pendrive, és Tasnádi vallomása hetekkel később biztonságban landol egy ügyészségi dossziéban.",
+        "Villa a kórházból kifelé menet arra gondol, hogy néha a bizalom nem a hangos döntésekben mutatkozik meg, hanem abban, hogy képesek vagyunk elhallgatni, amikor kell."
+      ],
+      "befejezes": true
+    },
+    "bizol_a_protokollban": {
+      "haladas": 100,
+      "fejezetcim": "A Protokoll",
+      "bekezdesek": [
+        "Villa folytatja a szabályos jelentést, a diszpécser hangja nyugtatóan tér vissza a rádión, megerősítve, hogy az egység úton van.",
+        "Tasnádi feszülten figyeli a rádiót, de a félt lehallgatás nem következik be, legalábbis semmi jele nincs annak, hogy bárki más hallgatná a csatornát.",
+        "A rendőrség végül, egy órával később, pontosan a megadott koordinátákon éri el őket, és Tasnádit biztonságban kórházba szállítják, a pendrive-val együtt.",
+        "Kiderül, hogy a frekvencia zavara, amitől Tasnádi úgy megijedt, csak a hóvihar okozta interferencia volt, semmi több.",
+        "Villa arra gondol, hogy a protokoll, amiben megbízott, ezen az éjszakán nem cserbenhagyta őket, és ettől valahogy könnyebb lesz a szíve."
+      ],
+      "befejezes": true
+    },
+    "meghallgatod": {
+      "haladas": 100,
+      "fejezetcim": "A Teljes Történet",
+      "bekezdesek": [
+        "Villa hallgatja, ahogy Tasnádi elmondja a teljes történetet: hogy évekkel korábban ő maga is belekeveredett egy kisebb korrupcióba, mielőtt felismerte, mekkora hálózatról van szó, és döntött, hogy leleplezi.",
+        "\"Nem vagyok hős,\" mondja Tasnádi. \"Csak az, aki túl sokat tudott, és nem bírta tovább hallgatni.\" Villa csendben hallgatja, és próbálja eldönteni, mit gondoljon arról, amit hallott.",
+        "Amikor a valódi mentőegység végre megérkezik, Villa úgy dönt, hogy segít Tasnádinak eljuttatni a bizonyítékokat egy megbízható ügyészhez, annak ellenére, hogy tudja, a férfi múltja nem makulátlan.",
+        "Hetekkel később a csempészhálózat lebukik, és Tasnádi szerepe is kiderül, de enyhébb ítélettel, amiért együttműködött.",
+        "Villa arra gondol, hogy a teljes igazság megismerése nem tette egyszerűbbé a döntést, de legalább tiszta lelkiismerettel választott."
+      ],
+      "befejezes": true
+    },
+    "csak_a_tuleles": {
+      "haladas": 100,
+      "fejezetcim": "Csak a Túlélés",
+      "bekezdesek": [
+        "Villa leinti Tasnádit, amikor az a története felé fordulna. \"Nem akarom tudni,\" mondja. \"Csak azt akarom, hogy mindketten életben legyünk reggelre.\"",
+        "Tasnádi bólint, és nem erőlteti tovább. Együtt dolgoznak azon, hogy a mentő fűtését valahogy újraindítsák, és kibírják a hátralévő órákat.",
+        "A valódi mentőegység hajnal felé ér oda hozzájuk, és Tasnádit biztonságban kórházba szállítják, a pendrive-val, amiről Villa soha nem kérdez semmit.",
+        "Hetekkel később egy rövid hír futja be a híreket egy lebukott csempészhálózatról, és Villa csak annyit gondol, hogy jól döntött, amikor nem akarta tudni, mi történt azon az éjszakán.",
+        "Néha a túlélés minden, amire szükség van, és Villa ezzel az éjszakával is így marad békében."
+      ],
+      "befejezes": true
+    },
+    "bezarkozol": {
+      "haladas": 100,
+      "fejezetcim": "Az Ajtók Mögött",
+      "bekezdesek": [
+        "Villa villámgyorsan lezárja a mentő ajtóit, és a vezetőülés mögé húzza magát, miközben Tasnádi próbál felállni a hordágyon, a fájdalom ellenére.",
+        "Az egyik férfi megrángatja a zárt ajtót, majd az ablakhoz lép, és bekukucskál, de a sötétített szélvédőn át nem lát sokat.",
+        "Ahogy a feszültség a tetőfokára hág, a rádión egy közeli járőrautó jelez be, ami épp ezen az úton halad, és a két férfi gyorsan visszavonul a terepjárójukhoz, mielőtt bárki felfigyelne rájuk.",
+        "A járőr pár perccel később megáll a mentőnél, és Villa végre kinyitja az ajtót, remegő kézzel, de biztonságban.",
+        "Tasnádi és a pendrive is biztonságba kerül, és Villa arra gondol, hogy néha a legjobb védelem az, ha egyszerűen nem engedünk be semmit, amíg nem tudjuk, mivel állunk szemben."
+      ],
+      "befejezes": true
+    },
+    "kiszallsz_elterelni": {
+      "haladas": 100,
+      "fejezetcim": "Az Időhúzás",
+      "bekezdesek": [
+        "Villa kiszáll a hóba, és elindul a közeledő férfi felé, mielőtt az odaérne a mentőhöz. \"Baleset volt,\" mondja higgadtan. \"Egy síelő zuhant le az útról. Eszméletlen, de stabil. A rendőrség már úton van, hogy lezárja a szakaszt.\"",
+        "A férfi gyanakodva méri végig, de Villa fehér köpenye és a mentő feliratai hitelesnek tűnnek. \"Láttunk valakit gyalogolni az úton korábban,\" mondja a férfi. \"Nem ön volt?\"",
+        "\"Nem volt itt más,\" hazudja Villa, és próbál nem a mentő felé nézni, ahol Tasnádi mozdulatlanul fekszik, próbálva láthatatlanná válni.",
+        "A férfi még egy pillanatig habozik, majd visszafordul a terepjáróhoz, mintha úgy döntene, hogy ezúttal hisz neki. Pár perccel később, amikor már biztosan eltűntek, egy valódi mentőegység fényei jelennek meg az úton.",
+        "Villa a remegő kezeit nézve arra gondol, hogy ezen az éjszakán a hazugsága mentette meg mindkettőjük életét, és ez a gondolat sokáig kísérti majd."
+      ],
+      "befejezes": true
+    }
+  }
+}
