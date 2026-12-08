@@ -9,6 +9,7 @@ Használat:
   wordpress/regelo/app/kepek/ mappába (a <képek mappa>-ból: <azonosító>.jpg).
 - A data: URI-s (beágyazott) képek változatlanok maradnak.
 - A kártyasorok teljes szélességűek lesznek (WP_CSS).
+- „A hét kedvence” helyett „A nap kedvence” (naponta másik olvasható mese).
 - Felirat nélküli döntéseknél „A döntés a tiéd” jelenik meg „undefined” helyett.
 - Az eredmény: wordpress/regelo/app/index.html
 """
@@ -34,6 +35,56 @@ WP_CSS = """<style id="regelo-wp">
   }
 </style>
 """
+
+# „A hét kedvence” helyett „A nap kedvence”: minden nap (budapesti idő szerint)
+# másik olvasható mese. Egy körben minden mese pontosan egyszer szerepel, a kör
+# sorrendje a kör sorszámából kevert (mindenkinek ugyanaz), és két egymást
+# követő napon soha nem ugyanaz a mese.
+OLD_WEEKLY = """  function weeklyFavoriteStory(){
+    var week = isoWeekNumber(budapestDateAtMidnightUTC());
+    var idx = (week - 1) % storyData.length;
+    return storyData[idx];
+  }"""
+NEW_DAILY = """  function weeklyFavoriteStory(){
+    // „A nap kedvence” (WordPress-változat): minden nap másik olvasható mese.
+    var pool = storyData.filter(function(s){ return !!s.reader; });
+    if(!pool.length) pool = storyData.slice();
+    var n = pool.length;
+    if(n === 1) return pool[0];
+    var day = Math.floor(budapestDateAtMidnightUTC().getTime() / 86400000);
+    function seeded(seed){
+      var a = seed >>> 0;
+      return function(){
+        a = (a + 0x6D2B79F5) >>> 0;
+        var t = a;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    function shuffled(cycle){
+      var order = pool.map(function(_, i){ return i; });
+      var rnd = seeded(Math.imul(cycle + 1, 2654435761) ^ 0x5EED);
+      for(var i = n - 1; i > 0; i--){
+        var j = Math.floor(rnd() * (i + 1));
+        var tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+      }
+      return order;
+    }
+    var cycle = Math.floor(day / n);
+    var order = shuffled(cycle);
+    // A kör első napja ne egyezzen az előző kör utolsó napjával.
+    if(order[0] === shuffled(cycle - 1)[n - 1]){
+      var t0 = order[0]; order[0] = order[1]; order[1] = t0;
+    }
+    return pool[order[day % n]];
+  }"""
+TEXT_PATCHES = [
+    (OLD_WEEKLY, NEW_DAILY),
+    ('<span class="eyebrow">Minden héten új ajánlat</span>', '<span class="eyebrow">Minden nap új ajánlat</span>'),
+    ('<h2>A hét kedvence</h2>', '<h2>A nap kedvence</h2>'),
+]
+
 
 def main():
     if len(sys.argv) != 3:
@@ -64,6 +115,12 @@ def main():
         "'<div class=\"decision-label\">' + node.decision.label + '</div>'",
         "'<div class=\"decision-label\">' + (node.decision.label || 'A döntés a tiéd') + '</div>'",
     )
+
+    for old, new in TEXT_PATCHES:
+        if old in html:
+            html = html.replace(old, new)
+        elif new not in html:
+            print(f"Figyelem: nem található, kihagyva: {old[:60]!r}")
 
     if 'id="regelo-wp"' not in html:
         pos = html.rfind("</body>")
