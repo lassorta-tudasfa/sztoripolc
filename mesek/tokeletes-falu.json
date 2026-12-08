@@ -1,0 +1,241 @@
+{
+  "azonosito": "tokeletes-falu",
+  "cim": "Tökéletes Falu",
+  "kategoria": "moralis-csapdak",
+  "kezdopont": "opening",
+  "befejezesek": [
+    "zaras_nyilt_udvar",
+    "zaras_kivulallo_hang",
+    "zaras_tudatos_tavolsag",
+    "zaras_nyitott_kapu",
+    "zaras_kozos_kerdes",
+    "zaras_hallgato_tobbseg",
+    "zaras_sajat_ritmus",
+    "zaras_tokeletes_rend"
+  ],
+  "szakaszok": {
+    "opening": {
+      "haladas": 15,
+      "bekezdesek": [
+        "Kovács Péter két hónapja költözött be a Völgykert nevű, sorompóval lezárt lakóparkba, ahol a sövények egyforma magasak, a közösségi programok pontosan kezdődnek, és a lakók feltűnően udvariasak egymással. Első ránézésre minden a békét és a rendet szolgálja, a házirend pedig aprólékos szabályokat ír elő a zajszinttől a közös terek használatáig.",
+        "Egy délután, amikor Péter a kert végében szereli a kerítést, észreveszi, hogy a szomszédos ház egyik lámpaoszlopán és a közösségi applikáció beállításai között olyan adatgyűjtési és hangrögzítési funkciók futnak, amelyekről a beköltözéskor nem esett szó. Amikor óvatosan rákérdez a közös képviselőre, a férfi mosolyogva azt mondja, hogy a rendszer csupán a lakók „összehangolt jóllétét” és a konfliktusok megelőzését segíti.",
+        "Péter estefelé átmegy a szomszédjához, akit a legközvetlenebbnek gondolt, és finoman megemlíti a megfigyelést. A szomszéd egy pillanatra elhallgat, körülnéz, majd halkan azt feleli: „Mindenki tudja, Péter. Csak senki nem hozza szóba. Cserébe nincs betörés, nincs vita, és ha betartod a ritmust, békén hagynak.”",
+        "Péter a nappaliban ülve nézi a tökéletesen megnyírt gyepet az ablakon át, és érzi, hogy ha megszólal, nemcsak a rendszerrel kerül szembe, hanem azokkal a szomszédokkal is, akik éppen a hallgatásukkal őrzik a nyugalmat."
+      ],
+      "dontes": {
+        "kerdes": "Mit teszel, amikor rájössz, hogy a lakópark harmóniája megfigyelésre épül, a szomszédok pedig tudatosan hallgatnak róla?",
+        "valasztasok": [
+          {
+            "szoveg": "Nyíltan felveted a kérdést a lakógyűlésen vagy a szomszédok előtt, hogy kiderüljön, ki mit vállal fel valójában",
+            "kovetkezo": "nyilt_szembesites",
+            "cimke": "batorsag"
+          },
+          {
+            "szoveg": "Csendben tovább figyeled a rendszer működését és a lakók reakcióit, mielőtt bármit nyilvánosan kimondanál",
+            "kovetkezo": "csendes_megfigyeles",
+            "cimke": "ovatossag"
+          }
+        ]
+      }
+    },
+    "nyilt_szembesites": {
+      "haladas": 40,
+      "bekezdesek": [
+        "Péter másnap este felszólal a lakóközösség találkozóján, és nyíltan beszél a megfigyelési rendszerről, valamint arról, milyen hatással van a mindennapi viselkedésre a folyamatos kontroll. A teremben rövid csend támad, majd a lakók többsége óvatosan védeni kezdi a rendet: sokan arra hivatkoznak, hogy korábban a városban sokkal több bizonytalanság és feszültség volt.",
+        "A közös képviselő higgadt hangon megjegyzi, hogy a lakópark szabályai önkéntes alapon működnek, és aki nem érzi jól magát a keretek között, bármikor mérlegelheti a kilépést.",
+        "Hazafelé Péter érzi, hogy a mosolyok a találkozó után kicsit kimértebbek lettek, és a szomszédok óvatosabban mérik fel a szavait."
+      ],
+      "dontes": {
+        "kerdes": "Hogyan lépsz tovább a találkozó után, amikor a lakók többsége kiáll a kényelmes rend mellett?",
+        "valasztasok": [
+          {
+            "szoveg": "Kitartasz a nyílt kérdések mellett, és további lakókat próbálsz meggyőzni, hogy ne fogadják el szó nélkül a manipulációt",
+            "kovetkezo": "szembesites_kitartas",
+            "cimke": "bizalom"
+          },
+          {
+            "szoveg": "Visszalépsz a nyílt vitától, és megpróbálod a saját határaidat meghúzni a mindennapokban anélkül, hogy felrúgnád a békét",
+            "kovetkezo": "szembesites_visszalepes",
+            "cimke": "gyanakvas"
+          }
+        ]
+      }
+    },
+    "csendes_megfigyeles": {
+      "haladas": 40,
+      "bekezdesek": [
+        "Péter nem hozza szóba nyilvánosan a megfigyelést, hanem napokon át figyeli, hogyan reagálnak az emberek bizonyos jelzésekre és üzenetekre. Feltűnik neki, hogy azok a lakók, akik eltérnek a megszokott közösségi mintáktól, finom, de érezhető hátrányokat tapasztalnak a közös ügyek intézésekor.",
+        "Egyik este a szomszédja halkan elismeri, hogy ő maga is tartott attól, mi történik, ha valaki kilóg a sorból, ezért inkább alkalmazkodik.",
+        "Péter előtt ott a kérdés, mit kezd ezzel a felismeréssel a zárt közösségben."
+      ],
+      "dontes": {
+        "kerdes": "Mit teszel, amikor látod, hogy a hallgatás mögött finom alkalmazkodási kényszer is húzódik?",
+        "valasztasok": [
+          {
+            "szoveg": "Összegyűjtöd a megfigyeléseidet, és megmutatod azoknak a lakóknak, akikben még látod a kételyt",
+            "kovetkezo": "megfigyeles_megosztas",
+            "cimke": "bizalom"
+          },
+          {
+            "szoveg": "Megtartod magadnak a tapasztalatokat, és eldöntöd, hogyan viszonyulsz személyesen a rendszerhez",
+            "kovetkezo": "megfigyeles_magany",
+            "cimke": "gyanakvas"
+          }
+        ]
+      }
+    },
+    "szembesites_kitartas": {
+      "haladas": 70,
+      "bekezdesek": [
+        "Péter több lakóval is leül négyszemközt, és elmondja, hogy a kényelem mögött komoly befolyásolás zajlik, amely formálja a közösség véleményét. Néhányan elismerik, hogy zavarja őket a kontroll, mások viszont attól tartanak, hogy a nyílt ellenállás megbontja a lakópark jó hírét és értékét.",
+        "A közös képviselő újabb szabálymódosítást kezdeményez, amely még szorosabban köti a közösségi döntéseket a belső visszajelzésekhez.",
+        "Péternek el kell döntenie, meddig viszi el ezt a nyílt kiállást."
+      ],
+      "dontes": {
+        "kerdes": "Mit teszel, amikor a lakók egy része tart a változástól, a vezetés pedig tovább szigorítja a kereteket?",
+        "valasztasok": [
+          {
+            "szoveg": "Nyilvánosságra hozod a rendszer működésének részleteit a lakókon kívül is, hogy külső fény vetüljön rá",
+            "kovetkezo": "zaras_nyilt_udvar",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "A közösségen belül maradsz, és továbbra is a nyílt párbeszédet szorgalmazod, még ha elszigetelődsz is",
+            "kovetkezo": "zaras_kivulallo_hang",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "szembesites_visszalepes": {
+      "haladas": 70,
+      "bekezdesek": [
+        "Péter a nyílt vita után úgy érzi, a lakók többsége nem akarja feladni a kialakult rendet, ezért nem erőlteti tovább a konfrontációt. Ehelyett tudatosan figyeli, mire ad ki információt, és hol húzza meg a saját magánszférájának határait.",
+        "A szomszédok idővel újra barátságosabbak lesznek, de Péter már másképp hallgatja a közös beszélgetéseket."
+      ],
+      "dontes": {
+        "kerdes": "Mit lépsz, amikor visszalépsz a nyílt vitától, de a rendszer továbbra is működik körülötted?",
+        "valasztasok": [
+          {
+            "szoveg": "Megmaradsz a lakóparkban, és tudatos távolságtartással élsz a közösségi elvárások mellett",
+            "kovetkezo": "zaras_tudatos_tavolsag",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "Úgy döntesz, hogy ez a közösség nem a te helyed, és elköltözöl, mielőtt még jobban belesimulnál",
+            "kovetkezo": "zaras_nyitott_kapu",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "megfigyeles_megosztas": {
+      "haladas": 70,
+      "bekezdesek": [
+        "Péter megosztja a megfigyeléseit azokkal a lakókkal, akikben bizonytalanságot érez a rendszerrel kapcsolatban. A beszélgetések során kiderül, hogy többen is észrevettek már furcsa egyezéseket, de egyedül nem mertek lépni.",
+        "A közösségben lassan két álláspont rajzolódik ki: az egyik a biztonságot és a rendet védi, a másik a személyes mozgásteret hiányolja."
+      ],
+      "dontes": {
+        "kerdes": "Mit teszel, amikor kiderül, hogy mások is észrevették a mintázatot, de megosztott a közösség?",
+        "valasztasok": [
+          {
+            "szoveg": "Közös kezdeményezést indítasz a lakókon belül a megfigyelés átláthatóságáért",
+            "kovetkezo": "zaras_kozos_kerdes",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "Visszavonod a kezdeményezést, mert látod, hogy a többség inkább a csendes rendet választaná",
+            "kovetkezo": "zaras_hallgato_tobbseg",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "megfigyeles_magany": {
+      "haladas": 70,
+      "bekezdesek": [
+        "Péter megtartja magának a megfigyeléseit, és csendben figyeli, hogyan alakulnak a mindennapok a lakóparkban. Idővel észreveszi, hogy a saját viselkedésében is megjelenik az óvatosság: jobban megválogatja, mit mond a kertben vagy a közös terekben.",
+        "A szomszédok továbbra is kedvesek, de a felszín alatt mindenki a saját csendjét őrzi."
+      ],
+      "dontes": {
+        "kerdes": "Mit lépsz, amikor észreveszed, hogy a csendes megfigyelés téged is óvatosabbá tett?",
+        "valasztasok": [
+          {
+            "szoveg": "Tudatosan szembehelyezkedsz a saját alkalmazkodásoddal, és kilépsz a megszokott sémákból",
+            "kovetkezo": "zaras_sajat_ritmus",
+            "cimke": "moral"
+          },
+          {
+            "szoveg": "Elfogadod a helyzetet, és a csendes alkalmazkodás mellett döntesz a nyugalom érdekében",
+            "kovetkezo": "zaras_tokeletes_rend",
+            "cimke": "kegyelem"
+          }
+        ]
+      }
+    },
+    "zaras_nyilt_udvar": {
+      "haladas": 100,
+      "fejezetcim": "A Nyílt Udvar",
+      "bekezdesek": [
+        "Péter kilép a lakópark zárt keretein túlra a megfigyelés tényével, ami vitát és felülvizsgálatot indít el. A közösségben feszültség marad, Péter pedig tudja, hogy megbontotta a csendet, még ha ezzel népszerűtlenné is vált."
+      ],
+      "befejezes": true
+    },
+    "zaras_kivulallo_hang": {
+      "haladas": 100,
+      "fejezetcim": "A Kívülálló Hang",
+      "bekezdesek": [
+        "Péter a lakóparkon belül kitart a kérdései mellett, még akkor is, ha a társaság egy része távolságot tart tőle. A harmónia látszata megkopott, Péter pedig vállalja a feszültséget a saját meggyőződése miatt."
+      ],
+      "befejezes": true
+    },
+    "zaras_tudatos_tavolsag": {
+      "haladas": 100,
+      "fejezetcim": "A Tudatos Távolság",
+      "bekezdesek": [
+        "Péter elfogadja a lakópark ritmusát anélkül, hogy feladná a belső távolságtartását. A látszólagos béke megmarad, ő pedig tisztán látja, mennyit enged át a külvilágnak."
+      ],
+      "befejezes": true
+    },
+    "zaras_nyitott_kapu": {
+      "haladas": 100,
+      "fejezetcim": "A Nyitott Kapu",
+      "bekezdesek": [
+        "Péter úgy dönt, nem marad olyan környezetben, ahol a harmónia ára a csendes alkalmazkodás. A kiköltözéssel lezárja a kísérletet, és újra a saját ritmusát keresi."
+      ],
+      "befejezes": true
+    },
+    "zaras_kozos_kerdes": {
+      "haladas": 100,
+      "fejezetcim": "A Közös Kérdés",
+      "bekezdesek": [
+        "Péter és a hasonlóan gondolkodó lakók nyíltan kérik a szabályok és a megfigyelés átláthatóságát. A folyamat feszültséggel jár, de a csendes cinkosság megtörik."
+      ],
+      "befejezes": true
+    },
+    "zaras_hallgato_tobbseg": {
+      "haladas": 100,
+      "fejezetcim": "A Hallgató Többség",
+      "bekezdesek": [
+        "Péter belátja, hogy a lakók többsége ragaszkodik a megszokott rendhez, és nem erőlteti tovább a változást. A falu megőrzi a nyugalmát, Péter pedig elgondolkodik a közösségi kompromisszumok határán."
+      ],
+      "befejezes": true
+    },
+    "zaras_sajat_ritmus": {
+      "haladas": 100,
+      "fejezetcim": "A Saját Ritmus",
+      "bekezdesek": [
+        "Péter nem engedi, hogy a környezet láthatatlan elvárásai átformálják a mindennapjait, és tudatosan a saját döntései szerint él. A feszültség megmarad a környezetében, de ő megőrzi a belső függetlenségét."
+      ],
+      "befejezes": true
+    },
+    "zaras_tokeletes_rend": {
+      "haladas": 100,
+      "fejezetcim": "A Tökéletes Rend",
+      "bekezdesek": [
+        "Péter beilleszkedik a lakópark csendes rendjébe, és elfogadja a harmónia árát. A külvilág felé minden tökéletesnek látszik, ő pedig tudja, milyen csendes egyezség tartja össze a falakat."
+      ],
+      "befejezes": true
+    }
+  }
+}
