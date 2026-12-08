@@ -135,10 +135,13 @@ function regelo_tema_latest_release() {
 		'https://api.github.com/repos/' . REGELO_TEMA_REPO . '/releases/latest',
 		array(
 			'timeout' => 10,
-			'headers' => array(
-				'Accept'     => 'application/vnd.github+json',
-				'User-Agent' => 'regelo-wordpress-tema',
-			),
+			// Privát tárolónál a Regélő bővítményben megadott tokent használja.
+			'headers' => function_exists( 'regelo_github_headers' )
+				? regelo_github_headers( 'regelo-wordpress-tema' )
+				: array(
+					'Accept'     => 'application/vnd.github+json',
+					'User-Agent' => 'regelo-wordpress-tema',
+				),
 		)
 	);
 
@@ -150,7 +153,7 @@ function regelo_tema_latest_release() {
 				if ( isset( $asset['name'], $asset['browser_download_url'] ) && REGELO_TEMA_ASSET === $asset['name'] ) {
 					$release = array(
 						'version' => ltrim( $body['tag_name'], 'vV' ),
-						'package' => $asset['browser_download_url'],
+						'package' => function_exists( 'regelo_github_package_url' ) ? regelo_github_package_url( $asset ) : $asset['browser_download_url'],
 						'url'     => isset( $body['html_url'] ) ? $body['html_url'] : 'https://github.com/' . REGELO_TEMA_REPO,
 					);
 					break;

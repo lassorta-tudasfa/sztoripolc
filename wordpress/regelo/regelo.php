@@ -383,6 +383,15 @@ add_action( 'admin_menu', 'regelo_admin_menu' );
 
 function regelo_register_settings() {
 	register_setting(
+		'regelo_github',
+		'regelo_github_token',
+		array(
+			'type'              => 'string',
+			'sanitize_callback' => 'regelo_sanitize_github_token',
+			'default'           => '',
+		)
+	);
+	register_setting(
 		'regelo',
 		'regelo_onallo_cim',
 		array(
@@ -393,6 +402,22 @@ function regelo_register_settings() {
 	);
 }
 add_action( 'admin_init', 'regelo_register_settings' );
+
+/** Üresen mentve a meglévő token marad; a „törlés” jelölővel törölhető. */
+function regelo_sanitize_github_token( $value ) {
+	if ( ! empty( $_POST['regelo_github_token_torles'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification -- options.php ellenőrzi.
+		delete_site_transient( 'regelo_github_release' );
+		delete_site_transient( 'regelo_tema_github_release' );
+		return '';
+	}
+	$value = trim( (string) $value );
+	if ( '' === $value ) {
+		return (string) get_option( 'regelo_github_token', '' );
+	}
+	delete_site_transient( 'regelo_github_release' );
+	delete_site_transient( 'regelo_tema_github_release' );
+	return preg_replace( '/[^A-Za-z0-9_]/', '', $value );
+}
 
 function regelo_settings_page() {
 	if ( ! current_user_can( 'manage_options' ) ) {
@@ -423,6 +448,28 @@ function regelo_settings_page() {
 			<p>Megnyitás: <a href="<?php echo esc_url( home_url( '/' . $slug . '/' ) ); ?>" target="_blank" rel="noopener"><?php echo esc_html( home_url( '/' . $slug . '/' ) ); ?></a></p>
 		<?php endif; ?>
 
+		<h2>GitHub-hozzáférés (privát tárolóhoz)</h2>
+		<form method="post" action="options.php">
+			<?php settings_fields( 'regelo_github' ); ?>
+			<p>
+				<label for="regelo_github_token">Csak olvasási jogú GitHub-token:</label>
+				<input type="password" id="regelo_github_token" name="regelo_github_token" value="" autocomplete="off" class="regular-text" placeholder="<?php echo esc_attr( '' !== regelo_github_token() ? 'Mentve (••••' . substr( regelo_github_token(), -4 ) . ')' : 'github_pat_…' ); ?>" />
+			</p>
+			<?php if ( '' !== regelo_github_token() ) : ?>
+				<p><label><input type="checkbox" name="regelo_github_token_torles" value="1" /> Token törlése</label></p>
+			<?php endif; ?>
+			<p class="description">Csak akkor kell, ha a <code><?php echo esc_html( REGELO_REPO ); ?></code> tároló privát. Fine-grained token, csak ehhez a tárolóhoz, „Contents: Read-only” joggal. Üresen mentve a meglévő token marad.</p>
+			<?php submit_button( 'Token mentése' ); ?>
+		</form>
+		<?php
+		$regelo_release = regelo_latest_release();
+		if ( $regelo_release ) {
+			echo '<p>Legújabb elérhető kiadás a GitHubon: <strong>' . esc_html( $regelo_release['version'] ) . '</strong> ✓</p>';
+		} else {
+			echo '<p><strong>A GitHub-kiadás most nem érhető el.</strong> Privát tárolónál ellenőrizd a tokent.</p>';
+		}
+		?>
+
 		<h2>Frissítések</h2>
 		<p>Az új mesék a GitHubról érkeznek, a <em>Bővítmények</em> oldalon szokásos frissítésként. Ott bekapcsolhatod az automatikus frissítést is.
 		Azonnali ellenőrzés: <a href="<?php echo esc_url( admin_url( 'update-core.php?force-check=1' ) ); ?>">Frissítések keresése most</a>.</p>
@@ -440,6 +487,72 @@ add_filter( 'plugin_action_links_' . plugin_basename( REGELO_FILE ), 'regelo_act
  * Frissítés a GitHub legújabb kiadásából (Releases → regelo.zip)
  * ---------------------------------------------------------------------- */
 
+/* -------------------------------------------------------------------------
+ * Privát GitHub-tároló: csak olvasási jogú token (Beállítások → Regélő).
+ * Token nélkül a nyilvános tárolóból frissül, mint eddig.
+ * ---------------------------------------------------------------------- */
+
+function regelo_github_token() {
+	if ( defined( 'REGELO_GITHUB_TOKEN' ) && REGELO_GITHUB_TOKEN ) {
+		return (string) REGELO_GITHUB_TOKEN;
+	}
+	return trim( (string) get_option( 'regelo_github_token', '' ) );
+}
+
+function regelo_github_headers( $agent = 'regelo-wordpress-plugin' ) {
+	$headers = array(
+		'Accept'     => 'application/vnd.github+json',
+		'User-Agent' => $agent,
+	);
+	$token = regelo_github_token();
+	if ( '' !== $token ) {
+		$headers['Authorization'] = 'Bearer ' . $token;
+	}
+	return $headers;
+}
+
+/** Tokennel a csatolmány API-címe kell (a böngészős letöltési cím privátnál nem működik). */
+function regelo_github_package_url( $asset ) {
+	if ( '' !== regelo_github_token() && ! empty( $asset['url'] ) ) {
+		return $asset['url'];
+	}
+	return $asset['browser_download_url'];
+}
+
+/**
+ * A privát csatolmány letöltése: a GitHub API tokennel átirányít egy rövid
+ * ideig érvényes címre, azt már token nélkül töltjük le.
+ */
+function regelo_github_pre_download( $reply, $package ) {
+	$prefix = 'https://api.github.com/repos/' . REGELO_REPO . '/releases/assets/';
+	if ( false !== $reply || ! is_string( $package ) || 0 !== strpos( $package, $prefix ) ) {
+		return $reply;
+	}
+	$headers           = regelo_github_headers();
+	$headers['Accept'] = 'application/octet-stream';
+	$response          = wp_remote_get(
+		$package,
+		array(
+			'timeout'     => 30,
+			'redirection' => 0,
+			'headers'     => $headers,
+		)
+	);
+	if ( is_wp_error( $response ) ) {
+		return $response;
+	}
+	$code     = (int) wp_remote_retrieve_response_code( $response );
+	$location = wp_remote_retrieve_header( $response, 'location' );
+	if ( $code < 300 || $code >= 400 || ! $location ) {
+		return new WP_Error( 'regelo_github_letoltes', 'A GitHub-letöltés nem sikerült (HTTP ' . $code . '). Ellenőrizd a tokent a Beállítások → Regélő oldalon.' );
+	}
+	if ( ! function_exists( 'download_url' ) ) {
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+	}
+	return download_url( $location, 300 );
+}
+add_filter( 'upgrader_pre_download', 'regelo_github_pre_download', 10, 2 );
+
 function regelo_latest_release() {
 	$cache_key = 'regelo_github_release';
 
@@ -456,10 +569,7 @@ function regelo_latest_release() {
 		'https://api.github.com/repos/' . REGELO_REPO . '/releases/latest',
 		array(
 			'timeout' => 10,
-			'headers' => array(
-				'Accept'     => 'application/vnd.github+json',
-				'User-Agent' => 'regelo-wordpress-plugin',
-			),
+			'headers' => regelo_github_headers( 'regelo-wordpress-plugin' ),
 		)
 	);
 
@@ -471,7 +581,7 @@ function regelo_latest_release() {
 				if ( isset( $asset['name'], $asset['browser_download_url'] ) && REGELO_ASSET === $asset['name'] ) {
 					$release = array(
 						'version' => ltrim( $body['tag_name'], 'vV' ),
-						'package' => $asset['browser_download_url'],
+						'package' => regelo_github_package_url( $asset ),
 						'url'     => isset( $body['html_url'] ) ? $body['html_url'] : 'https://github.com/' . REGELO_REPO,
 					);
 					break;
