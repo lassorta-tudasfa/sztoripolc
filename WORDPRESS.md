@@ -62,6 +62,16 @@ A magasság állítható, pl. `[regelo magassag="900px"]`. Alapból a képernyő
 3. Ha jóváhagyod és beolvasztod (merge) a `main` ágba, a GitHub magától új kiadást készít (`.github/workflows/regelo-plugin.yml`) a bővítménnyel és a témával, új verziószámmal.
 4. A WordPress naponta kétszer magától keres frissítést. Azonnal: **Beállítások → Regélő → Frissítések keresése most**, vagy **Vezérlőpult → Frissítések → Ellenőrzés újra**. Bekapcsolt automatikus frissítésnél semmit nem kell tenni.
 
+## Privát GitHub-tároló
+
+Ha a tároló privát, a WordPressnek egy csak olvasási jogú token kell a frissítésekhez:
+
+1. GitHub → Settings → Developer settings → **Fine-grained tokens** → Generate new token. Repository access: *Only select repositories* → `sztoripolc`. Permissions: **Contents: Read-only**.
+2. WordPress: **Beállítások → Regélő → GitHub-hozzáférés**: illeszd be, és mentsd. Ha alatta megjelenik a legújabb kiadás verziószáma, a token működik.
+3. Csak ezután állítsd a tárolót privátra (GitHub → a tároló Settings → Danger Zone → Change visibility).
+
+A token lejárata előtt készíts újat, és cseréld le ugyanitt. A tokent a `wp-config.php`-ban is megadhatod: `define( 'REGELO_GITHUB_TOKEN', '...' );`.
+
 ## Hasznos tudnivalók
 
 - Az olvasók „Sztorijaim” mentései a saját böngészőjükben tárolódnak, a WordPress oldalon is működnek.
