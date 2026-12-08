@@ -90,3 +90,7 @@ Szakasz mezői:
 - `befejezes`: `true`, ha itt a mese egyik vége.
 
 A `befejezesek` lista a mese összes befejező szakaszának kulcsa, a gyors áttekintéshez.
+
+## WordPress
+
+A Regélő WordPress bővítménye és témája, valamint a telepítési útmutató: [WORDPRESS.md](WORDPRESS.md).
