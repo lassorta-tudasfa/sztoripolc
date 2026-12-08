@@ -9,6 +9,7 @@ Használat:
   wordpress/regelo/app/kepek/ mappába (a <képek mappa>-ból: <azonosító>.jpg).
 - A data: URI-s (beágyazott) képek változatlanok maradnak.
 - A kártyasorok teljes szélességűek lesznek (WP_CSS).
+- Felirat nélküli döntéseknél „A döntés a tiéd” jelenik meg „undefined” helyett.
 - Az eredmény: wordpress/regelo/app/index.html
 """
 import os
@@ -56,6 +57,13 @@ def main():
     left = re.findall(r"/_blob/[0-9a-f]+", html)
     if left:
         sys.exit(f"Maradt feloldatlan /_blob/ hivatkozás: {left[:5]}")
+
+    # Hibajavítás: 17 mesénél a döntéseknek nincs felirata (decision.label),
+    # ilyenkor az oldal „undefined”-ot írt ki. Alapfelirat: „A döntés a tiéd”.
+    html = html.replace(
+        "'<div class=\"decision-label\">' + node.decision.label + '</div>'",
+        "'<div class=\"decision-label\">' + (node.decision.label || 'A döntés a tiéd') + '</div>'",
+    )
 
     if 'id="regelo-wp"' not in html:
         pos = html.rfind("</body>")
