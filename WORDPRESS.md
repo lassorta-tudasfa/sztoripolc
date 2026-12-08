@@ -62,6 +62,12 @@ A magasság állítható, pl. `[regelo magassag="900px"]`. Alapból a képernyő
 3. Ha jóváhagyod és beolvasztod (merge) a `main` ágba, a GitHub magától új kiadást készít (`.github/workflows/regelo-plugin.yml`) a bővítménnyel és a témával, új verziószámmal.
 4. A WordPress naponta kétszer magától keres frissítést. Azonnal: **Beállítások → Regélő → Frissítések keresése most**, vagy **Vezérlőpult → Frissítések → Ellenőrzés újra**. Bekapcsolt automatikus frissítésnél semmit nem kell tenni.
 
+## Ingyenes mesék és zárolás
+
+- A mesék szövege nincs benne a böngészőnek küldött oldalban. A WordPress szakaszonként adja ki őket (`/wp-json/regelo/v1/mese/<azonosító>`), és csak annak, aki olvashatja.
+- **Beállítások → Regélő → Ingyenes mesék és zárolás**: alapból kikapcsolva, ilyenkor mindenki minden mesét olvashat. Bekapcsolva bármelyik 2 mese ingyenes (a szám állítható), a többi csak előfizetőknek. A szerkesztők és adminok mindig mindent látnak. Csak akkor kapcsold be, ha az előfizetés már működik.
+- Másolásvédelem: a mese szövege nem jelölhető ki, nem másolható és nem nyomtatható. A PDF-ben vízjel és a letöltő e-mail-címe szerepel. Zárolásnál a PDF csak előfizetőknek érhető el.
+
 ## Hasznos tudnivalók
 
 - Az olvasók „Sztorijaim” mentései a saját böngészőjükben tárolódnak, a WordPress oldalon is működnek.
@@ -73,9 +79,10 @@ A magasság állítható, pl. `[regelo magassag="900px"]`. Alapból a képernyő
 - `wordpress/regelo/regelo.php`: rövidkód (`[regelo]`), önálló oldal, beállítások, frissítés a GitHub Releases `regelo.zip` csatolmányából (`Update URI` + `update_plugins_github.com` szűrő, WordPress 5.8+).
 - `wordpress/regelo-tema/`: klasszikus PHP téma (`style.css`, `functions.php`, sablonok). A `front-page.php` a bővítmény `regelo_standalone_html()` kimenetét adja vissza; a `regelo_html` szűrővel teszi be a Lábléc menüt. Frissítés: `update_themes_github.com` szűrő, `regelo-tema.zip` (WordPress 6.1+).
 - `wordpress/regelo/app/`: a Regélő oldal (`index.html`) és a borítóképek (`kepek/`).
+- `wordpress/regelo/adat/mesek/<azonosító>.php`: a mesék szövege (JSON egy `<?php exit; ?>` sor után, így közvetlenül nem tölthető le). A `includes/mesek.php` olvassa be és adja ki szakaszonként; a jogosultság a `regelo_teljes_hozzaferes` szűrővel bővíthető (ide kötjük be az előfizetést).
 - Az oldal frissítése az artifactból:
   ```
   python3 -I tools/regelo_wp_build.py <letöltött index.html> <képek mappa, pl. kepek/>
   ```
-  A szkript a `/_blob/...` képhivatkozásokat `kepek/<azonosító>.jpg`-re cseréli, és a képeket webméretre konvertálja.
+  A szkript a `/_blob/...` képhivatkozásokat `kepek/<azonosító>.jpg`-re cseréli, a képeket webméretre konvertálja, és a mesék szövegét (`readerStories`) kiszedi az `adat/mesek/` mappába (ehhez `node` kell). Mindig az artifact eredeti oldalából futtasd, ne a már átalakított `app/index.html`-ből. A böngészőbe kerülő kiegészítés: `tools/regelo_wp/mesek_szerverrol.js`.
 - A verziószámot a GitHub Action állítja be kiadáskor (`1.0.<futás száma>`) a bővítményben és a témában is; a forrásban maradhat `1.0.0`.

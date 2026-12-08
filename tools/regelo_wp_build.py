@@ -12,11 +12,17 @@ Használat:
 - Tiszta URL-ek: router (tools/regelo_wp/router.html) + app/routes.json a WordPressnek.
 - „A hét kedvence” helyett „A nap kedvence” (naponta másik olvasható mese).
 - Felirat nélküli döntéseknél „A döntés a tiéd” jelenik meg „undefined” helyett.
+- A mesék szövege (readerStories) kikerül az oldalból: mesénként a
+  wordpress/regelo/adat/mesek/<azonosító>.php fájlba kerül (közvetlenül nem
+  tölthető le), és a WordPress szakaszonként, jogosultság-ellenőrzéssel adja ki.
+  A szkript ehhez a `node` programot használja.
+- Másolásvédelem a meséken (kijelölés, másolás, jobb klikk, nyomtatás).
 - Az eredmény: wordpress/regelo/app/index.html
 """
 import json
 import os
 import re
+import subprocess
 import sys
 
 from PIL import Image
@@ -49,6 +55,17 @@ WP_CSS = """<style id="regelo-wp">
   /* A „Miről szóljon a történeted?” doboz nem kell a weboldalon. (Csak elrejtve,
      mert az oldal szkriptje hivatkozik az elemeire.) */
   #kezdes{display:none!important;}
+  /* Másolásvédelem: a mese szövege nem jelölhető ki és nem nyomtatható. */
+  #readerView{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
+  #readerView input{-webkit-user-select:text;user-select:text;}
+  .regelo-betoltes{opacity:.6;text-align:center;padding:48px 0;}
+  @media print{
+    body:has(#readerView:not([hidden])) > *{display:none!important;}
+    body:has(#readerView:not([hidden]))::before{
+      content:"A mesék nem nyomtathatók. A saját történetedet a mese végén PDF-ben mentheted.";
+      display:block;padding:48px;font:16px/1.5 Georgia,serif;
+    }
+  }
 </style>
 """
 
@@ -141,6 +158,10 @@ CINEMA_DAILY_JS = """  // Mozivászon (WordPress-változat): naponta (budapesti 
 
 """
 
+PDF_BTN_OLD = """      afterHtml += '<button type="button" id="readerPdfBtn" class="reader-pdf-btn">"""
+PDF_BTN_NEW = """      if(!regeloPdfAllowed()){ afterHtml += '<div class="reader-pdf-note regelo-pdf-zarolt">A történeted PDF-ben mentése és e-mailben küldése az előfizetők extrája.</div>'; }
+      else afterHtml += '<button type="button" id="readerPdfBtn" class="reader-pdf-btn">"""
+
 TEXT_PATCHES = [
     # Tiszta URL-ek: a router a hash helyett az útvonalból is ki tudja olvasni a helyet.
     ("    var mSztoripolc = location.hash.match(", "    var mSztoripolc = regeloRouteHash().match("),
@@ -169,6 +190,15 @@ TEXT_PATCHES = [
     ("    var SLIDES = CINEMA_IDS.map(function(id){ return byId[id]; }).filter(Boolean);",
      """    var SLIDES = regeloDailyCinema(CINEMA_IDS.map(function(id){ return byId[id]; }).filter(Boolean), 10);"""),
     ("  function initCinema(){", CINEMA_DAILY_JS + "  function initCinema(){"),
+    # Mesék a szerverről: az eredeti olvasó a letöltött szakaszokkal dolgozik.
+    ("  function renderReader(storyId, nodeId){\n    if(readerTypewriterTimer)",
+     "@@MESEK_SZERVERROL@@  function renderReaderNow(storyId, nodeId){\n    if(readerTypewriterTimer)"),
+    ("  function buildReaderPdfBlob(storyId, story){\n    return new Promise(",
+     "  function buildReaderPdfBlobNow(storyId, story){\n    return new Promise("),
+    (PDF_BTN_OLD, PDF_BTN_NEW),
+    # Vízjel és a Sztoripolc aláírás a PDF-ben.
+    ("        writeParagraph('— Regélő · regelo', { size: 9, gapAfter: 0 });\n\n        var blob = doc.output('blob');",
+     "        writeParagraph('— Sztoripolc · sztoripolc.hu', { size: 9, gapAfter: 0 });\n        regeloPdfWatermark(doc, fontName, pageWidth, pageHeight);\n\n        var blob = doc.output('blob');"),
     # A Sztoripolc oldalon nem kell a „Vissza a főoldalra” link a mozivászon fölött.
     ("""  <div style="padding-block:24px 0;">
     <a href="#kezdes" class="ui" style="color:var(--text-muted);font-size:.85rem;text-decoration:none;">← Vissza a főoldalra</a>
@@ -215,6 +245,45 @@ def extract_routes(html):
     cend = html.find("};", cstart)
     cats = dict(re.findall(r"'([a-z0-9-]+)'\s*:\s*'([^']*)'", html[cstart:cend]))
     return {"kategoriak": cats, "mesek": stories}
+
+
+def extract_reader_stories(html, out_dir):
+    """A readerStories objektum kiszedése az oldalból, mesénként külön fájlba.
+
+    A fájlok PHP-ként kezdődnek (<?php exit; ?>), így a böngészőből közvetlenül
+    megnyitva üresek; a WordPress beolvassa és szakaszonként adja ki őket.
+    """
+    marker = "var readerStories = {"
+    start = html.find(marker)
+    if start == -1:
+        sys.exit("Nem található a readerStories")
+    if html.startswith("var readerStories = {};", start):
+        return html, None  # már kiszedve (korábbi build)
+    end = html.find("\n  };", start)
+    if end == -1:
+        sys.exit("Nem található a readerStories vége")
+    end += len("\n  };")
+    block = html[start:end]
+    js = block + "\nprocess.stdout.write(JSON.stringify(readerStories));\n"
+    res = subprocess.run(["node", "-"], input=js, capture_output=True, text=True, check=False)
+    if res.returncode != 0:
+        sys.exit("A mesék beolvasása nem sikerült (node):\n" + res.stderr[:2000])
+    stories = json.loads(res.stdout)
+    os.makedirs(out_dir, exist_ok=True)
+    for sid, book in stories.items():
+        if not re.fullmatch(r"[a-z0-9-]+", sid):
+            sys.exit(f"Érvénytelen mese-azonosító: {sid!r}")
+        if book.get("start") not in book.get("nodes", {}):
+            sys.exit(f"Hiányzó kezdő szakasz: {sid}")
+        with open(os.path.join(out_dir, f"{sid}.php"), "w", encoding="utf-8") as f:
+            f.write("<?php exit; ?>\n")
+            json.dump(book, f, ensure_ascii=False, separators=(",", ":"))
+            f.write("\n")
+    for name in os.listdir(out_dir):
+        if name.endswith(".php") and name[:-4] not in stories:
+            os.remove(os.path.join(out_dir, name))
+    html = html[:start] + "var readerStories = {};" + html[end:]
+    return html, len(stories)
 
 
 def move_kepzelet_section(html):
@@ -266,7 +335,13 @@ def main():
         "'<div class=\"decision-label\">' + (node.decision.label || 'A döntés a tiéd') + '</div>'",
     )
 
+    html, story_count = extract_reader_stories(html, os.path.join(repo, "wordpress", "regelo", "adat", "mesek"))
+    if story_count is None and "function renderReaderNow" not in html:
+        sys.exit("A readerStories már üres, de az olvasó nincs átállítva a szerverre")
+
+    mesek_js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "regelo_wp", "mesek_szerverrol.js"), encoding="utf-8").read()
     for old, new in TEXT_PATCHES:
+        new = new.replace("@@MESEK_SZERVERROL@@", mesek_js)
         if old in html:
             html = html.replace(old, new)
         elif new not in html:
@@ -294,9 +369,11 @@ def main():
             im = im.resize((MAX_WIDTH, round(im.height * MAX_WIDTH / im.width)), Image.LANCZOS)
         im.save(os.path.join(out_img, f"{card_id}.jpg"), "JPEG", quality=QUALITY, optimize=True, progressive=True)
 
-    # A már nem használt képek törlése
+    # A már nem használt képek törlése (a korábbi buildből már átírt
+    # kepek/<id>.jpg hivatkozások is használtnak számítanak)
+    referenced = set(used) | set(re.findall(r"img:'kepek/([a-z0-9-]+)\.jpg'", html))
     for name in os.listdir(out_img):
-        if name.endswith(".jpg") and name[:-4] not in used:
+        if name.endswith(".jpg") and name[:-4] not in referenced:
             os.remove(os.path.join(out_img, name))
 
     # A WordPress-útvonalakhoz (cím, leírás, kép, sitemap) csak a kártyaadatok
@@ -307,6 +384,8 @@ def main():
 
     with open(os.path.join(app, "index.html"), "w", encoding="utf-8") as f:
         f.write(html)
+    if story_count is not None:
+        print(f"Mesék: {story_count} db → wordpress/regelo/adat/mesek/")
     print(f"Kész: {len(used)} kép, index.html {len(html.encode('utf-8')) // 1024} KB")
 
 if __name__ == "__main__":
