@@ -8,6 +8,7 @@ Használat:
   `kepek/<azonosító>.jpg`-re, és a képet webre méretezve átmásolja a
   wordpress/regelo/app/kepek/ mappába (a <képek mappa>-ból: <azonosító>.jpg).
 - A data: URI-s (beágyazott) képek változatlanok maradnak.
+- A kártyasorok teljes szélességűek lesznek (WP_CSS).
 - Az eredmény: wordpress/regelo/app/index.html
 """
 import os
@@ -18,6 +19,20 @@ from PIL import Image
 
 MAX_WIDTH = 1400
 QUALITY = 82
+
+# A weboldalon a kártyasorok (polcok) a teljes képernyőszélességet kitöltik,
+# a címek és szövegek maradnak az olvasható, középre igazított hasábban.
+# A </body> elé kerül, hogy felülírja az oldal saját stílusát.
+WP_CSS = """<style id="regelo-wp">
+  html,body{overflow-x:clip;}
+  .shelf{
+    width:100vw;
+    margin-inline:calc(50% - 50vw);
+    padding-inline:max(20px, calc(50vw - 50%));
+    scroll-padding-inline:max(20px, calc(50vw - 50%));
+  }
+</style>
+"""
 
 def main():
     if len(sys.argv) != 3:
@@ -41,6 +56,10 @@ def main():
     left = re.findall(r"/_blob/[0-9a-f]+", html)
     if left:
         sys.exit(f"Maradt feloldatlan /_blob/ hivatkozás: {left[:5]}")
+
+    if 'id="regelo-wp"' not in html:
+        pos = html.rfind("</body>")
+        html = html[:pos] + WP_CSS + html[pos:] if pos != -1 else html + WP_CSS
 
     for card_id in used:
         src = os.path.join(img_dir, f"{card_id}.jpg")
