@@ -20,6 +20,8 @@ define( 'REGELO_FILE', __FILE__ );
 define( 'REGELO_REPO', 'lassorta-tudasfa/sztoripolc' );
 define( 'REGELO_ASSET', 'regelo.zip' );
 
+require_once plugin_dir_path( __FILE__ ) . 'includes/mesek.php';
+
 function regelo_version() {
 	static $version = null;
 	if ( null === $version ) {
@@ -79,6 +81,11 @@ function regelo_standalone_html() {
 	$html = file_get_contents( $file );
 	// A képek relatív útvonalát a bővítmény mappájára irányítjuk.
 	$html = str_replace( "img:'kepek/", "img:'" . esc_url_raw( regelo_app_url() ) . 'kepek/', $html );
+	// A mesék végpontja (a mesék szövege nincs az oldalban, innen jön).
+	$pos = stripos( $html, '<head>' );
+	if ( false !== $pos ) {
+		$html = substr( $html, 0, $pos + 6 ) . "\n" . regelo_api_script() . substr( $html, $pos + 6 );
+	}
 	return (string) apply_filters( 'regelo_html', $html );
 }
 
@@ -338,7 +345,7 @@ function regelo_output_app( $view, $id = '', $resz = '' ) {
 	}
 	status_header( $meta['status'] );
 	header( 'Content-Type: text/html; charset=utf-8' );
-	if ( 200 === $meta['status'] ) {
+	if ( 200 === $meta['status'] && ! is_user_logged_in() ) {
 		header( 'Cache-Control: public, max-age=300' );
 	} else {
 		nocache_headers();
@@ -391,6 +398,24 @@ function regelo_register_settings() {
 			'default'           => '',
 		)
 	);
+	register_setting(
+		'regelo',
+		'regelo_zarolas',
+		array(
+			'type'              => 'boolean',
+			'sanitize_callback' => 'rest_sanitize_boolean',
+			'default'           => false,
+		)
+	);
+	register_setting(
+		'regelo',
+		'regelo_ingyenes_db',
+		array(
+			'type'              => 'integer',
+			'sanitize_callback' => 'absint',
+			'default'           => 2,
+		)
+	);
 }
 add_action( 'admin_init', 'regelo_register_settings' );
 
@@ -417,6 +442,19 @@ function regelo_settings_page() {
 				<input type="text" id="regelo_onallo_cim" name="regelo_onallo_cim" value="<?php echo esc_attr( $slug ); ?>" placeholder="pl. regelo" class="regular-text" />
 			</p>
 			<p class="description">Ha kitöltöd, a Regélő a téma keretei nélkül, teljes képernyőn nyílik meg ezen a címen. Üresen hagyva kikapcsolt. Ne egyezzen meg egy meglévő oldal címével.</p>
+
+			<h2>3. Ingyenes mesék és zárolás</h2>
+			<p>
+				<label>
+					<input type="checkbox" name="regelo_zarolas" value="1" <?php checked( regelo_locking_enabled() ); ?> />
+					Zárolás bekapcsolva: az ingyenes mesék után a többi mese csak előfizetőknek olvasható
+				</label>
+			</p>
+			<p>
+				<label for="regelo_ingyenes_db">Ingyenes mesék száma látogatónként:</label>
+				<input type="number" min="0" max="50" id="regelo_ingyenes_db" name="regelo_ingyenes_db" value="<?php echo esc_attr( regelo_free_limit() ); ?>" class="small-text" />
+			</p>
+			<p class="description">Bármelyik mese számít, amit a látogató először megnyit. Kikapcsolt zárolásnál mindenki minden mesét olvashat. Csak akkor kapcsold be, ha az előfizetés már működik. A szerkesztők és adminok mindig mindent látnak.</p>
 			<?php submit_button( 'Mentés' ); ?>
 		</form>
 		<?php if ( '' !== $slug ) : ?>
