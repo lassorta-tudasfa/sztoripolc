@@ -46,6 +46,11 @@ WP_CSS = """<style id="regelo-wp">
   .shelf{gap:28px;}
   .story-card{gap:12px;}
   .story-card .hook{line-height:1.65;}
+  /* Döntés után nyugodtabban úsznak be a bekezdések (kb. 1 mp-cel lassabban). */
+  .reader-content p[data-p]{transition:opacity .9s ease, transform .9s ease;}
+  @media (prefers-reduced-motion: reduce){
+    .reader-content p[data-p]{transition:none;transform:none;}
+  }
   /* A „Miről szóljon a történeted?” doboz nem kell a weboldalon. (Csak elrejtve,
      mert az oldal szkriptje hivatkozik az elemeire.) */
   #kezdes{display:none!important;}
@@ -169,6 +174,9 @@ TEXT_PATCHES = [
     ("    var SLIDES = CINEMA_IDS.map(function(id){ return byId[id]; }).filter(Boolean);",
      """    var SLIDES = regeloDailyCinema(CINEMA_IDS.map(function(id){ return byId[id]; }).filter(Boolean), 10);"""),
     ("  function initCinema(){", CINEMA_DAILY_JS + "  function initCinema(){"),
+    # Lassabb bekezdés-megjelenés döntés után; mozgáscsökkentésnél azonnali.
+    ("    var stepDelay = 440;",
+     "    var stepDelay = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 0 : 720;"),
     # A Sztoripolc oldalon nem kell a „Vissza a főoldalra” link a mozivászon fölött.
     ("""  <div style="padding-block:24px 0;">
     <a href="#kezdes" class="ui" style="color:var(--text-muted);font-size:.85rem;text-decoration:none;">← Vissza a főoldalra</a>

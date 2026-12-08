@@ -62,8 +62,12 @@
     document.title = t ? (t + ' – ' + site) : (cfg.homeTitle || site);
   }
   function render(){
-    if(typeof window.regeloRenderRoute === 'function') window.regeloRenderRoute();
-    updateTitle();
+    // Késleltetve, mint a régi hashchange: így a kattintás eseménye már nem éri el
+    // az újonnan kirajzolt tartalmat (különben a bekezdések azonnal megjelennének).
+    setTimeout(function(){
+      if(typeof window.regeloRenderRoute === 'function') window.regeloRenderRoute();
+      updateTitle();
+    }, 0);
   }
   function scrollToHash(hash){
     if(!hash || hash.length < 2 || hash.charAt(1) === '/') return;
